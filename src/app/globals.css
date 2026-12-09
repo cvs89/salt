@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --font-serif: var(--font-playfair-display), "Playfair Display", Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --color-canvas: #fafaf8;
+  --color-ink: #0a0a0b;
+  --color-salt-lime: #9fc93d;
+  --color-salt-lime-bright: #a8e016;
+  --color-salt-pink: #f44b94;
+  --color-salt-cyan: #60d1f7;
+  --color-salt-amber: #fdb951;
+  --color-salt-orchid: #ea8ee4;
+  --color-salt-plum: #3c0169;
+  --color-salt-slate: #131c2a;
+
+  --ease-expo: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-smooth: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+:root {
+  --background: #fafaf8;
+  --foreground: #0a0a0b;
+}
+
+html {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: clip;
+}
+
+/* Accessible visually hidden skip link */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* High-contrast keyboard focus indicators */
+:where(a:any-link, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2.5px solid #f44b94;
+  outline-offset: 3px;
+}
+
+/* BlockReveal GSAP line wrapper */
+.block-line-wrapper {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.block-revealer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Progressive enhancement: native CSS scroll-driven subtle entry scale for decorative accents */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes salt-card-rise {
+      from {
+        opacity: 0.85;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scroll-entry-rise {
+      animation: salt-card-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Selection styling */
+::selection {
+  background-color: #9fc93d;
+  color: #0a0a0b;
+}
