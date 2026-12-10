@@ -26,14 +26,14 @@ function ArchiveShowcaseCard({ project }: { project: CaseStudy }) {
   return (
     <article
       onMouseEnter={trigger}
-      className="group overflow-hidden rounded-[2rem] border border-[#f7f3ec]/12 bg-[#141211] p-4 sm:p-6 transition-colors duration-400 hover:border-[#ff4d2e]/45 scroll-entry-rise"
+      className="group overflow-hidden rounded-[2rem] border border-[#f7f4ee]/12 bg-[#131211] p-4 sm:p-6 transition-colors duration-400 hover:border-[#f7f4ee]/30 scroll-entry-rise"
     >
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
         {/* Visual Stage + Inline Multi-Asset Switcher */}
         <div className="lg:col-span-7">
           <Link
             href={`/work/${project.slug}`}
-            className="block relative aspect-[16/10] w-full overflow-hidden rounded-[1.35rem] bg-[#1c1917]"
+            className="block relative aspect-[16/10] w-full overflow-hidden rounded-[1.35rem] bg-[#1b1917]"
           >
             <AnimatePresence mode="wait">
               <motion.img
@@ -48,11 +48,14 @@ function ArchiveShowcaseCard({ project }: { project: CaseStudy }) {
               />
             </AnimatePresence>
 
-            <div className="absolute top-4 left-4 flex items-center gap-2 rounded-full bg-[#0b0a0a]/85 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#f7f3ec] backdrop-blur-md">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#ff4d2e]" />
+            <div className="absolute top-4 left-4 flex items-center gap-2 rounded-full bg-[#0b0a0a]/85 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#f7f4ee] backdrop-blur-md">
+              <span
+                style={{ backgroundColor: project.accentColor }}
+                className="h-1.5 w-1.5 rounded-full"
+              />
               <span>{project.index}</span>
               <span className="opacity-45">/</span>
-              <span className="text-[#d9c5a3]">{project.industry}</span>
+              <span className="text-[#c0b498]">{project.industry}</span>
             </div>
           </Link>
 
@@ -64,17 +67,28 @@ function ArchiveShowcaseCard({ project }: { project: CaseStudy }) {
                   type="button"
                   onClick={() => setAssetIdx(idx)}
                   aria-pressed={assetIdx === idx}
+                  style={
+                    assetIdx === idx
+                      ? {
+                          backgroundColor: project.accentColor,
+                          color:
+                            project.accentColor === "#ec1078"
+                              ? "#f7f4ee"
+                              : "#0b0a0a",
+                        }
+                      : undefined
+                  }
                   className={`min-h-[32px] rounded-full px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors cursor-pointer ${
                     assetIdx === idx
-                      ? "bg-[#ff4d2e] text-[#0b0a0a] font-semibold"
-                      : "border border-[#f7f3ec]/16 text-[#f7f3ec]/65 hover:border-[#f7f3ec]/45 hover:text-[#f7f3ec]"
+                      ? "font-semibold"
+                      : "border border-[#f7f4ee]/16 text-[#f7f4ee]/65 hover:border-[#f7f4ee]/45 hover:text-[#f7f4ee]"
                   }`}
                 >
                   Asset 0{idx + 1}
                 </button>
               ))}
             </div>
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#f7f3ec]/50">
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#f7f4ee]/50">
               {project.year} · {project.duration}
             </span>
           </div>
@@ -83,29 +97,29 @@ function ArchiveShowcaseCard({ project }: { project: CaseStudy }) {
         {/* Project Editorial Spec & KPI Summary */}
         <div className="lg:col-span-5 flex flex-col justify-between gap-6">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#d9c5a3]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#c0b498]">
               {project.client} · {project.category}
             </p>
 
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl font-extrabold leading-[1.02] tracking-[-0.04em] text-[#f7f3ec]">
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl font-extrabold leading-[1.02] tracking-[-0.04em] text-[#f7f4ee]">
               <Link
                 href={`/work/${project.slug}`}
                 onFocus={trigger}
-                className="transition-colors hover:text-[#ff4d2e]"
+                className="transition-colors hover:text-[#ec1078]"
               >
                 {display}
               </Link>
             </h2>
 
-            <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#f7f3ec]/72">
+            <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#f7f4ee]/72">
               {project.summary}
             </p>
 
-            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-[#f7f3ec]/50">
+            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-[#f7f4ee]/50">
               SCOPE: {project.scope}
             </p>
 
-            <div className="mt-6 grid grid-cols-3 gap-3 sm:gap-4 border-t border-[#f7f3ec]/12 pt-5">
+            <div className="mt-6 grid grid-cols-3 gap-3 sm:gap-4 border-t border-[#f7f4ee]/12 pt-5">
               {project.results.map((metric) => (
                 <div key={metric.label}>
                   <p
@@ -115,7 +129,7 @@ function ArchiveShowcaseCard({ project }: { project: CaseStudy }) {
                     {metric.value.toFixed(metric.decimals ?? 0)}
                     {metric.suffix}
                   </p>
-                  <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[#f7f3ec]/55">
+                  <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[#f7f4ee]/55">
                     {metric.label}
                   </p>
                 </div>
@@ -127,8 +141,8 @@ function ArchiveShowcaseCard({ project }: { project: CaseStudy }) {
             <AnimatedButton
               label="VIEW CASE STUDY"
               href={`/work/${project.slug}`}
-              className="rounded-full bg-[#f7f3ec] text-[#0b0a0a] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em]"
-              hoverClassName="bg-[#ff4d2e] text-[#0b0a0a]"
+              className="rounded-full bg-[#f7f4ee] text-[#0b0a0a] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em]"
+              hoverClassName="bg-[#ec1078] text-[#f7f4ee]"
             />
           </div>
         </div>
@@ -147,15 +161,17 @@ function ArchiveIndexRow({
   onToggle: () => void;
 }) {
   const { display, trigger } = useScramble(project.title);
+  const darkTextOnHover = project.accentColor !== "#ec1078";
 
   return (
     <div
-      className="group relative border-b border-[#f7f3ec]/12"
+      className="group relative border-b border-[#f7f4ee]/12"
       onMouseEnter={trigger}
     >
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 origin-left bg-[#ff4d2e] transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+        style={{ backgroundColor: project.accentColor }}
+        className={`pointer-events-none absolute inset-0 origin-left transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
           isOpen ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
         }`}
       />
@@ -167,18 +183,20 @@ function ArchiveIndexRow({
         onClick={onToggle}
         onFocus={trigger}
         className={`relative z-10 grid w-full grid-cols-12 items-center gap-4 px-4 py-6 text-left transition-colors duration-300 cursor-pointer sm:px-6 ${
-          isOpen
-            ? "text-[#0b0a0a]"
-            : "text-[#f7f3ec] group-hover:text-[#0b0a0a]"
+          darkTextOnHover
+            ? isOpen
+              ? "text-[#0b0a0a]"
+              : "text-[#f7f4ee] group-hover:text-[#0b0a0a]"
+            : "text-[#f7f4ee]"
         }`}
       >
-        <span className="col-span-2 sm:col-span-1 font-mono text-xs tracking-[0.2em] opacity-70">
+        <span className="col-span-2 sm:col-span-1 font-mono text-xs tracking-[0.2em] opacity-75">
           {project.index}
         </span>
         <span className="col-span-10 sm:col-span-5 font-display text-2xl sm:text-4xl font-extrabold tracking-[-0.035em] transition-transform duration-500 group-hover:translate-x-2">
           {display}
         </span>
-        <span className="hidden sm:block sm:col-span-4 font-mono text-[11px] uppercase tracking-[0.18em] opacity-80">
+        <span className="hidden sm:block sm:col-span-4 font-mono text-[11px] uppercase tracking-[0.18em] opacity-85">
           {project.category}
         </span>
         <span className="hidden sm:flex sm:col-span-2 items-center justify-end gap-4 font-mono text-xs uppercase tracking-[0.18em]">
@@ -195,15 +213,15 @@ function ArchiveIndexRow({
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
-            className="relative z-10 overflow-hidden bg-[#141211] text-[#f7f3ec]"
+            className="relative z-10 overflow-hidden bg-[#131211] text-[#f7f4ee]"
           >
             <div className="flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-              <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-[#f7f3ec]/80">
+              <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-[#f7f4ee]/80">
                 {project.summary}
               </p>
               <Link
                 href={`/work/${project.slug}`}
-                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#f7f3ec] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0b0a0a] transition-colors hover:bg-[#ff4d2e]"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#f7f4ee] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0b0a0a] transition-colors hover:bg-[#ec1078] hover:text-[#f7f4ee]"
               >
                 <span>OPEN CASE STUDY</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -227,22 +245,22 @@ export function WorkArchiveClient() {
       : CASE_STUDIES.filter((c) => c.industry === selectedIndustry);
 
   return (
-    <div className="bg-[#0b0a0a] pt-32 pb-28 sm:pt-36 lg:pt-44 lg:pb-36 text-[#f7f3ec] atelier-grain">
+    <div className="bg-[#0b0a0a] pt-32 pb-28 sm:pt-36 lg:pt-44 lg:pb-36 text-[#f7f4ee] atelier-grain">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Header */}
-        <div className="mb-12 grid grid-cols-1 gap-6 border-b border-[#f7f3ec]/14 pb-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-4 font-mono text-[11px] uppercase tracking-[0.26em] text-[#ff4d2e]">
+        <div className="mb-12 grid grid-cols-1 gap-6 border-b border-[#f7f4ee]/14 pb-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-4 font-mono text-[11px] uppercase tracking-[0.26em] text-[#ec1078]">
             SELECTED ARCHIVE · 2025—2026
           </div>
           <div className="lg:col-span-8">
             <BlockReveal
               animateOnScroll={false}
-              blockColor="#ff4d2e"
+              blockColor="#ec1078"
               stagger={0.14}
             >
-              <h1 className="font-display text-5xl sm:text-6xl lg:text-[4.5rem] font-extrabold leading-[0.95] tracking-[-0.045em] text-[#f7f3ec]">
+              <h1 className="font-display text-5xl sm:text-6xl lg:text-[4.5rem] font-extrabold leading-[0.95] tracking-[-0.045em] text-[#f7f4ee]">
                 Case studies built on{" "}
-                <span className="font-serif italic font-normal text-[#d9c5a3]">
+                <span className="font-serif italic font-normal text-[#c0b498]">
                   culture
                 </span>{" "}
                 and measurable lift.
@@ -268,8 +286,8 @@ export function WorkArchiveClient() {
                   onClick={() => setSelectedIndustry(industry)}
                   className={`min-h-[36px] rounded-full border px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors cursor-pointer ${
                     active
-                      ? "border-[#ff4d2e] bg-[#ff4d2e] text-[#0b0a0a] font-semibold"
-                      : "border-[#f7f3ec]/16 text-[#f7f3ec]/65 hover:border-[#f7f3ec]/45 hover:text-[#f7f3ec]"
+                      ? "border-[#ec1078] bg-[#ec1078] text-[#f7f4ee] font-semibold"
+                      : "border-[#f7f4ee]/16 text-[#f7f4ee]/65 hover:border-[#f7f4ee]/45 hover:text-[#f7f4ee]"
                   }`}
                 >
                   {industry}
@@ -281,7 +299,7 @@ export function WorkArchiveClient() {
           <div
             role="group"
             aria-label="Archive layout mode"
-            className="inline-flex self-start rounded-full border border-[#f7f3ec]/16 bg-[#141211] p-1 font-mono text-[10px] uppercase tracking-[0.16em]"
+            className="inline-flex self-start rounded-full border border-[#f7f4ee]/16 bg-[#131211] p-1 font-mono text-[10px] uppercase tracking-[0.16em]"
           >
             <button
               type="button"
@@ -289,8 +307,8 @@ export function WorkArchiveClient() {
               onClick={() => setViewMode("editorial")}
               className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-full px-3.5 py-1 transition-colors cursor-pointer ${
                 viewMode === "editorial"
-                  ? "bg-[#f7f3ec] text-[#0b0a0a] font-semibold"
-                  : "text-[#f7f3ec]/65 hover:text-[#f7f3ec]"
+                  ? "bg-[#f7f4ee] text-[#0b0a0a] font-semibold"
+                  : "text-[#f7f4ee]/65 hover:text-[#f7f4ee]"
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
@@ -302,8 +320,8 @@ export function WorkArchiveClient() {
               onClick={() => setViewMode("index")}
               className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-full px-3.5 py-1 transition-colors cursor-pointer ${
                 viewMode === "index"
-                  ? "bg-[#f7f3ec] text-[#0b0a0a] font-semibold"
-                  : "text-[#f7f3ec]/65 hover:text-[#f7f3ec]"
+                  ? "bg-[#f7f4ee] text-[#0b0a0a] font-semibold"
+                  : "text-[#f7f4ee]/65 hover:text-[#f7f4ee]"
               }`}
             >
               <List className="h-3.5 w-3.5" aria-hidden="true" />
@@ -320,7 +338,7 @@ export function WorkArchiveClient() {
             ))}
           </div>
         ) : (
-          <div className="border-t border-[#f7f3ec]/14">
+          <div className="border-t border-[#f7f4ee]/14">
             {filtered.map((project) => (
               <ArchiveIndexRow
                 key={project.slug}

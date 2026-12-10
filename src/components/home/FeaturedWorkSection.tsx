@@ -23,7 +23,7 @@ function SpotlightCard({ project }: { project: CaseStudy }) {
       href={`/work/${project.slug}`}
       onMouseEnter={trigger}
       onFocus={trigger}
-      className="group grid grid-cols-1 overflow-hidden rounded-[2rem] border border-[#0b0a0a]/14 bg-[#0b0a0a] text-[#f7f3ec] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 lg:grid-cols-12"
+      className="group grid grid-cols-1 overflow-hidden rounded-[2rem] border border-[#0b0a0a]/14 bg-[#0b0a0a] text-[#f7f4ee] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 lg:grid-cols-12"
     >
       <div className="relative aspect-[16/10] overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-[440px]">
         <img
@@ -31,38 +31,44 @@ function SpotlightCard({ project }: { project: CaseStudy }) {
           alt={project.heroAlt}
           className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-105"
         />
-        <div className="absolute top-5 left-5 flex items-center gap-2 rounded-full bg-[#0b0a0a]/85 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#f7f3ec] backdrop-blur-md">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#ff4d2e]" />
+        <div className="absolute top-5 left-5 flex items-center gap-2 rounded-full bg-[#0b0a0a]/85 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#f7f4ee] backdrop-blur-md">
+          <span
+            style={{ backgroundColor: project.accentColor }}
+            className="h-1.5 w-1.5 rounded-full"
+          />
           <span>FEATURED · {project.index}</span>
           <span className="opacity-45">/</span>
-          <span className="text-[#d9c5a3]">{project.industry}</span>
+          <span className="text-[#c0b498]">{project.industry}</span>
         </div>
       </div>
 
       <div className="flex flex-col justify-between p-7 sm:p-9 lg:col-span-5 lg:p-11">
         <div>
-          <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-[#d9c5a3]">
+          <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-[#c0b498]">
             <span>{project.category}</span>
             <span>{project.year}</span>
           </div>
 
-          <h3 className="mt-4 font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#f7f3ec] transition-colors group-hover:text-[#ff4d2e]">
+          <h3 className="mt-4 font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#f7f4ee] transition-colors group-hover:text-[#ec1078]">
             {display}
           </h3>
 
-          <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#f7f3ec]/72">
+          <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#f7f4ee]/72">
             {project.summary}
           </p>
 
-          {/* Top 2 Live Result Callouts */}
-          <div className="mt-7 grid grid-cols-2 gap-4 border-t border-[#f7f3ec]/12 pt-6">
+          {/* Top 2 Live Result Callouts in Official Logo Colors */}
+          <div className="mt-7 grid grid-cols-2 gap-4 border-t border-[#f7f4ee]/12 pt-6">
             {project.results.slice(0, 2).map((metric) => (
               <div key={metric.label}>
-                <p className="font-display text-3xl font-extrabold tracking-[-0.04em] text-[#ff4d2e]">
+                <p
+                  style={{ color: metric.color }}
+                  className="font-display text-3xl font-extrabold tracking-[-0.04em]"
+                >
                   {metric.value.toFixed(metric.decimals ?? 0)}
                   {metric.suffix}
                 </p>
-                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#f7f3ec]/60">
+                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#f7f4ee]/60">
                   {metric.label}
                 </p>
               </div>
@@ -70,9 +76,9 @@ function SpotlightCard({ project }: { project: CaseStudy }) {
           </div>
         </div>
 
-        <div className="mt-8 flex items-center justify-between border-t border-[#f7f3ec]/12 pt-5 font-mono text-[11px] uppercase tracking-[0.2em]">
-          <span className="text-[#d9c5a3]">{project.client}</span>
-          <span className="inline-flex items-center gap-2 text-[#f7f3ec] group-hover:text-[#ff4d2e]">
+        <div className="mt-8 flex items-center justify-between border-t border-[#f7f4ee]/12 pt-5 font-mono text-[11px] uppercase tracking-[0.2em]">
+          <span className="text-[#c0b498]">{project.client}</span>
+          <span className="inline-flex items-center gap-2 text-[#f7f4ee] group-hover:text-[#ec1078]">
             <span>CASE STUDY</span>
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
@@ -91,7 +97,7 @@ function EditorialWorkCard({ project }: { project: CaseStudy }) {
       href={`/work/${project.slug}`}
       onMouseEnter={trigger}
       onFocus={trigger}
-      className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-[#0b0a0a]/12 bg-[#e7dfd1]/75 p-3 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[#0b0a0a]/30 scroll-entry-rise"
+      className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-[#0b0a0a]/12 bg-[#eae3d5]/80 p-3 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[#0b0a0a]/30 scroll-entry-rise"
     >
       <div className="relative aspect-[4/3.4] w-full overflow-hidden rounded-[1.25rem] bg-[#0b0a0a]">
         <img
@@ -100,15 +106,18 @@ function EditorialWorkCard({ project }: { project: CaseStudy }) {
           className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-105"
         />
 
-        <div className="absolute top-3.5 left-3.5 flex items-center gap-2 rounded-full bg-[#0b0a0a]/85 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#f7f3ec] backdrop-blur-sm">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#ff4d2e]" />
+        <div className="absolute top-3.5 left-3.5 flex items-center gap-2 rounded-full bg-[#0b0a0a]/85 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#f7f4ee] backdrop-blur-sm">
+          <span
+            style={{ backgroundColor: project.accentColor }}
+            className="h-1.5 w-1.5 rounded-full"
+          />
           <span>{project.index}</span>
           <span className="opacity-45">/</span>
           <span>{project.industry}</span>
         </div>
 
         {topMetric && (
-          <div className="absolute right-3.5 bottom-3.5 rounded-full bg-[#f2ede4]/95 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0b0a0a]">
+          <div className="absolute right-3.5 bottom-3.5 rounded-full bg-[#f4f0e8]/95 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0b0a0a]">
             {topMetric.value.toFixed(topMetric.decimals ?? 0)}
             {topMetric.suffix} {topMetric.label}
           </div>
@@ -118,7 +127,7 @@ function EditorialWorkCard({ project }: { project: CaseStudy }) {
       <div className="flex flex-1 flex-col justify-between px-3 pt-5 pb-3">
         <div>
           <div className="flex items-baseline justify-between gap-3">
-            <h3 className="font-display text-2xl font-extrabold leading-tight tracking-[-0.03em] text-[#0b0a0b] transition-colors group-hover:text-[#d9381c]">
+            <h3 className="font-display text-2xl font-extrabold leading-tight tracking-[-0.03em] text-[#0b0a0a] transition-colors group-hover:text-[#c40b63]">
               {display}
             </h3>
             <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.18em] text-[#0b0a0a]/55">
@@ -132,7 +141,7 @@ function EditorialWorkCard({ project }: { project: CaseStudy }) {
 
         <div className="mt-5 flex items-center justify-between border-t border-[#0b0a0a]/12 pt-3.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#0b0a0a]/70">
           <span className="truncate pr-3">{project.category}</span>
-          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0b0a0a] text-[#f7f3ec] transition-colors group-hover:bg-[#ff4d2e] group-hover:text-[#0b0a0a]">
+          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0b0a0a] text-[#f7f4ee] transition-colors group-hover:bg-[#ec1078] group-hover:text-[#f7f4ee]">
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
         </div>
@@ -163,18 +172,18 @@ export function FeaturedWorkSection() {
   });
 
   return (
-    <section className="relative bg-[#f2ede4] py-24 sm:py-32 lg:py-36 text-[#0b0a0a]">
+    <section className="relative bg-[#f4f0e8] py-24 sm:py-32 lg:py-36 text-[#0b0a0a]">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Section Header */}
         <div className="mb-10 flex flex-col gap-6 border-b border-[#0b0a0a]/15 pb-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#d9381c]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#c40b63]">
               04 / SELECTED WORK
             </p>
             <BlockReveal blockColor="#0b0a0a" stagger={0.14} className="mt-3">
               <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.0] tracking-[-0.04em] text-[#0b0a0a]">
                 Work built to{" "}
-                <span className="font-serif italic font-normal text-[#d9381c]">
+                <span className="font-serif italic font-normal text-[#c40b63]">
                   command
                 </span>{" "}
                 attention.
@@ -186,8 +195,8 @@ export function FeaturedWorkSection() {
             <AnimatedButton
               label="ALL PROJECTS (04)"
               href="/work"
-              className="rounded-full bg-[#0b0a0a] text-[#f7f3ec] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em]"
-              hoverClassName="bg-[#ff4d2e] text-[#0b0a0a]"
+              className="rounded-full bg-[#0b0a0a] text-[#f7f4ee] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em]"
+              hoverClassName="bg-[#ec1078] text-[#f7f4ee]"
             />
           </div>
         </div>
@@ -211,7 +220,7 @@ export function FeaturedWorkSection() {
                 }}
                 className={`shrink-0 min-h-[36px] rounded-full border px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors cursor-pointer ${
                   active
-                    ? "border-[#0b0a0a] bg-[#0b0a0a] text-[#f7f3ec]"
+                    ? "border-[#0b0a0a] bg-[#0b0a0a] text-[#f7f4ee]"
                     : "border-[#0b0a0a]/18 bg-transparent text-[#0b0a0a]/70 hover:border-[#0b0a0a] hover:text-[#0b0a0a]"
                 }`}
               >
@@ -266,7 +275,7 @@ export function FeaturedWorkSection() {
                     onClick={() => setSlideIndex(idx)}
                     className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                       slideIndex === idx
-                        ? "w-8 bg-[#ff4d2e]"
+                        ? "w-8 bg-[#ec1078]"
                         : "w-2 bg-[#0b0a0a]/25"
                     }`}
                   />

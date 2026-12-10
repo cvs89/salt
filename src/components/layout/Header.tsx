@@ -133,48 +133,48 @@ export function Header() {
       <header className="fixed top-0 left-0 right-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4 pointer-events-none">
         <a
           href="#main-content"
-          className="visually-hidden fixed top-4 left-4 z-[80] rounded-full bg-[#ff4d2e] px-4 py-2 font-mono text-xs uppercase tracking-widest text-[#f7f3ec] pointer-events-auto"
+          className="visually-hidden fixed top-4 left-4 z-[80] rounded-full bg-[#ec1078] px-4 py-2 font-mono text-xs uppercase tracking-widest text-[#f7f4ee] pointer-events-auto"
         >
           Skip to main content
         </a>
 
-        {/* Floating Obsidian Glass Pill Bar — radically distinct from v1 full-bleed white header */}
+        {/* Floating Obsidian Glass Pill Bar featuring Official SALT Worldwide Logo */}
         <div
           className={`pointer-events-auto mx-auto flex max-w-[1400px] items-center justify-between rounded-full border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             scrolled
-              ? "h-14 border-[#f7f3ec]/14 bg-[#0b0a0a]/88 px-4 sm:px-6 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.7)] backdrop-blur-xl"
-              : "h-16 border-[#f7f3ec]/10 bg-[#141211]/75 px-5 sm:px-7 backdrop-blur-md"
+              ? "h-15 border-[#f7f4ee]/14 bg-[#0b0a0a]/92 px-4 sm:px-6 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.75)] backdrop-blur-xl"
+              : "h-[68px] border-[#f7f4ee]/12 bg-[#131211]/82 px-5 sm:px-7 backdrop-blur-md"
           }`}
         >
-          {/* Left: Atelier Wordmark + Live Mumbai Pulse */}
+          {/* Left: Official SALT Worldwide Logo + Live Mumbai Pulse */}
           <div className="flex items-center gap-4">
             <Link
               href="/"
               aria-label="SALT Worldwide Home"
               onClick={() => setMenuOpen(false)}
-              className="group inline-flex items-center gap-2.5"
+              className="group inline-flex items-center py-1"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#ff4d2e] font-display text-xs font-extrabold tracking-tighter text-[#0b0a0a] transition-transform duration-300 group-hover:rotate-12">
-                S
-              </span>
-              <span className="font-display text-lg sm:text-xl font-extrabold tracking-[-0.04em] text-[#f7f3ec]">
-                SALT
-                <sup className="ml-0.5 font-mono text-[9px] font-normal text-[#d9c5a3]">
-                  ®
-                </sup>
-              </span>
+              <img
+                src="/images/salt-logo-dark.png"
+                alt="SALT Worldwide"
+                width={386}
+                height={284}
+                className={`w-auto object-contain transition-all duration-300 group-hover:scale-[1.04] ${
+                  scrolled ? "h-9 sm:h-10" : "h-10 sm:h-11"
+                }`}
+              />
             </Link>
 
-            <div className="hidden xl:flex items-center gap-2.5 border-l border-[#f7f3ec]/15 pl-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[#d9c5a3]/80">
+            <div className="hidden xl:flex items-center gap-2.5 border-l border-[#f7f4ee]/15 pl-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[#c0b498]">
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-[#ff4d2e]"
+                className="h-1.5 w-1.5 rounded-full bg-[#a0cc38]"
               />
               <span>#NOTWITHOUTUS</span>
               {mumbaiTime && (
                 <>
-                  <span className="text-[#f7f3ec]/25">·</span>
-                  <span className="text-[#f7f3ec]/65">MUMBAI {mumbaiTime}</span>
+                  <span className="text-[#f7f4ee]/25">·</span>
+                  <span className="text-[#f7f4ee]/65">MUMBAI {mumbaiTime}</span>
                 </>
               )}
             </div>
@@ -182,7 +182,7 @@ export function Header() {
 
           {/* Center: Desktop Pill Nav Links */}
           <nav aria-label="Primary" className="hidden md:flex items-center">
-            <ul className="flex items-center gap-1 rounded-full border border-[#f7f3ec]/10 bg-[#0b0a0a]/60 px-2 py-1 font-mono text-[11px] tracking-[0.18em] text-[#f7f3ec]/85">
+            <ul className="flex items-center gap-1 rounded-full border border-[#f7f4ee]/10 bg-[#0b0a0a]/65 px-2 py-1 font-mono text-[11px] tracking-[0.18em] text-[#f7f4ee]/85">
               {NAV_ITEMS.map((item) => {
                 const isActive =
                   item.href === "/work" && pathname.startsWith("/work");
@@ -193,8 +193,8 @@ export function Header() {
                       label={item.label}
                       className={`rounded-full px-4 py-1.5 no-underline hover:no-underline transition-colors ${
                         isActive
-                          ? "bg-[#f7f3ec]/12 text-[#ff4d2e]"
-                          : "hover:bg-[#f7f3ec]/8 hover:text-[#f7f3ec]"
+                          ? "bg-[#ec1078]/18 text-[#ec1078]"
+                          : "hover:bg-[#f7f4ee]/8 hover:text-[#f7f4ee]"
                       }`}
                     />
                   </li>
@@ -216,10 +216,10 @@ export function Header() {
                   }
                 }}
                 aria-label={`Brief mix has ${selectedDisciplines.length} disciplines selected`}
-                className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-[#d9c5a3]/25 bg-[#d9c5a3]/8 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#d9c5a3] transition-colors hover:border-[#ff4d2e] hover:text-[#f7f3ec]"
+                className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-[#c0b498]/30 bg-[#c0b498]/10 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#c0b498] transition-colors hover:border-[#34c4f4] hover:text-[#f7f4ee]"
               >
                 <span>MIX</span>
-                <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#ff4d2e] px-1 font-mono text-[9px] font-semibold text-[#0b0a0a]">
+                <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#ec1078] px-1 font-mono text-[9px] font-semibold text-[#f7f4ee]">
                   {selectedDisciplines.length}
                 </span>
               </a>
@@ -228,8 +228,8 @@ export function Header() {
             <AnimatedButton
               label="LET'S TALK"
               href="#contact"
-              className="rounded-full bg-[#f7f3ec] text-[#0b0a0a] px-5 py-2 font-mono text-[11px] font-semibold tracking-[0.18em]"
-              hoverClassName="bg-[#ff4d2e] text-[#f7f3ec]"
+              className="rounded-full bg-[#f7f4ee] text-[#0b0a0a] px-5 py-2 font-mono text-[11px] font-semibold tracking-[0.18em]"
+              hoverClassName="bg-[#ec1078] text-[#f7f4ee]"
             />
           </div>
 
@@ -240,20 +240,20 @@ export function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation-drawer"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#f7f3ec]/20 bg-[#1c1917] px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#f7f3ec] cursor-pointer"
+            className="md:hidden inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#f7f4ee]/20 bg-[#1b1917] px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#f7f4ee] cursor-pointer"
           >
             <span>{menuOpen ? "CLOSE" : "MENU"}</span>
             <span
               aria-hidden="true"
               className={`h-2 w-2 rounded-full transition-colors ${
-                menuOpen ? "bg-[#ff4d2e]" : "bg-[#d9c5a3]"
+                menuOpen ? "bg-[#ec1078]" : "bg-[#fcb040]"
               }`}
             />
           </button>
         </div>
       </header>
 
-      {/* Fullscreen Top-Drop Editorial Mobile Drawer in Deep Obsidian & Vermilion */}
+      {/* Fullscreen Top-Drop Editorial Mobile Drawer in Deep Obsidian & SALT Logo Spectrum */}
       <div
         id="mobile-navigation-drawer"
         ref={drawerRef}
@@ -261,17 +261,17 @@ export function Header() {
         aria-modal="true"
         aria-label="Mobile Navigation"
         style={{ transform: "translateY(-100%)", visibility: "hidden" }}
-        className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#0b0a0a] px-6 pt-24 pb-8 text-[#f7f3ec] md:hidden"
+        className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#0b0a0a] px-6 pt-24 pb-8 text-[#f7f4ee] md:hidden"
       >
         <nav aria-label="Mobile Primary">
           <div ref={linksRef} className="flex flex-col">
             {[
-              { label: "HOME", href: "/" },
-              ...NAV_ITEMS.map((item) => ({
-                label: item.label,
-                href: isHome ? item.homeHash : item.href,
-              })),
-              { label: "LET'S TALK", href: "#contact" },
+              { label: "HOME", href: "/", color: "#ec1078" },
+              { label: "ABOUT", href: isHome ? "#about" : "/#about", color: "#34c4f4" },
+              { label: "SERVICES", href: isHome ? "#services" : "/#services", color: "#fcb040" },
+              { label: "WORK", href: "/work", color: "#a0cc38" },
+              { label: "BLOG", href: isHome ? "#blog" : "/#blog", color: "#c0b498" },
+              { label: "LET'S TALK", href: "#contact", color: "#ec1078" },
             ].map((item, idx) => (
               <Link
                 key={item.label}
@@ -289,31 +289,45 @@ export function Header() {
                     }
                   }
                 }}
-                className="group flex items-center justify-between border-b border-[#f7f3ec]/12 py-3.5 sm:py-4"
+                className="group flex items-center justify-between border-b border-[#f7f4ee]/12 py-3.5 sm:py-4"
               >
                 <div className="flex items-baseline gap-4">
-                  <span className="font-mono text-xs tracking-[0.2em] text-[#ff4d2e]">
+                  <span
+                    style={{ color: item.color }}
+                    className="font-mono text-xs tracking-[0.2em]"
+                  >
                     0{idx + 1}
                   </span>
-                  <span className="font-serif italic text-3xl sm:text-5xl text-[#f7f3ec] transition-transform duration-300 group-hover:translate-x-2">
+                  <span className="font-serif italic text-3xl sm:text-5xl text-[#f7f4ee] transition-transform duration-300 group-hover:translate-x-2">
                     {item.label}
                   </span>
                 </div>
                 <ArrowUpRight
                   aria-hidden="true"
-                  className="h-5 w-5 text-[#d9c5a3] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                  className="h-5 w-5 text-[#c0b498] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                 />
               </Link>
             ))}
           </div>
         </nav>
 
-        <div className="mt-8 flex flex-wrap items-end justify-between gap-4 border-t border-[#f7f3ec]/15 pt-5 font-mono text-[11px] uppercase tracking-[0.18em]">
-          <div>
-            <p className="font-semibold text-[#f7f3ec]">SALT WORLDWIDE</p>
-            <p className="mt-1 text-[#d9c5a3]/80">hello@saltworldwide.com</p>
+        <div className="mt-8 flex flex-wrap items-end justify-between gap-4 border-t border-[#f7f4ee]/15 pt-5 font-mono text-[11px] uppercase tracking-[0.18em]">
+          <div className="flex items-center gap-3">
+            <img
+              src="/images/salt-logo-dark.png"
+              alt="SALT Worldwide"
+              width={386}
+              height={284}
+              className="h-10 w-auto object-contain"
+            />
+            <div>
+              <p className="font-semibold text-[#f7f4ee]">SALT WORLDWIDE</p>
+              <p className="mt-0.5 text-[10px] text-[#c0b498]">
+                hello@saltworldwide.com
+              </p>
+            </div>
           </div>
-          <span className="rounded-full border border-[#ff4d2e]/40 bg-[#ff4d2e]/15 px-3 py-1.5 text-[#ff4d2e]">
+          <span className="rounded-full border border-[#ec1078]/45 bg-[#ec1078]/15 px-3 py-1.5 text-[#ec1078]">
             #NOTWITHOUTUS
           </span>
         </div>

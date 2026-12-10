@@ -6,17 +6,21 @@
   --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: var(--font-ibm-mono), ui-monospace, monospace;
 
-  /* Atelier Noir & Travertine Palette — 100% distinct from v1 PDF */
+  /* Official SALT Logo Palette (sampled directly from saltworldwide.in logo) */
+  --color-salt-magenta: #ec1078;
+  --color-salt-magenta-deep: #c40b63;
+  --color-salt-cyan: #34c4f4;
+  --color-salt-amber: #fcb040;
+  --color-salt-lime: #a0cc38;
+  --color-salt-stone: #c0b498;
+
+  /* Atelier Noir & Mineral Stone Editorial Surfaces */
   --color-obsidian: #0b0a0a;
-  --color-obsidian-soft: #141211;
-  --color-obsidian-elevated: #1c1917;
-  --color-travertine: #f2ede4;
-  --color-travertine-soft: #e7dfd1;
-  --color-ivory: #f7f3ec;
-  --color-vermilion: #ff4d2e;
-  --color-vermilion-deep: #d9381c;
-  --color-champagne: #d9c5a3;
-  --color-ember: #e88b5a;
+  --color-obsidian-soft: #131211;
+  --color-obsidian-elevated: #1b1917;
+  --color-travertine: #f4f0e8;
+  --color-travertine-soft: #eae3d5;
+  --color-ivory: #f7f4ee;
 
   --ease-expo: cubic-bezier(0.76, 0, 0.24, 1);
   --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -24,7 +28,7 @@
 
 :root {
   --background: #0b0a0a;
-  --foreground: #f7f3ec;
+  --foreground: #f7f4ee;
 }
 
 html {
@@ -60,7 +64,7 @@ body {
 
 /* Subtle architectural editorial film grain overlay */
 .atelier-grain {
-  background-image: radial-gradient(rgba(247, 243, 236, 0.05) 1px, transparent 0);
+  background-image: radial-gradient(rgba(192, 180, 152, 0.065) 1px, transparent 0);
   background-size: 24px 24px;
 }
 
@@ -77,9 +81,9 @@ body {
   white-space: nowrap !important;
 }
 
-/* High-contrast keyboard focus indicators */
+/* High-contrast keyboard focus indicators using SALT Logo Magenta */
 :where(a:any-link, button, input, textarea, [tabindex]):focus-visible {
-  outline: 2.5px solid #ff4d2e;
+  outline: 2.5px solid #ec1078;
   outline-offset: 3px;
 }
 
@@ -100,7 +104,7 @@ body {
   will-change: transform;
 }
 
-/* Native CSS Scroll-Driven Top Progress Bar (with JS fallback in ScrollProgressBar) */
+/* Native CSS Scroll-Driven Top Progress Bar in Official S·A·L·T Spectrum */
 .salt-scroll-progress {
   position: fixed;
   top: 0;
@@ -108,7 +112,13 @@ body {
   right: 0;
   height: 3px;
   z-index: 70;
-  background: linear-gradient(90deg, #ff4d2e 0%, #e88b5a 60%, #d9c5a3 100%);
+  background: linear-gradient(
+    90deg,
+    #ec1078 0%,
+    #34c4f4 34%,
+    #fcb040 68%,
+    #a0cc38 100%
+  );
   transform-origin: 0 50%;
   transform: scaleX(0);
   pointer-events: none;
@@ -212,7 +222,7 @@ dialog.atelier-dialog[open] {
 }
 
 dialog.atelier-dialog::backdrop {
-  background: rgba(11, 10, 10, 0.78);
+  background: rgba(11, 10, 10, 0.8);
   backdrop-filter: blur(10px);
   opacity: 0;
   transition:
@@ -241,6 +251,6 @@ dialog.atelier-dialog[open]::backdrop {
 
 /* Selection styling */
 ::selection {
-  background-color: #ff4d2e;
-  color: #f7f3ec;
+  background-color: #ec1078;
+  color: #f7f4ee;
 }

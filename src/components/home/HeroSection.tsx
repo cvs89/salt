@@ -13,6 +13,7 @@ const HERO_FRAMES = [
     id: "team",
     label: "01 · #NOTWITHOUTUS",
     caption: "SALT WORLDWIDE CREATIVE LEADS",
+    accent: "#a0cc38",
     src: "/images/hero-salt.png",
     alt: "SALT Worldwide team portrait with #NOTWITHOUTUS graphic on halftone lime backdrop",
   },
@@ -20,6 +21,7 @@ const HERO_FRAMES = [
     id: "ooh",
     label: "02 · PUNJAB SIND",
     caption: "ARCHITECTURAL TRANSIT TAKEOVER",
+    accent: "#34c4f4",
     src: "/images/billboard-corridor.jpg",
     alt: "Punjab Sind large-format architectural transit corridor billboard installation",
   },
@@ -27,6 +29,7 @@ const HERO_FRAMES = [
     id: "night",
     label: "03 · NEON DISTRICT",
     caption: "EXPERIENTIAL URBAN SIGNAGE",
+    accent: "#ec1078",
     src: "/images/neon-district.jpg",
     alt: "Neon District illuminated multi-level facade signage at night",
   },
@@ -34,20 +37,21 @@ const HERO_FRAMES = [
     id: "digital",
     label: "04 · PULSE COLLECTIVE",
     caption: "SOCIAL-PROOF PERFORMANCE ENGINE",
+    accent: "#fcb040",
     src: "/images/collage-digital.jpg",
     alt: "Consumer product review interface and digital engagement showcase",
   },
 ];
 
 const MARQUEE_TOKENS = [
-  "#NOTWITHOUTUS",
-  "CONTENT",
-  "STRATEGY",
-  "MEDIA",
-  "DESIGN",
-  "INFLUENCER",
-  "MUMBAI · GLOBAL",
-  "THE RIGHT MIX",
+  { text: "#NOTWITHOUTUS", color: "#ec1078" },
+  { text: "CONTENT", color: "#f7f4ee" },
+  { text: "STRATEGY", color: "#c0b498" },
+  { text: "MEDIA", color: "#34c4f4" },
+  { text: "DESIGN", color: "#fcb040" },
+  { text: "INFLUENCER", color: "#a0cc38" },
+  { text: "MUMBAI · GLOBAL", color: "#f7f4ee" },
+  { text: "THE RIGHT MIX", color: "#c0b498" },
 ];
 
 interface HeroShutterStripProps {
@@ -114,16 +118,16 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       aria-label="SALT Worldwide Hero"
-      className="relative overflow-hidden bg-[#0b0a0a] pt-24 sm:pt-28 lg:pt-32 text-[#f7f3ec] atelier-grain"
+      className="relative overflow-hidden bg-[#0b0a0a] pt-24 sm:pt-28 lg:pt-32 text-[#f7f4ee] atelier-grain"
     >
-      {/* Warm architectural vermilion ambient glow */}
+      {/* Subtle Logo-Harmonized Ambient Auras (Magenta & Cyan) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 right-[-8%] h-[34rem] w-[34rem] rounded-full bg-[#ff4d2e]/16 blur-[130px]"
+        className="pointer-events-none absolute -top-40 right-[-8%] h-[34rem] w-[34rem] rounded-full bg-[#ec1078]/14 blur-[135px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-20 left-[-10%] h-[26rem] w-[26rem] rounded-full bg-[#d9c5a3]/8 blur-[120px]"
+        className="pointer-events-none absolute bottom-20 left-[-10%] h-[26rem] w-[26rem] rounded-full bg-[#34c4f4]/10 blur-[130px]"
       />
 
       {/* Vertical Cinema Shutter SVG ClipPath on Scroll */}
@@ -149,30 +153,30 @@ export function HeroSection() {
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Top Metadata Coordinates Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f7f3ec]/12 pb-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em]">
-          <div className="flex flex-wrap items-center gap-3 text-[#d9c5a3]">
-            <span className="inline-flex items-center gap-2 text-[#ff4d2e]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#ff4d2e]" />
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f7f4ee]/12 pb-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em]">
+          <div className="flex flex-wrap items-center gap-3 text-[#c0b498]">
+            <span className="inline-flex items-center gap-2 text-[#ec1078]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#ec1078]" />
               CREATIVE &amp; CULTURE AGENCY
             </span>
-            <span className="text-[#f7f3ec]/25">/</span>
-            <span className="text-[#f7f3ec]/70">MUMBAI · GLOBAL · 2026</span>
+            <span className="text-[#f7f4ee]/25">/</span>
+            <span className="text-[#f7f4ee]/70">MUMBAI · GLOBAL · 2026</span>
           </div>
-          <span className="text-[#f7f3ec]/60">#NOTWITHOUTUS</span>
+          <span className="text-[#c0b498]">#NOTWITHOUTUS</span>
         </div>
 
-        {/* Asymmetric Split Editorial Hero — ZERO resemblance to PDF full-bleed lime banner */}
+        {/* Asymmetric Split Editorial Hero */}
         <div className="grid grid-cols-1 gap-12 py-12 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-16">
           {/* Left: Monumental Typography & Positioning */}
           <div className="lg:col-span-6 xl:col-span-6">
             <BlockReveal
               animateOnScroll={false}
-              blockColor="#ff4d2e"
+              blockColor="#ec1078"
               stagger={0.12}
             >
-              <h1 className="font-display text-[clamp(2.65rem,5.4vw,4.85rem)] font-extrabold leading-[0.96] tracking-[-0.045em] text-[#f7f3ec]">
+              <h1 className="font-display text-[clamp(2.5rem,5.4vw,4.85rem)] font-extrabold leading-[0.96] tracking-[-0.045em] text-[#f7f4ee]">
                 Culture, strategy{" "}
-                <span className="font-serif italic font-normal text-[#d9c5a3]">
+                <span className="font-serif italic font-normal text-[#c0b498]">
                   &amp; media
                 </span>{" "}
                 mixed to move markets.
@@ -183,7 +187,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-7 max-w-xl text-base sm:text-lg leading-relaxed text-[#f7f3ec]/72"
+              className="mt-7 max-w-xl text-base sm:text-lg leading-relaxed text-[#f7f4ee]/74"
             >
               SALT Worldwide fuses Content, Strategy, Media, Design, and
               Influencer culture under one roof—building brand worlds that own
@@ -200,19 +204,19 @@ export function HeroSection() {
               <AnimatedButton
                 label="EXPLORE WORK"
                 href="/work"
-                className="rounded-full bg-[#ff4d2e] text-[#0b0a0a] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em]"
-                hoverClassName="bg-[#f7f3ec] text-[#0b0a0a]"
+                className="rounded-full bg-[#ec1078] text-[#f7f4ee] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em]"
+                hoverClassName="bg-[#f7f4ee] text-[#0b0a0a]"
               />
               <AnimatedButton
                 label="START A BRIEF"
                 href="#contact"
-                className="rounded-full border border-[#f7f3ec]/25 text-[#f7f3ec] px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.18em]"
-                hoverClassName="bg-[#d9c5a3] text-[#0b0a0a]"
+                className="rounded-full border border-[#f7f4ee]/25 text-[#f7f4ee] px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.18em]"
+                hoverClassName="bg-[#fcb040] text-[#0b0a0a]"
               />
               <ScrambleLink
                 href="#about"
                 label="SCROLL TO EXPLORE ↓"
-                className="w-full sm:w-auto sm:ml-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#d9c5a3] hover:text-[#ff4d2e]"
+                className="w-full sm:w-auto sm:ml-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#c0b498] hover:text-[#34c4f4]"
               />
             </motion.div>
           </div>
@@ -222,19 +226,24 @@ export function HeroSection() {
             style={{ y: stageY }}
             className="lg:col-span-6 xl:col-span-6 will-change-transform"
           >
-            <div className="rounded-[2rem] border border-[#f7f3ec]/14 bg-[#141211] p-3 sm:p-4 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.85)]">
+            <div className="rounded-[2rem] border border-[#f7f4ee]/14 bg-[#131211] p-3 sm:p-4 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.85)]">
               {/* Top Filmstrip Header */}
-              <div className="mb-3 flex items-center justify-between gap-2 px-1.5 sm:px-2 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#f7f3ec]/60">
+              <div className="mb-3 flex items-center justify-between gap-2 px-1.5 sm:px-2 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#f7f4ee]/60">
                 <span className="inline-flex shrink-0 items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#ff4d2e]" />
+                  <span
+                    style={{ backgroundColor: current.accent }}
+                    className="h-2 w-2 rounded-full transition-colors duration-300"
+                  />
                   <span>REEL 0{activeFrame + 1} / 0{HERO_FRAMES.length}</span>
                 </span>
-                <span className="truncate text-right text-[#d9c5a3]">{current.caption}</span>
+                <span className="truncate text-right text-[#c0b498]">
+                  {current.caption}
+                </span>
               </div>
 
               {/* Clipped Media Aperture */}
               <div
-                className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.35rem] bg-[#1c1917]"
+                className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.35rem] bg-[#1b1917]"
                 style={
                   stripCount > 0
                     ? { clipPath: "url(#hero-vertical-shutters)" }
@@ -274,10 +283,18 @@ export function HeroSection() {
                       type="button"
                       aria-pressed={isActive}
                       onClick={() => setActiveFrame(idx)}
+                      style={
+                        isActive
+                          ? {
+                              borderColor: frame.accent,
+                              backgroundColor: `${frame.accent}22`,
+                            }
+                          : undefined
+                      }
                       className={`min-h-[38px] truncate rounded-xl border px-2.5 sm:px-3 py-2 text-left font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.08em] sm:tracking-[0.14em] transition-colors cursor-pointer ${
                         isActive
-                          ? "border-[#ff4d2e] bg-[#ff4d2e]/15 text-[#f7f3ec]"
-                          : "border-[#f7f3ec]/10 bg-[#0b0a0a]/60 text-[#f7f3ec]/55 hover:border-[#f7f3ec]/25 hover:text-[#f7f3ec]"
+                          ? "text-[#f7f4ee]"
+                          : "border-[#f7f4ee]/10 bg-[#0b0a0a]/60 text-[#f7f4ee]/55 hover:border-[#f7f4ee]/25 hover:text-[#f7f4ee]"
                       }`}
                     >
                       {frame.label}
@@ -289,25 +306,27 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Agency Signals Strip (4 Real SALT Metrics) */}
-        <div className="grid grid-cols-2 gap-4 border-t border-[#f7f3ec]/12 py-8 lg:grid-cols-4 lg:gap-8">
+        {/* Agency Signals Strip (4 Real SALT Metrics in S·A·L·T Spectrum) */}
+        <div className="grid grid-cols-2 gap-4 border-t border-[#f7f4ee]/12 py-8 lg:grid-cols-4 lg:gap-8">
           {AGENCY_SIGNALS.map((signal) => (
             <div key={signal.label} className="group">
-              <p className="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.04em] text-[#f7f3ec]">
+              <p className="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.04em] text-[#f7f4ee]">
                 {signal.value.toFixed(signal.decimals ?? 0)}
-                <span className="text-[#ff4d2e]">{signal.suffix}</span>
+                <span style={{ color: signal.accentColor }}>
+                  {signal.suffix}
+                </span>
               </p>
-              <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#d9c5a3]">
+              <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#c0b498]">
                 {signal.label}
               </p>
-              <p className="mt-1 text-xs text-[#f7f3ec]/50">{signal.detail}</p>
+              <p className="mt-1 text-xs text-[#f7f4ee]/50">{signal.detail}</p>
             </div>
           ))}
         </div>
       </div>
 
       {/* Accessible Pauseable Kinetic Marquee Ribbon (WCAG 2.2.2 compliant) */}
-      <div className="relative border-y border-[#f7f3ec]/12 bg-[#141211] py-3.5">
+      <div className="relative border-y border-[#f7f4ee]/12 bg-[#131211] py-3.5">
         <div className="flex items-center">
           <div className="overflow-hidden flex-1">
             <div
@@ -318,20 +337,22 @@ export function HeroSection() {
                 <div
                   key={dup}
                   aria-hidden={dup === 1}
-                  className="flex shrink-0 items-center gap-8 pr-8 font-mono text-xs uppercase tracking-[0.28em] text-[#f7f3ec]/75"
+                  className="flex shrink-0 items-center gap-8 pr-8 font-mono text-xs uppercase tracking-[0.28em]"
                 >
                   {MARQUEE_TOKENS.map((token) => (
-                    <span key={`${dup}-${token}`} className="inline-flex items-center gap-8">
+                    <span
+                      key={`${dup}-${token.text}`}
+                      className="inline-flex items-center gap-8"
+                    >
                       <span
+                        style={{ color: token.color }}
                         className={
-                          token === "#NOTWITHOUTUS"
-                            ? "font-semibold text-[#ff4d2e]"
-                            : ""
+                          token.text === "#NOTWITHOUTUS" ? "font-semibold" : "opacity-85"
                         }
                       >
-                        {token}
+                        {token.text}
                       </span>
-                      <span aria-hidden="true" className="text-[#d9c5a3]/40">
+                      <span aria-hidden="true" className="text-[#c0b498]/35">
                         ✦
                       </span>
                     </span>
@@ -341,11 +362,11 @@ export function HeroSection() {
             </div>
           </div>
 
-          <div className="shrink-0 border-l border-[#f7f3ec]/12 bg-[#141211] px-3 sm:px-5">
+          <div className="shrink-0 border-l border-[#f7f4ee]/12 bg-[#131211] px-3 sm:px-5">
             <button
               type="button"
               onClick={() => setMarqueePaused((p) => !p)}
-              className="inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-[#f7f3ec]/18 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#d9c5a3] transition-colors hover:border-[#ff4d2e] hover:text-[#f7f3ec] cursor-pointer"
+              className="inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-[#f7f4ee]/18 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#c0b498] transition-colors hover:border-[#ec1078] hover:text-[#f7f4ee] cursor-pointer"
             >
               {marqueePaused ? (
                 <>

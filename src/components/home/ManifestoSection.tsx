@@ -20,7 +20,7 @@ export function ManifestoSection() {
   return (
     <section
       id="about"
-      className="relative bg-[#f2ede4] py-24 sm:py-32 lg:py-40 text-[#0b0a0a]"
+      className="relative bg-[#f4f0e8] py-24 sm:py-32 lg:py-40 text-[#0b0a0a]"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Editorial Chapter Header */}
@@ -35,17 +35,17 @@ export function ManifestoSection() {
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Sticky Editorial Column */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <BlockReveal blockColor="#ff4d2e" stagger={0.13}>
+            <BlockReveal blockColor="#ec1078" stagger={0.13}>
               <h2 className="font-display text-[clamp(2.35rem,9vw,4.2rem)] font-extrabold leading-[0.94] tracking-[-0.045em] text-[#0b0a0a]">
                 The right{" "}
-                <span className="font-serif italic font-normal text-[#d9381c]">
+                <span className="font-serif italic font-normal text-[#c40b63]">
                   mix
                 </span>{" "}
                 can change everything.
               </h2>
             </BlockReveal>
 
-            <div className="mt-8 space-y-5 text-base sm:text-lg leading-relaxed text-[#0b0a0a]/75">
+            <div className="mt-8 space-y-5 text-base sm:text-lg leading-relaxed text-[#0b0a0a]/76">
               <p>
                 Brands rarely stall because they lack ambition—they stall
                 because strategy, design, media, and creator culture operate in
@@ -62,8 +62,8 @@ export function ManifestoSection() {
               <AnimatedButton
                 label="EXPLORE WORK"
                 href="/work"
-                className="rounded-full bg-[#0b0a0a] text-[#f7f3ec] px-8 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em]"
-                hoverClassName="bg-[#ff4d2e] text-[#0b0a0a]"
+                className="rounded-full bg-[#0b0a0a] text-[#f7f4ee] px-8 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em]"
+                hoverClassName="bg-[#ec1078] text-[#f7f4ee]"
               />
               <span className="rounded-full border border-[#0b0a0a]/20 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.28em] text-[#0b0a0a]">
                 #NOTWITHOUTUS
@@ -71,7 +71,7 @@ export function ManifestoSection() {
             </div>
           </div>
 
-          {/* Right: Museum-Style 3-Plate Architectural Contact Sheet (Zero PDF floating color squares) */}
+          {/* Right: Museum-Style 3-Plate Architectural Contact Sheet */}
           <div ref={platesRef} className="lg:col-span-7 space-y-6">
             {/* Primary Plate 01 with Scroll-Driven VerticalStripReveal */}
             <figure className="overflow-hidden rounded-[1.75rem] border border-[#0b0a0a]/12 bg-[#0b0a0a] p-3">
@@ -82,9 +82,9 @@ export function ManifestoSection() {
                   className="aspect-[16/10] w-full"
                 />
               </div>
-              <figcaption className="mt-3 flex items-center justify-between px-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#f7f3ec]/70">
+              <figcaption className="mt-3 flex items-center justify-between px-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#f7f4ee]/70">
                 <span>PLATE 01 · SPATIAL MEDIA</span>
-                <span className="text-[#d9c5a3]">ARCHITECTURAL SCALE</span>
+                <span className="text-[#34c4f4]">ARCHITECTURAL SCALE</span>
               </figcaption>
             </figure>
 
@@ -92,7 +92,7 @@ export function ManifestoSection() {
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <motion.figure
                 style={{ y: leftPlateY }}
-                className="overflow-hidden rounded-[1.5rem] border border-[#0b0a0a]/12 bg-[#e7dfd1] p-3 will-change-transform"
+                className="overflow-hidden rounded-[1.5rem] border border-[#0b0a0a]/12 bg-[#eae3d5] p-3 will-change-transform"
               >
                 <div className="overflow-hidden rounded-[1rem] bg-[#0b0a0a]">
                   <img
@@ -109,7 +109,7 @@ export function ManifestoSection() {
 
               <motion.figure
                 style={{ y: rightPlateY }}
-                className="overflow-hidden rounded-[1.5rem] border border-[#0b0a0a]/12 bg-[#e7dfd1] p-3 sm:mt-8 will-change-transform"
+                className="overflow-hidden rounded-[1.5rem] border border-[#0b0a0a]/12 bg-[#eae3d5] p-3 sm:mt-8 will-change-transform"
               >
                 <div className="overflow-hidden rounded-[1rem] bg-[#0b0a0a]">
                   <img
@@ -127,12 +127,12 @@ export function ManifestoSection() {
           </div>
         </div>
 
-        {/* Full-Width Editorial Thesis Band */}
-        <div className="mt-24 lg:mt-32 rounded-[2rem] border border-[#0b0a0a]/12 bg-[#e7dfd1]/75 p-8 sm:p-12 lg:p-16">
+        {/* Full-Width Editorial Thesis Band tinted with SALT Logo Stone */}
+        <div className="mt-24 lg:mt-32 rounded-[2rem] border border-[#c0b498]/55 bg-[#eae3d5]/85 p-8 sm:p-12 lg:p-16">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#0b0a0a]/60">
               BUILT FOR VELOCITY
-              <span className="mt-2 block font-semibold text-[#d9381c]">
+              <span className="mt-2 block font-semibold text-[#c40b63]">
                 5 DISCIPLINES · 1 TEAM
               </span>
             </div>

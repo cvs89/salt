@@ -22,13 +22,13 @@ export function CultureStripSection() {
     <section
       ref={outerRef}
       aria-label="SALT Culture Manifesto"
-      className="relative overflow-hidden border-t border-[#f7f3ec]/10 bg-[#141211] py-28 sm:py-36 lg:py-44 text-[#f7f3ec]"
+      className="relative overflow-hidden border-t border-[#f7f4ee]/10 bg-[#131211] py-28 sm:py-36 lg:py-44 text-[#f7f4ee]"
     >
       {/* Background Warm-Noir Parallax Atmosphere */}
       <motion.div
         aria-hidden="true"
         style={{ y: bgY }}
-        className="pointer-events-none absolute inset-0 scale-125 opacity-20 sepia-[.25] grayscale will-change-transform"
+        className="pointer-events-none absolute inset-0 scale-125 opacity-20 sepia-[.2] grayscale will-change-transform"
       >
         <img
           src="/images/neon-district.jpg"
@@ -38,13 +38,13 @@ export function CultureStripSection() {
       </motion.div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0b0a0a]/80 via-[#141211]/75 to-[#0b0a0a]/95"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0b0a0a]/80 via-[#131211]/75 to-[#0b0a0a]/95"
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="mb-14 flex items-center justify-between border-b border-[#f7f3ec]/14 pb-4 font-mono text-[11px] uppercase tracking-[0.26em] text-[#f7f3ec]/60">
+        <div className="mb-14 flex items-center justify-between border-b border-[#f7f4ee]/14 pb-4 font-mono text-[11px] uppercase tracking-[0.26em] text-[#f7f4ee]/60">
           <span>03 / STUDIO CULTURE</span>
-          <span className="text-[#ff4d2e]">#NOTWITHOUTUS</span>
+          <span className="text-[#fcb040]">#NOTWITHOUTUS</span>
         </div>
 
         {/* Inverted Cinema Composition: Media Frame Left + Editorial Manifesto Right */}
@@ -53,33 +53,33 @@ export function CultureStripSection() {
             style={{ y: fgY }}
             className="relative lg:col-span-6 will-change-transform"
           >
-            <div className="overflow-hidden rounded-[2rem] border border-[#f7f3ec]/15 bg-[#0b0a0a] p-3">
+            <div className="overflow-hidden rounded-[2rem] border border-[#f7f4ee]/15 bg-[#0b0a0a] p-3">
               <div className="relative overflow-hidden rounded-[1.4rem]">
                 <VerticalStripReveal
                   src="/images/collage-team.jpg"
                   alt="SALT Worldwide creative team inside the studio reviewing campaign work"
                   className="aspect-[4/3] w-full"
                 />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-[#0b0a0a]/85 to-transparent p-5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#f7f3ec]">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-[#0b0a0a]/85 to-transparent p-5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#f7f4ee]">
                   <span>SALT STUDIO · MUMBAI</span>
-                  <span className="text-[#d9c5a3]">EST. CULTURE FIRST</span>
+                  <span className="text-[#c0b498]">EST. CULTURE FIRST</span>
                 </div>
               </div>
             </div>
           </motion.div>
 
           <div className="lg:col-span-6 lg:pl-6">
-            <BlockReveal blockColor="#d9c5a3" stagger={0.14}>
-              <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.85rem] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#f7f3ec]">
+            <BlockReveal blockColor="#fcb040" stagger={0.14}>
+              <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.85rem] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#f7f4ee]">
                 Unfiltered makers.{" "}
-                <span className="font-serif italic font-normal text-[#d9c5a3]">
+                <span className="font-serif italic font-normal text-[#c0b498]">
                   Unignorable
                 </span>{" "}
                 brand worlds.
               </h2>
             </BlockReveal>
 
-            <p className="mt-7 max-w-lg text-base sm:text-lg leading-relaxed text-[#f7f3ec]/75">
+            <p className="mt-7 max-w-lg text-base sm:text-lg leading-relaxed text-[#f7f4ee]/75">
               Great campaigns don&apos;t come from rigid agency assembly lines.
               They happen when strategists, directors, designers, and media
               planners sit at the exact same table and obsess over every detail.
@@ -89,24 +89,24 @@ export function CultureStripSection() {
               <ScrambleLink
                 href="/work"
                 label="EXPLORE FULL ARCHIVE →"
-                className="text-[#ff4d2e]"
+                className="text-[#a0cc38]"
               />
             </div>
           </div>
         </div>
 
-        {/* NEW CLIENT SUGGESTION: 4-Phase Sprint Architecture ("HOW THE MIX HAPPENS") */}
-        <div className="mt-24 border-t border-[#f7f3ec]/12 pt-14">
+        {/* 4-Phase Sprint Architecture ("HOW THE MIX HAPPENS") in Official S·A·L·T Spectrum */}
+        <div className="mt-24 border-t border-[#f7f4ee]/12 pt-14">
           <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#d9c5a3]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#c0b498]">
                 OPERATING CADENCE
               </p>
-              <h3 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#f7f3ec]">
+              <h3 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#f7f4ee]">
                 How the mix happens, from tension to market lift.
               </h3>
             </div>
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#f7f3ec]/50">
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#f7f4ee]/50">
               4-PHASE STUDIO SPRINT
             </span>
           </div>
@@ -123,16 +123,21 @@ export function CultureStripSection() {
                   delay: idx * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group rounded-2xl border border-[#f7f3ec]/10 bg-[#0b0a0a]/70 p-6 transition-colors duration-300 hover:border-[#ff4d2e]/45"
+                className="group relative overflow-hidden rounded-2xl border border-[#f7f4ee]/10 bg-[#0b0a0a]/75 p-6 transition-colors duration-300 hover:border-[#f7f4ee]/25"
               >
+                <div
+                  aria-hidden="true"
+                  style={{ backgroundColor: phase.accentColor }}
+                  className="absolute inset-x-0 top-0 h-[2px] opacity-80"
+                />
                 <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em]">
-                  <span className="text-[#ff4d2e]">{phase.step}</span>
-                  <span className="text-[#d9c5a3]/70">{phase.subtitle}</span>
+                  <span style={{ color: phase.accentColor }}>{phase.step}</span>
+                  <span className="text-[#c0b498]/75">{phase.subtitle}</span>
                 </div>
-                <h4 className="mt-5 font-display text-xl font-bold tracking-[-0.025em] text-[#f7f3ec]">
+                <h4 className="mt-5 font-display text-xl font-bold tracking-[-0.025em] text-[#f7f4ee]">
                   {phase.title}
                 </h4>
-                <p className="mt-3 text-sm leading-relaxed text-[#f7f3ec]/68">
+                <p className="mt-3 text-sm leading-relaxed text-[#f7f4ee]/68">
                   {phase.description}
                 </p>
               </motion.li>

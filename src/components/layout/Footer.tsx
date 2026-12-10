@@ -55,12 +55,16 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="relative overflow-hidden border-t border-[#f7f3ec]/12 bg-[#0b0a0a] text-[#f7f3ec]"
+      className="relative overflow-hidden border-t border-[#f7f4ee]/12 bg-[#0b0a0a] text-[#f7f4ee]"
     >
-      {/* Subtle architectural vermilion top aura */}
+      {/* Subtle architectural S·A·L·T ambient wash */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-48 left-1/2 h-96 w-[70rem] -translate-x-1/2 rounded-full bg-[#ff4d2e]/12 blur-[140px]"
+        className="pointer-events-none absolute -top-48 left-1/4 h-96 w-[44rem] -translate-x-1/2 rounded-full bg-[#ec1078]/10 blur-[140px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 right-[-10%] h-80 w-[36rem] rounded-full bg-[#34c4f4]/8 blur-[140px]"
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 pt-20 pb-10 sm:px-8 lg:px-12 lg:pt-28">
@@ -69,20 +73,20 @@ export function Footer() {
           {/* Left Column: Editorial Headline + Direct Studio Coordinates */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-12">
             <div>
-              <p className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.26em] text-[#ff4d2e]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#ff4d2e]" />
+              <p className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.26em] text-[#ec1078]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#ec1078]" />
                 START A CONVERSATION
               </p>
 
-              <h2 className="mt-5 font-display text-5xl sm:text-6xl lg:text-[4.5rem] font-extrabold leading-[0.94] tracking-[-0.04em] text-[#f7f3ec]">
+              <h2 className="mt-5 font-display text-5xl sm:text-6xl lg:text-[4.5rem] font-extrabold leading-[0.94] tracking-[-0.04em] text-[#f7f4ee]">
                 Get in{" "}
-                <span className="font-serif italic font-normal text-[#d9c5a3]">
+                <span className="font-serif italic font-normal text-[#c0b498]">
                   touch
                 </span>
-                <span className="text-[#ff4d2e]">.</span>
+                <span className="text-[#ec1078]">.</span>
               </h2>
 
-              <p className="mt-6 max-w-md text-base leading-relaxed text-[#f7f3ec]/70">
+              <p className="mt-6 max-w-md text-base leading-relaxed text-[#f7f4ee]/72">
                 Whether you are launching a category-defining brand, scaling an
                 omnichannel campaign, or hunting for the right creative mix—our
                 team is ready to build it with you.
@@ -93,12 +97,12 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex min-h-[42px] items-center gap-2.5 rounded-full border border-[#f7f3ec]/18 bg-[#141211] px-5 py-2 font-mono text-xs tracking-[0.12em] text-[#f7f3ec] transition-colors hover:border-[#ff4d2e] cursor-pointer"
+                  className="inline-flex min-h-[42px] items-center gap-2.5 rounded-full border border-[#f7f4ee]/18 bg-[#131211] px-5 py-2 font-mono text-xs tracking-[0.12em] text-[#f7f4ee] transition-colors hover:border-[#34c4f4] cursor-pointer"
                 >
                   {copied ? (
-                    <Check className="h-3.5 w-3.5 text-[#ff4d2e]" />
+                    <Check className="h-3.5 w-3.5 text-[#a0cc38]" />
                   ) : (
-                    <Copy className="h-3.5 w-3.5 text-[#d9c5a3]" />
+                    <Copy className="h-3.5 w-3.5 text-[#c0b498]" />
                   )}
                   <span>
                     {copied ? "COPIED TO CLIPBOARD" : "hello@saltworldwide.com"}
@@ -108,46 +112,46 @@ export function Footer() {
             </div>
 
             {/* Structured Contact Metadata Grid */}
-            <dl className="grid grid-cols-1 gap-x-6 gap-y-5 border-t border-[#f7f3ec]/12 pt-8 text-sm sm:grid-cols-2 sm:gap-y-6">
+            <dl className="grid grid-cols-1 gap-x-6 gap-y-5 border-t border-[#f7f4ee]/12 pt-8 text-sm sm:grid-cols-2 sm:gap-y-6">
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#d9c5a3]/70">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#c0b498]">
                   Email
                 </dt>
-                <dd className="mt-1.5 font-medium text-[#f7f3ec]">
+                <dd className="mt-1.5 font-medium text-[#f7f4ee]">
                   <a
                     href="mailto:hello@saltworldwide.com"
-                    className="transition-colors hover:text-[#ff4d2e]"
+                    className="transition-colors hover:text-[#ec1078]"
                   >
                     hello@saltworldwide.com
                   </a>
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#d9c5a3]/70">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#c0b498]">
                   Website
                 </dt>
-                <dd className="mt-1.5 font-medium text-[#f7f3ec]">
+                <dd className="mt-1.5 font-medium text-[#f7f4ee]">
                   saltworldwide.com
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#d9c5a3]/70">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#c0b498]">
                   Phone
                 </dt>
-                <dd className="mt-1.5 font-medium text-[#f7f3ec]">
+                <dd className="mt-1.5 font-medium text-[#f7f4ee]">
                   <a
                     href="tel:+912248907210"
-                    className="transition-colors hover:text-[#ff4d2e]"
+                    className="transition-colors hover:text-[#34c4f4]"
                   >
                     +91 22 4890 7210
                   </a>
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#d9c5a3]/70">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#c0b498]">
                   Location
                 </dt>
-                <dd className="mt-1.5 font-medium text-[#f7f3ec]">
+                <dd className="mt-1.5 font-medium text-[#f7f4ee]">
                   Bandra West, Mumbai
                 </dd>
               </div>
@@ -156,20 +160,20 @@ export function Footer() {
 
           {/* Right Column: Interactive Dark-Atelier Project Brief Builder */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-[#f7f3ec]/14 bg-[#141211] p-6 sm:p-8 lg:p-10">
-              <div className="mb-7 flex flex-wrap items-center justify-between gap-2 border-b border-[#f7f3ec]/10 pb-5">
-                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#d9c5a3]">
+            <div className="rounded-3xl border border-[#f7f4ee]/14 bg-[#131211] p-6 sm:p-8 lg:p-10">
+              <div className="mb-7 flex flex-wrap items-center justify-between gap-2 border-b border-[#f7f4ee]/10 pb-5">
+                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#c0b498]">
                   PROJECT BRIEF BUILDER
                 </p>
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#f7f3ec]/50">
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#f7f4ee]/50">
                   AVG. REPLY &lt; 24 HRS
                 </span>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-7">
-                {/* Interactive Discipline Mix Picker */}
+                {/* Interactive Discipline Mix Picker — each discipline lights up in its exact SALT Logo color */}
                 <fieldset>
-                  <legend className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#f7f3ec]/60">
+                  <legend className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#f7f4ee]/60">
                     SELECT YOUR DISCIPLINE MIX
                   </legend>
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -181,10 +185,19 @@ export function Footer() {
                           type="button"
                           aria-pressed={active}
                           onClick={() => toggleDiscipline(service.title)}
+                          style={
+                            active
+                              ? {
+                                  backgroundColor: service.accentColor,
+                                  borderColor: service.accentColor,
+                                  color: service.accentInk,
+                                }
+                              : undefined
+                          }
                           className={`min-h-[36px] rounded-full border px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] transition-all cursor-pointer ${
                             active
-                              ? "border-[#ff4d2e] bg-[#ff4d2e] text-[#0b0a0a] font-semibold"
-                              : "border-[#f7f3ec]/16 bg-[#0b0a0a]/60 text-[#f7f3ec]/75 hover:border-[#d9c5a3]/60 hover:text-[#f7f3ec]"
+                              ? "font-semibold"
+                              : "border-[#f7f4ee]/16 bg-[#0b0a0a]/60 text-[#f7f4ee]/75 hover:border-[#c0b498]/60 hover:text-[#f7f4ee]"
                           }`}
                         >
                           {service.index} {service.title}
@@ -196,7 +209,7 @@ export function Footer() {
 
                 {/* Optional Horizon Selector */}
                 <fieldset>
-                  <legend className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#f7f3ec]/60">
+                  <legend className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#f7f4ee]/60">
                     TARGET TIMELINE
                   </legend>
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -210,8 +223,8 @@ export function Footer() {
                           onClick={() => setTimeline(item)}
                           className={`min-h-[34px] rounded-full border px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
                             active
-                              ? "border-[#d9c5a3] bg-[#d9c5a3]/18 text-[#f7f3ec]"
-                              : "border-[#f7f3ec]/12 text-[#f7f3ec]/55 hover:border-[#f7f3ec]/30 hover:text-[#f7f3ec]"
+                              ? "border-[#fcb040] bg-[#fcb040]/16 text-[#f7f4ee]"
+                              : "border-[#f7f4ee]/12 text-[#f7f4ee]/55 hover:border-[#f7f4ee]/30 hover:text-[#f7f4ee]"
                           }`}
                         >
                           {item}
@@ -226,7 +239,7 @@ export function Footer() {
                   <div>
                     <label
                       htmlFor="contact-first-name"
-                      className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#d9c5a3]"
+                      className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#c0b498]"
                     >
                       First Name *
                     </label>
@@ -241,13 +254,13 @@ export function Footer() {
                         setFirstName(e.target.value);
                         if (status === "submitted") setStatus("idle");
                       }}
-                      className="mt-2 w-full rounded-xl border border-[#f7f3ec]/14 bg-[#0b0a0a]/70 px-4 py-3 text-sm text-[#f7f3ec] transition-colors focus:border-[#ff4d2e] focus:outline-none"
+                      className="mt-2 w-full rounded-xl border border-[#f7f4ee]/14 bg-[#0b0a0a]/70 px-4 py-3 text-sm text-[#f7f4ee] transition-colors focus:border-[#ec1078] focus:outline-none"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="contact-last-name"
-                      className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#d9c5a3]"
+                      className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#c0b498]"
                     >
                       Last Name
                     </label>
@@ -258,7 +271,7 @@ export function Footer() {
                       autoComplete="family-name"
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
-                      className="mt-2 w-full rounded-xl border border-[#f7f3ec]/14 bg-[#0b0a0a]/70 px-4 py-3 text-sm text-[#f7f3ec] transition-colors focus:border-[#ff4d2e] focus:outline-none"
+                      className="mt-2 w-full rounded-xl border border-[#f7f4ee]/14 bg-[#0b0a0a]/70 px-4 py-3 text-sm text-[#f7f4ee] transition-colors focus:border-[#ec1078] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -266,7 +279,7 @@ export function Footer() {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#d9c5a3]"
+                    className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#c0b498]"
                   >
                     Email Address *
                   </label>
@@ -281,14 +294,14 @@ export function Footer() {
                       setEmail(e.target.value);
                       if (status === "submitted") setStatus("idle");
                     }}
-                    className="mt-2 w-full rounded-xl border border-[#f7f3ec]/14 bg-[#0b0a0a]/70 px-4 py-3 text-sm text-[#f7f3ec] transition-colors focus:border-[#ff4d2e] focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-[#f7f4ee]/14 bg-[#0b0a0a]/70 px-4 py-3 text-sm text-[#f7f4ee] transition-colors focus:border-[#ec1078] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#d9c5a3]"
+                    className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#c0b498]"
                   >
                     Message
                   </label>
@@ -298,7 +311,7 @@ export function Footer() {
                     rows={3}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="mt-2 w-full resize-none rounded-xl border border-[#f7f3ec]/14 bg-[#0b0a0a]/70 px-4 py-3 text-sm text-[#f7f3ec] transition-colors focus:border-[#ff4d2e] focus:outline-none"
+                    className="mt-2 w-full resize-none rounded-xl border border-[#f7f4ee]/14 bg-[#0b0a0a]/70 px-4 py-3 text-sm text-[#f7f4ee] transition-colors focus:border-[#ec1078] focus:outline-none"
                   />
                 </div>
 
@@ -306,14 +319,14 @@ export function Footer() {
                   <AnimatedButton
                     type="submit"
                     label="SUBMIT BRIEF"
-                    className="w-full sm:w-auto rounded-full bg-[#ff4d2e] text-[#0b0a0a] px-10 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.2em]"
-                    hoverClassName="bg-[#f7f3ec] text-[#0b0a0a]"
+                    className="w-full sm:w-auto rounded-full bg-[#ec1078] text-[#f7f4ee] px-10 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.2em]"
+                    hoverClassName="bg-[#f7f4ee] text-[#0b0a0a]"
                   />
 
                   <div
                     role="status"
                     aria-live="polite"
-                    className="min-h-[1.25rem] font-mono text-xs text-[#d9c5a3]"
+                    className="min-h-[1.25rem] font-mono text-xs text-[#a0cc38]"
                   >
                     {status === "submitted" && (
                       <span>
@@ -327,34 +340,61 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Architectural Sitemap & Monumental Wordmark */}
-        <div className="mt-20 border-t border-[#f7f3ec]/12 pt-10">
+        {/* Bottom Official SALT Worldwide Logo Showcase & Sitemap */}
+        <div className="mt-20 border-t border-[#f7f4ee]/12 pt-10">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className="font-display text-[clamp(4.5rem,14vw,11rem)] font-extrabold leading-[0.8] tracking-[-0.06em] text-[#f7f3ec] select-none">
-                SALT<span className="text-[#ff4d2e]">.</span>
-              </p>
+            <div className="flex flex-col sm:flex-row sm:items-end gap-6">
+              <img
+                src="/images/salt-logo-dark.png"
+                alt="SALT Worldwide — Not Without Us!"
+                width={386}
+                height={284}
+                className="h-24 sm:h-32 lg:h-36 w-auto object-contain self-start"
+              />
+              {/* Official 5-Color Logo Swatch Bar */}
+              <div aria-hidden="true" className="flex items-center gap-2 pb-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#ec1078]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#34c4f4]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#fcb040]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#c0b498]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#a0cc38]" />
+              </div>
             </div>
 
             <div className="flex flex-col gap-5 lg:items-end">
-              <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#f7f3ec]/70">
-                <Link href="/#about" className="hover:text-[#ff4d2e] transition-colors">
+              <nav
+                aria-label="Footer"
+                className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#f7f4ee]/70"
+              >
+                <Link
+                  href="/#about"
+                  className="hover:text-[#ec1078] transition-colors"
+                >
                   About
                 </Link>
-                <Link href="/#services" className="hover:text-[#ff4d2e] transition-colors">
+                <Link
+                  href="/#services"
+                  className="hover:text-[#34c4f4] transition-colors"
+                >
                   Services
                 </Link>
-                <Link href="/work" className="inline-flex items-center gap-1 hover:text-[#ff4d2e] transition-colors">
+                <Link
+                  href="/work"
+                  className="inline-flex items-center gap-1 hover:text-[#fcb040] transition-colors"
+                >
                   Work
                   <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                 </Link>
-                <Link href="/#blog" className="hover:text-[#ff4d2e] transition-colors">
+                <Link
+                  href="/#blog"
+                  className="hover:text-[#a0cc38] transition-colors"
+                >
                   Blog
                 </Link>
               </nav>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[#f7f3ec]/55">
-                <span className="text-[#d9c5a3]">#NOTWITHOUTUS</span>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[#f7f4ee]/55">
+                <span className="text-[#c0b498]">#NOTWITHOUTUS</span>
                 <span>© {new Date().getFullYear()} SALT WORLDWIDE</span>
               </div>
             </div>
