@@ -1,29 +1,30 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
-  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
-  --font-serif: var(--font-playfair-display), "Playfair Display", Georgia, serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-display: var(--font-syne), "Syne", system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: var(--font-ibm-mono), ui-monospace, monospace;
 
-  --color-canvas: #fafaf8;
-  --color-ink: #0a0a0b;
-  --color-salt-lime: #9fc93d;
-  --color-salt-lime-bright: #a8e016;
-  --color-salt-pink: #f44b94;
-  --color-salt-cyan: #60d1f7;
-  --color-salt-amber: #fdb951;
-  --color-salt-orchid: #ea8ee4;
-  --color-salt-plum: #3c0169;
-  --color-salt-slate: #131c2a;
+  /* Atelier Noir & Travertine Palette — 100% distinct from v1 PDF */
+  --color-obsidian: #0b0a0a;
+  --color-obsidian-soft: #141211;
+  --color-obsidian-elevated: #1c1917;
+  --color-travertine: #f2ede4;
+  --color-travertine-soft: #e7dfd1;
+  --color-ivory: #f7f3ec;
+  --color-vermilion: #ff4d2e;
+  --color-vermilion-deep: #d9381c;
+  --color-champagne: #d9c5a3;
+  --color-ember: #e88b5a;
 
   --ease-expo: cubic-bezier(0.76, 0, 0.24, 1);
-  --ease-out-smooth: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
-  --background: #fafaf8;
-  --foreground: #0a0a0b;
+  --background: #0b0a0a;
+  --foreground: #f7f3ec;
 }
 
 html {
@@ -57,7 +58,13 @@ body {
   overflow-x: clip;
 }
 
-/* Accessible visually hidden skip link */
+/* Subtle architectural editorial film grain overlay */
+.atelier-grain {
+  background-image: radial-gradient(rgba(247, 243, 236, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Accessible visually hidden utility */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
@@ -72,7 +79,7 @@ body {
 
 /* High-contrast keyboard focus indicators */
 :where(a:any-link, button, input, textarea, [tabindex]):focus-visible {
-  outline: 2.5px solid #f44b94;
+  outline: 2.5px solid #ff4d2e;
   outline-offset: 3px;
 }
 
@@ -81,8 +88,8 @@ body {
   position: relative;
   display: block;
   overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
 }
 
 .block-revealer {
@@ -93,13 +100,45 @@ body {
   will-change: transform;
 }
 
-/* Progressive enhancement: native CSS scroll-driven subtle entry scale for decorative accents */
+/* Native CSS Scroll-Driven Top Progress Bar (with JS fallback in ScrollProgressBar) */
+.salt-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 70;
+  background: linear-gradient(90deg, #ff4d2e 0%, #e88b5a 60%, #d9c5a3 100%);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes salt-grow-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .salt-scroll-progress {
+      animation: salt-grow-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* Native CSS Scroll-Driven subtle card rise (opt-in under no-preference) */
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes salt-card-rise {
+    @keyframes salt-editorial-rise {
       from {
-        opacity: 0.85;
-        transform: translateY(24px);
+        opacity: 0.78;
+        transform: translateY(28px);
       }
       to {
         opacity: 1;
@@ -108,26 +147,100 @@ body {
     }
 
     .scroll-entry-rise {
-      animation: salt-card-rise linear both;
+      animation: salt-editorial-rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 35%;
+      animation-range: entry 0% entry 34%;
     }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+/* Kinetic Marquee (paused when prefers-reduced-motion or user toggles pause) */
+@keyframes salt-marquee-track {
+  from {
+    transform: translateX(0);
   }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.salt-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .salt-marquee[data-paused="false"] {
+    animation: salt-marquee-track 34s linear infinite;
+  }
+}
+
+.salt-marquee[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+/* Native <dialog> smooth entry/exit using @starting-style & allow-discrete */
+dialog.atelier-dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  max-width: min(92vw, 920px);
+  max-height: 90dvh;
+  overflow: visible;
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  transition:
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    display 0.28s allow-discrete,
+    overlay 0.28s allow-discrete;
+}
+
+dialog.atelier-dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  dialog.atelier-dialog[open] {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+
+dialog.atelier-dialog::backdrop {
+  background: rgba(11, 10, 10, 0.78);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition:
+    opacity 0.28s ease,
+    display 0.28s allow-discrete,
+    overlay 0.28s allow-discrete;
+}
+
+dialog.atelier-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.atelier-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Tablist horizontal scroll without cluttering scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Selection styling */
 ::selection {
-  background-color: #9fc93d;
-  color: #0a0a0b;
+  background-color: #ff4d2e;
+  color: #f7f3ec;
 }

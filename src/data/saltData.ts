@@ -54,6 +54,83 @@ export interface JournalPost {
   takeaways: string[];
 }
 
+export interface ProcessPhase {
+  step: string;
+  title: string;
+  subtitle: string;
+  description: string;
+}
+
+export interface AgencySignal {
+  value: number;
+  suffix: string;
+  decimals?: number;
+  label: string;
+  detail: string;
+}
+
+export const AGENCY_SIGNALS: AgencySignal[] = [
+  {
+    value: 5,
+    suffix: "",
+    decimals: 0,
+    label: "Disciplines Under One Roof",
+    detail: "Content, Strategy, Media, Design & Influencer",
+  },
+  {
+    value: 6,
+    suffix: "x",
+    decimals: 0,
+    label: "Peak Earned Media Value",
+    detail: "Cultural velocity compounding paid spend",
+  },
+  {
+    value: 4.8,
+    suffix: "M",
+    decimals: 1,
+    label: "Organic Manifesto Reach",
+    detail: "Driven purely by community & creators",
+  },
+  {
+    value: 24,
+    suffix: "h",
+    decimals: 0,
+    label: "Producer Brief Response",
+    detail: "Bandra West, Mumbai — Worldwide",
+  },
+];
+
+export const STUDIO_PROCESS: ProcessPhase[] = [
+  {
+    step: "01",
+    title: "Decode Tension",
+    subtitle: "Cultural Intelligence",
+    description:
+      "We immerse in category codes, street-level subcultures, and audience behavior to isolate the exact tension your brand can own.",
+  },
+  {
+    step: "02",
+    title: "Build The World",
+    subtitle: "Identity & Storytelling",
+    description:
+      "Strategists, directors, and designers sit at one table to craft living identities, films, and editorial formats engineered to travel.",
+  },
+  {
+    step: "03",
+    title: "Command Space",
+    subtitle: "OOH & Performance Media",
+    description:
+      "We pair architectural transit corridors and physical landmarks with precision full-funnel media so the brand feels impossible to miss.",
+  },
+  {
+    step: "04",
+    title: "Compound Culture",
+    subtitle: "Unscripted Creator Velocity",
+    description:
+      "Trusted voices, tastemakers, and rapid-response creative sprints turn launch day into sustained organic momentum and measurable lift.",
+  },
+];
+
 export const SERVICES: ServiceItem[] = [
   {
     id: "content",
@@ -68,7 +145,7 @@ export const SERVICES: ServiceItem[] = [
       "Art Direction & Photography",
       "Branded Documentaries & Motion",
     ],
-    accentColor: "#9fc93d",
+    accentColor: "#ff4d2e",
     image: "/images/collage-team.jpg",
     imageAlt: "SALT creative directors reviewing campaign storyboards around a studio table",
   },
@@ -85,7 +162,7 @@ export const SERVICES: ServiceItem[] = [
       "Go-To-Market Launch Playbooks",
       "Audience & Narrative Systems",
     ],
-    accentColor: "#0a0a0b",
+    accentColor: "#d9c5a3",
     image: "/images/collage-digital.jpg",
     imageAlt: "Digital consumer sentiment and strategic brand metrics visualization",
   },
@@ -102,7 +179,7 @@ export const SERVICES: ServiceItem[] = [
       "Omnichannel Attribution & Planning",
       "High-Velocity Launch Sprints",
     ],
-    accentColor: "#60d1f7",
+    accentColor: "#e88b5a",
     image: "/images/billboard-corridor.jpg",
     imageAlt: "Architectural transit corridor illuminated with large-format brand billboards",
   },
@@ -119,7 +196,7 @@ export const SERVICES: ServiceItem[] = [
       "Interactive Web & Digital Products",
       "Kinetic Typography & Art Direction",
     ],
-    accentColor: "#f44b94",
+    accentColor: "#ff4d2e",
     image: "/images/neon-district.jpg",
     imageAlt: "Illuminated urban signage and dense typographic visual identity landscape",
   },
@@ -136,7 +213,7 @@ export const SERVICES: ServiceItem[] = [
       "Community Seeding & Live Activations",
       "Creator Performance Analytics",
     ],
-    accentColor: "#fdb951",
+    accentColor: "#d9c5a3",
     image: "/images/hero-salt.png",
     imageAlt: "SALT Worldwide #NOTWITHOUTUS creative team and talent showcase",
   },
@@ -157,7 +234,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Reimagining a heritage culinary institution for a new generation through bold architectural out-of-home dominance, modernized packaging codes, and a culture-led launch blitz.",
     heroImage: "/images/billboard-corridor.jpg",
     heroAlt: "Punjab Sind large-format architectural transit corridor billboard installation",
-    accentColor: "#9fc93d",
+    accentColor: "#ff4d2e",
     challenge:
       "Punjab Sind enjoyed decades of fierce neighborhood loyalty, yet risked blending into an increasingly crowded modern Food & Beverage shelf. They needed a brand system and high-visibility media presence capable of honoring heritage craftsmanship while commanding urban commuter attention.",
     approach:
@@ -187,7 +264,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         label: "Brand Recall Lift",
         description:
           "Unaided brand recall more than doubled across core metro corridors within eight weeks of the synchronized OOH and social rollout.",
-        color: "#f44b94",
+        color: "#ff4d2e",
       },
       {
         value: 31,
@@ -196,7 +273,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         label: "Retail Sell-Through Growth",
         description:
           "Flagship SKUs recorded a sustained 31% quarter-over-quarter lift across modern trade and quick-commerce storefronts.",
-        color: "#9fc93d",
+        color: "#d9c5a3",
       },
       {
         value: 4,
@@ -205,7 +282,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         label: "Organic Creator Velocity",
         description:
           "Earned social mentions and creator-led tasting reels outperformed paid benchmarks by fourfold with zero scripted reads.",
-        color: "#60d1f7",
+        color: "#f7f3ec",
       },
     ],
   },
@@ -223,7 +300,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Transforming a multi-venue urban dining and culture hub into an unmistakable night-time landmark through kinetic signage, editorial social drops, and insider creator curation.",
     heroImage: "/images/neon-district.jpg",
     heroAlt: "Neon District illuminated multi-level facade signage at night",
-    accentColor: "#f44b94",
+    accentColor: "#e88b5a",
     challenge:
       "Launching six distinct culinary and music concepts under one roof risked diluting each venue's personality. The collective needed a cohesive visual language that pulsed with metropolitan energy while letting every tenant shine.",
     approach:
@@ -253,7 +330,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         label: "Opening Month Footfall",
         description:
           "Surpassed projected opening-month reservations by 3.2x with waitlists across all six culinary rooms.",
-        color: "#f44b94",
+        color: "#ff4d2e",
       },
       {
         value: 48,
@@ -262,7 +339,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         label: "Repeat Visit Rate",
         description:
           "Cross-venue discovery programming drove nearly half of first-time diners back within 30 days.",
-        color: "#9fc93d",
+        color: "#d9c5a3",
       },
       {
         value: 6,
@@ -271,7 +348,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         label: "Earned Media Value",
         description:
           "Cultural press and organic reel sharing generated six times the paid media investment in earned reach.",
-        color: "#60d1f7",
+        color: "#f7f3ec",
       },
     ],
   },
@@ -289,7 +366,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Turning a direct-to-consumer hardware challenger into a five-star community obsession through transparent social proof, creator storytelling, and precision performance loops.",
     heroImage: "/images/collage-digital.jpg",
     heroAlt: "Consumer product review interface and digital engagement showcase",
-    accentColor: "#60d1f7",
+    accentColor: "#d9c5a3",
     challenge:
       "High acquisition costs and skeptical buyers were stalling growth for Pulse's flagship launch. Traditional glossy ads failed to build trust in a comparison-heavy consumer tech category.",
     approach:
@@ -319,7 +396,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         label: "ROAS Improvement",
         description:
           "Social-proof-first creative cut cost-per-acquisition dramatically while scaling paid spend.",
-        color: "#f44b94",
+        color: "#ff4d2e",
       },
       {
         value: 42,
@@ -328,7 +405,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         label: "Lower Bounce Rate",
         description:
           "Aligned landing page storytelling lifted conversion intent from first click to checkout.",
-        color: "#9fc93d",
+        color: "#d9c5a3",
       },
       {
         value: 5,
@@ -337,7 +414,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         label: "Verified Reviews",
         description:
           "Post-purchase community loops multiplied five-star customer reviews within one quarter.",
-        color: "#60d1f7",
+        color: "#f7f3ec",
       },
     ],
   },
@@ -355,7 +432,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Our own rallying cry turned into an industry-wide conversation—celebrating the unfiltered strategists, designers, and makers behind culturally iconic work.",
     heroImage: "/images/hero-salt.png",
     heroAlt: "SALT Worldwide #NOTWITHOUTUS campaign portrait featuring four team leads",
-    accentColor: "#fdb951",
+    accentColor: "#ff4d2e",
     challenge:
       "Agency self-promotion often hides behind sterile mockups and anonymous buzzwords. We wanted to put our people, energy, and conviction front and center.",
     approach:
@@ -385,7 +462,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         label: "Organic Impressions",
         description:
           "Driven purely by community shares, creator stitches, and inbound founder conversations.",
-        color: "#f44b94",
+        color: "#ff4d2e",
       },
       {
         value: 64,
@@ -394,7 +471,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         label: "Inbound Brief Growth",
         description:
           "Direct brand inquiries jumped sharply in the sixty days following the manifesto launch.",
-        color: "#9fc93d",
+        color: "#d9c5a3",
       },
       {
         value: 3,
@@ -403,7 +480,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         label: "Talent Applications",
         description:
           "Attracted a new wave of multidisciplinary directors, strategists, and designers.",
-        color: "#60d1f7",
+        color: "#f7f3ec",
       },
     ],
   },

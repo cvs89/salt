@@ -1,41 +1,43 @@
 import type { Metadata } from "next";
 import {
-  Space_Grotesk,
-  DM_Sans,
-  Playfair_Display,
-  JetBrains_Mono,
+  Syne,
+  Instrument_Serif,
+  Plus_Jakarta_Sans,
+  IBM_Plex_Mono,
 } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
+import { ScrollProgressBar } from "@/components/motion/ScrollProgressBar";
+import { BriefMixProvider } from "@/components/context/BriefMixContext";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
-const spaceGrotesk = Space_Grotesk({
+const syne = Syne({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-space-grotesk",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-syne",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const playfairDisplay = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400"],
   style: ["normal", "italic"],
-  variable: "--font-playfair-display",
+  variable: "--font-instrument-serif",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-ibm-mono",
   display: "swap",
 });
 
@@ -56,15 +58,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${dmSans.variable} ${playfairDisplay.variable} ${jetbrainsMono.variable}`}
+      className={`${syne.variable} ${instrumentSerif.variable} ${plusJakartaSans.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="bg-[#fafaf8] text-[#0a0a0b] antialiased">
+      <body className="bg-[#0b0a0a] text-[#f7f3ec] antialiased">
         <SmoothScrollProvider>
-          <Header />
-          <main id="main-content" className="relative z-10 bg-[#fafaf8]">
-            {children}
-          </main>
-          <Footer />
+          <BriefMixProvider>
+            <ScrollProgressBar />
+            <Header />
+            <main id="main-content" className="relative z-10 bg-[#0b0a0a]">
+              {children}
+            </main>
+            <Footer />
+          </BriefMixProvider>
         </SmoothScrollProvider>
       </body>
     </html>

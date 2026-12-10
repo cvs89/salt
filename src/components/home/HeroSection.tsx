@@ -1,59 +1,99 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, MotionValue, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion, MotionValue, useScroll, useTransform } from "motion/react";
+import { Pause, Play } from "lucide-react";
+import { AGENCY_SIGNALS } from "@/data/saltData";
+import { BlockReveal } from "@/components/motion/BlockReveal";
+import { AnimatedButton } from "@/components/motion/AnimatedButton";
 import { ScrambleLink } from "@/components/motion/ScrambleLink";
 
-interface HeroBlindRectProps {
+const HERO_FRAMES = [
+  {
+    id: "team",
+    label: "01 · #NOTWITHOUTUS",
+    caption: "SALT WORLDWIDE CREATIVE LEADS",
+    src: "/images/hero-salt.png",
+    alt: "SALT Worldwide team portrait with #NOTWITHOUTUS graphic on halftone lime backdrop",
+  },
+  {
+    id: "ooh",
+    label: "02 · PUNJAB SIND",
+    caption: "ARCHITECTURAL TRANSIT TAKEOVER",
+    src: "/images/billboard-corridor.jpg",
+    alt: "Punjab Sind large-format architectural transit corridor billboard installation",
+  },
+  {
+    id: "night",
+    label: "03 · NEON DISTRICT",
+    caption: "EXPERIENTIAL URBAN SIGNAGE",
+    src: "/images/neon-district.jpg",
+    alt: "Neon District illuminated multi-level facade signage at night",
+  },
+  {
+    id: "digital",
+    label: "04 · PULSE COLLECTIVE",
+    caption: "SOCIAL-PROOF PERFORMANCE ENGINE",
+    src: "/images/collage-digital.jpg",
+    alt: "Consumer product review interface and digital engagement showcase",
+  },
+];
+
+const MARQUEE_TOKENS = [
+  "#NOTWITHOUTUS",
+  "CONTENT",
+  "STRATEGY",
+  "MEDIA",
+  "DESIGN",
+  "INFLUENCER",
+  "MUMBAI · GLOBAL",
+  "THE RIGHT MIX",
+];
+
+interface HeroShutterStripProps {
   index: number;
   total: number;
   scrollYProgress: MotionValue<number>;
 }
 
-/**
- * Single SVG clipPath horizontal strip closing bottom-to-top on scroll,
- * matching researchdesignagency.com's #hero-strips venetian blind shutter.
- */
-function HeroBlindRect({
+function HeroShutterStrip({
   index,
   total,
   scrollYProgress,
-}: HeroBlindRectProps) {
-  const stripHeight = 1 / total;
-  const baseY = index * stripHeight;
-  const midY = baseY + stripHeight / 2;
+}: HeroShutterStripProps) {
+  const stripWidth = 1 / total;
+  const baseX = index * stripWidth;
+  const midX = baseX + stripWidth / 2;
 
-  // Staggered bottom-to-top closing window between 5% and 38% hero scroll
-  const start = 0.05 + ((total - 1 - index) / total) * 0.2;
-  const end = start + 0.13;
+  const start = 0.25 + (index / total) * 0.28;
+  const end = start + 0.22;
 
-  const y = useTransform(scrollYProgress, [start, end], [baseY, midY]);
-  const height = useTransform(
+  const x = useTransform(scrollYProgress, [start, end], [baseX, midX]);
+  const width = useTransform(
     scrollYProgress,
     [start, end],
-    [stripHeight + 0.002, 0]
+    [stripWidth + 0.002, 0]
   );
 
-  return <motion.rect x={0} width={1} y={y} height={height} />;
+  return <motion.rect y={0} height={1} x={x} width={width} />;
 }
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [stripCount, setStripCount] = useState(22);
+  const [activeFrame, setActiveFrame] = useState(0);
+  const [marqueePaused, setMarqueePaused] = useState(false);
+  const [stripCount, setStripCount] = useState(14);
 
   useEffect(() => {
     const update = () => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (
+        window.innerWidth < 768 ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
         setStripCount(0);
         return;
       }
-      if (window.innerWidth < 640) {
-        setStripCount(0);
-        return;
-      }
-      setStripCount(
-        Math.min(28, Math.max(18, Math.ceil(window.innerHeight / 36)))
-      );
+      setStripCount(14);
     };
     update();
     window.addEventListener("resize", update);
@@ -65,24 +105,37 @@ export function HeroSection() {
     offset: ["start start", "end start"],
   });
 
-  const mediaScale = useTransform(scrollYProgress, [0, 0.6], [1, 1.06]);
+  const stageY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
+  const mediaScale = useTransform(scrollYProgress, [0, 0.8], [1, 1.08]);
+
+  const current = HERO_FRAMES[activeFrame] ?? HERO_FRAMES[0];
 
   return (
     <section
       ref={sectionRef}
       aria-label="SALT Worldwide Hero"
-      className="relative w-full bg-[#fafaf8] pt-[72px]"
+      className="relative overflow-hidden bg-[#0b0a0a] pt-24 sm:pt-28 lg:pt-32 text-[#f7f3ec] atelier-grain"
     >
-      {/* Inline SVG ClipPath Definition for Venetian Blind Shutter */}
+      {/* Warm architectural vermilion ambient glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 right-[-8%] h-[34rem] w-[34rem] rounded-full bg-[#ff4d2e]/16 blur-[130px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-20 left-[-10%] h-[26rem] w-[26rem] rounded-full bg-[#d9c5a3]/8 blur-[120px]"
+      />
+
+      {/* Vertical Cinema Shutter SVG ClipPath on Scroll */}
       {stripCount > 0 && (
         <svg
           aria-hidden="true"
           className="pointer-events-none absolute h-0 w-0"
         >
           <defs>
-            <clipPath id="hero-strips" clipPathUnits="objectBoundingBox">
+            <clipPath id="hero-vertical-shutters" clipPathUnits="objectBoundingBox">
               {Array.from({ length: stripCount }, (_, i) => (
-                <HeroBlindRect
+                <HeroShutterStrip
                   key={i}
                   index={i}
                   total={stripCount}
@@ -94,53 +147,218 @@ export function HeroSection() {
         </svg>
       )}
 
-      {/* Clipped Hero Visual Stage — unobstructed #NOTWITHOUTUS banner */}
-      <div
-        className="relative w-full overflow-hidden bg-[#a8e016]"
-        style={
-          stripCount > 0
-            ? { clipPath: "url(#hero-strips)" }
-            : undefined
-        }
-      >
-        {/* Clean Full-Bleed #NOTWITHOUTUS Visual with zero text overlap */}
-        <div className="relative aspect-[16/9] max-h-[78svh] w-full overflow-hidden bg-[#a8e016]">
-          <motion.div
-            style={{ scale: mediaScale }}
-            className="h-full w-full will-change-transform"
-          >
-            <img
-              src="/images/hero-salt.png"
-              alt="SALT Worldwide team portrait with #NOTWITHOUTUS graphic on halftone lime backdrop"
-              className="h-full w-full object-cover object-center"
-            />
-          </motion.div>
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        {/* Top Metadata Coordinates Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f7f3ec]/12 pb-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em]">
+          <div className="flex flex-wrap items-center gap-3 text-[#d9c5a3]">
+            <span className="inline-flex items-center gap-2 text-[#ff4d2e]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#ff4d2e]" />
+              CREATIVE &amp; CULTURE AGENCY
+            </span>
+            <span className="text-[#f7f3ec]/25">/</span>
+            <span className="text-[#f7f3ec]/70">MUMBAI · GLOBAL · 2026</span>
+          </div>
+          <span className="text-[#f7f3ec]/60">#NOTWITHOUTUS</span>
         </div>
 
-        {/* Dedicated Editorial Headline Strip below the portrait so zero watermarks or faces are covered */}
-        <div className="bg-[#0a0a0b] text-white">
-          <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 py-6 sm:px-8 md:flex-row md:items-end md:justify-between lg:px-12 lg:py-7">
-            <div>
-              <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.24em] text-[#9fc93d]">
-                <span className="inline-flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#9fc93d]" />
-                  CREATIVE &amp; CULTURE AGENCY
-                </span>
-                <span className="text-white/35">/</span>
-                <span className="text-white/70">MUMBAI · GLOBAL · 2026</span>
-              </div>
-              <h1 className="mt-2 font-display text-2xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.02] tracking-[-0.035em] text-white">
-                Culture, strategy &amp; media mixed to move markets.
+        {/* Asymmetric Split Editorial Hero — ZERO resemblance to PDF full-bleed lime banner */}
+        <div className="grid grid-cols-1 gap-12 py-12 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-16">
+          {/* Left: Monumental Typography & Positioning */}
+          <div className="lg:col-span-6 xl:col-span-6">
+            <BlockReveal
+              animateOnScroll={false}
+              blockColor="#ff4d2e"
+              stagger={0.12}
+            >
+              <h1 className="font-display text-[clamp(2.65rem,5.4vw,4.85rem)] font-extrabold leading-[0.96] tracking-[-0.045em] text-[#f7f3ec]">
+                Culture, strategy{" "}
+                <span className="font-serif italic font-normal text-[#d9c5a3]">
+                  &amp; media
+                </span>{" "}
+                mixed to move markets.
               </h1>
-            </div>
+            </BlockReveal>
 
-            <div className="shrink-0 font-mono text-xs uppercase tracking-[0.2em] text-white/90">
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-7 max-w-xl text-base sm:text-lg leading-relaxed text-[#f7f3ec]/72"
+            >
+              SALT Worldwide fuses Content, Strategy, Media, Design, and
+              Influencer culture under one roof—building brand worlds that own
+              cityscapes, feeds, and conversations.
+            </motion.p>
+
+            {/* Primary CTA Row */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-9 flex flex-wrap items-center gap-4"
+            >
+              <AnimatedButton
+                label="EXPLORE WORK"
+                href="/work"
+                className="rounded-full bg-[#ff4d2e] text-[#0b0a0a] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em]"
+                hoverClassName="bg-[#f7f3ec] text-[#0b0a0a]"
+              />
+              <AnimatedButton
+                label="START A BRIEF"
+                href="#contact"
+                className="rounded-full border border-[#f7f3ec]/25 text-[#f7f3ec] px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.18em]"
+                hoverClassName="bg-[#d9c5a3] text-[#0b0a0a]"
+              />
               <ScrambleLink
                 href="#about"
                 label="SCROLL TO EXPLORE ↓"
-                className="whitespace-nowrap text-[#9fc93d]"
+                className="ml-auto sm:ml-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#d9c5a3] hover:text-[#ff4d2e]"
               />
+            </motion.div>
+          </div>
+
+          {/* Right: Sculpted Cinema Reel Stage featuring unobstructed SALT team portrait */}
+          <motion.div
+            style={{ y: stageY }}
+            className="lg:col-span-6 xl:col-span-6 will-change-transform"
+          >
+            <div className="rounded-[2rem] border border-[#f7f3ec]/14 bg-[#141211] p-3 sm:p-4 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.85)]">
+              {/* Top Filmstrip Header */}
+              <div className="mb-3 flex items-center justify-between px-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#f7f3ec]/60">
+                <span className="inline-flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-[#ff4d2e]" />
+                  <span>REEL 0{activeFrame + 1} / 0{HERO_FRAMES.length}</span>
+                </span>
+                <span className="text-[#d9c5a3]">{current.caption}</span>
+              </div>
+
+              {/* Clipped Media Aperture */}
+              <div
+                className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.35rem] bg-[#1c1917]"
+                style={
+                  stripCount > 0
+                    ? { clipPath: "url(#hero-vertical-shutters)" }
+                    : undefined
+                }
+              >
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={current.id}
+                    initial={{ opacity: 0.25, scale: 1.06 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0.15, scale: 0.98 }}
+                    transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
+                    className="h-full w-full"
+                  >
+                    <motion.img
+                      style={{ scale: mediaScale }}
+                      src={current.src}
+                      alt={current.alt}
+                      className="h-full w-full object-cover object-center will-change-transform"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Interactive Frame Selector Pills */}
+              <div
+                role="group"
+                aria-label="Hero showcase frames"
+                className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4"
+              >
+                {HERO_FRAMES.map((frame, idx) => {
+                  const isActive = idx === activeFrame;
+                  return (
+                    <button
+                      key={frame.id}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => setActiveFrame(idx)}
+                      className={`min-h-[36px] truncate rounded-xl border px-3 py-2 text-left font-mono text-[10px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                        isActive
+                          ? "border-[#ff4d2e] bg-[#ff4d2e]/15 text-[#f7f3ec]"
+                          : "border-[#f7f3ec]/10 bg-[#0b0a0a]/60 text-[#f7f3ec]/55 hover:border-[#f7f3ec]/25 hover:text-[#f7f3ec]"
+                      }`}
+                    >
+                      {frame.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
+          </motion.div>
+        </div>
+
+        {/* Agency Signals Strip (4 Real SALT Metrics) */}
+        <div className="grid grid-cols-2 gap-4 border-t border-[#f7f3ec]/12 py-8 lg:grid-cols-4 lg:gap-8">
+          {AGENCY_SIGNALS.map((signal) => (
+            <div key={signal.label} className="group">
+              <p className="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.04em] text-[#f7f3ec]">
+                {signal.value.toFixed(signal.decimals ?? 0)}
+                <span className="text-[#ff4d2e]">{signal.suffix}</span>
+              </p>
+              <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#d9c5a3]">
+                {signal.label}
+              </p>
+              <p className="mt-1 text-xs text-[#f7f3ec]/50">{signal.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Accessible Pauseable Kinetic Marquee Ribbon (WCAG 2.2.2 compliant) */}
+      <div className="relative border-y border-[#f7f3ec]/12 bg-[#141211] py-3.5">
+        <div className="flex items-center">
+          <div className="overflow-hidden flex-1">
+            <div
+              className="salt-marquee flex items-center gap-8"
+              data-paused={marqueePaused ? "true" : "false"}
+            >
+              {[0, 1].map((dup) => (
+                <div
+                  key={dup}
+                  aria-hidden={dup === 1}
+                  className="flex shrink-0 items-center gap-8 pr-8 font-mono text-xs uppercase tracking-[0.28em] text-[#f7f3ec]/75"
+                >
+                  {MARQUEE_TOKENS.map((token) => (
+                    <span key={`${dup}-${token}`} className="inline-flex items-center gap-8">
+                      <span
+                        className={
+                          token === "#NOTWITHOUTUS"
+                            ? "font-semibold text-[#ff4d2e]"
+                            : ""
+                        }
+                      >
+                        {token}
+                      </span>
+                      <span aria-hidden="true" className="text-[#d9c5a3]/40">
+                        ✦
+                      </span>
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="shrink-0 border-l border-[#f7f3ec]/12 bg-[#141211] px-3 sm:px-5">
+            <button
+              type="button"
+              onClick={() => setMarqueePaused((p) => !p)}
+              className="inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-[#f7f3ec]/18 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#d9c5a3] transition-colors hover:border-[#ff4d2e] hover:text-[#f7f3ec] cursor-pointer"
+            >
+              {marqueePaused ? (
+                <>
+                  <Play className="h-3 w-3" aria-hidden="true" />
+                  <span>Play</span>
+                </>
+              ) : (
+                <>
+                  <Pause className="h-3 w-3" aria-hidden="true" />
+                  <span>Pause</span>
+                </>
+              )}
+            </button>
           </div>
         </div>
       </div>
