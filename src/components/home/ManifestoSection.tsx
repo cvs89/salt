@@ -36,7 +36,7 @@ export function ManifestoSection() {
           {/* Sticky Editorial Column */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <BlockReveal blockColor="#ff4d2e" stagger={0.13}>
-              <h2 className="font-display text-5xl sm:text-6xl lg:text-[4.2rem] font-extrabold leading-[0.94] tracking-[-0.045em] text-[#0b0a0a]">
+              <h2 className="font-display text-[clamp(2.35rem,9vw,4.2rem)] font-extrabold leading-[0.94] tracking-[-0.045em] text-[#0b0a0a]">
                 The right{" "}
                 <span className="font-serif italic font-normal text-[#d9381c]">
                   mix

@@ -108,7 +108,7 @@ export function Footer() {
             </div>
 
             {/* Structured Contact Metadata Grid */}
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-[#f7f3ec]/12 pt-8 text-sm">
+            <dl className="grid grid-cols-1 gap-x-6 gap-y-5 border-t border-[#f7f3ec]/12 pt-8 text-sm sm:grid-cols-2 sm:gap-y-6">
               <div>
                 <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#d9c5a3]/70">
                   Email

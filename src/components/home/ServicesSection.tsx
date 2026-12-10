@@ -36,48 +36,67 @@ function DisciplineTabButton({
       role="tab"
       aria-selected={isSelected}
       tabIndex={isSelected ? 0 : -1}
-      onClick={onSelect}
+      onClick={(e) => {
+        onSelect();
+        if (window.innerWidth < 1024) {
+          e.currentTarget.scrollIntoView({
+            block: "nearest",
+            inline: "nearest",
+            behavior: "smooth",
+          });
+        }
+      }}
       onMouseEnter={trigger}
       onFocus={trigger}
       onKeyDown={onKeyDown}
-      className={`group relative flex w-full shrink-0 items-center justify-between gap-4 rounded-2xl border px-5 py-5 text-left transition-colors duration-300 cursor-pointer lg:px-6 lg:py-6 ${
+      className={`group relative flex shrink-0 snap-start items-center justify-between gap-2.5 lg:w-full lg:gap-4 rounded-full lg:rounded-2xl border px-4 py-2.5 lg:px-6 lg:py-6 text-left transition-colors duration-300 cursor-pointer min-h-[44px] ${
         isSelected
-          ? "border-[#ff4d2e]/60 bg-[#141211] text-[#f7f3ec]"
-          : "border-[#f7f3ec]/10 bg-transparent text-[#f7f3ec]/65 hover:border-[#f7f3ec]/25 hover:bg-[#141211]/60 hover:text-[#f7f3ec]"
+          ? "border-[#ff4d2e] bg-[#ff4d2e] text-[#0b0a0a] lg:border-[#ff4d2e]/60 lg:bg-[#141211] lg:text-[#f7f3ec]"
+          : "border-[#f7f3ec]/16 bg-[#141211] text-[#f7f3ec]/75 lg:border-[#f7f3ec]/10 lg:bg-transparent lg:text-[#f7f3ec]/65 hover:border-[#f7f3ec]/35 lg:hover:bg-[#141211]/60 hover:text-[#f7f3ec]"
       }`}
     >
-      {/* Active Left Accent Bar with Framer layoutId morph */}
+      {/* Active Left Accent Bar on Desktop with Framer layoutId morph */}
       {isSelected && (
         <motion.span
           layoutId="active-discipline-indicator"
           aria-hidden="true"
           transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
-          className="absolute inset-y-3 left-0 w-1 rounded-r-full bg-[#ff4d2e]"
+          className="hidden lg:block absolute inset-y-3 left-0 w-1 rounded-r-full bg-[#ff4d2e]"
         />
       )}
 
-      <div className="flex items-baseline gap-4 sm:gap-5">
+      <div className="flex items-baseline gap-2 lg:gap-5">
         <span
-          className={`font-mono text-xs tracking-[0.22em] ${
-            isSelected ? "text-[#ff4d2e]" : "text-[#d9c5a3]/50"
+          className={`font-mono text-[11px] lg:text-xs tracking-[0.16em] lg:tracking-[0.22em] ${
+            isSelected
+              ? "text-[#0b0a0a]/80 lg:text-[#ff4d2e]"
+              : "text-[#d9c5a3]/70 lg:text-[#d9c5a3]/50"
           }`}
         >
           {service.index}
         </span>
         <div>
-          <span className="block font-display text-2xl sm:text-3xl lg:text-[2.15rem] font-bold leading-none tracking-[-0.03em]">
+          <span className="block font-mono text-xs font-semibold uppercase tracking-[0.12em] lg:font-display lg:text-[2.15rem] lg:font-bold lg:normal-case lg:leading-none lg:tracking-[-0.03em]">
             {display}
           </span>
-          <span className="mt-1.5 hidden sm:block font-mono text-[10px] uppercase tracking-[0.14em] text-[#f7f3ec]/50">
+          <span className="mt-1.5 hidden lg:block font-mono text-[10px] uppercase tracking-[0.14em] text-[#f7f3ec]/50">
             {service.tagline}
           </span>
         </div>
       </div>
 
       {isInMix && (
-        <span className="shrink-0 rounded-full border border-[#d9c5a3]/30 bg-[#d9c5a3]/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-[#d9c5a3]">
-          IN MIX
-        </span>
+        <>
+          <span
+            aria-hidden="true"
+            className={`lg:hidden h-1.5 w-1.5 shrink-0 rounded-full ${
+              isSelected ? "bg-[#0b0a0a]" : "bg-[#d9c5a3]"
+            }`}
+          />
+          <span className="hidden lg:inline-block shrink-0 rounded-full border border-[#d9c5a3]/30 bg-[#d9c5a3]/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-[#d9c5a3]">
+            IN MIX
+          </span>
+        </>
       )}
     </button>
   );
@@ -137,13 +156,13 @@ export function ServicesSection() {
           </div>
         </div>
 
-        {/* Interactive Split Studio Console — Completely Different from v1 Accordion Rows */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
-          {/* Left: Accessible Discipline Selector List */}
+        {/* Interactive Split Studio Console — Horizontal Scroll Tabs on Mobile, Sticky Split Console on Desktop */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-10">
+          {/* Accessible Discipline Selector: Single-Row Scroll Strip on < lg, Sticky Split List on >= lg */}
           <div
             role="tablist"
             aria-label="SALT Worldwide Disciplines"
-            className="lg:col-span-5 flex flex-col gap-3"
+            className="lg:col-span-5 flex flex-row gap-2.5 overflow-x-auto pb-2 no-scrollbar snap-x lg:flex-col lg:gap-3 lg:overflow-visible lg:pb-0"
           >
             {SERVICES.map((service, idx) => (
               <DisciplineTabButton

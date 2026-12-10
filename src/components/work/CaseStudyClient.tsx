@@ -111,7 +111,7 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
               stagger={0.14}
               className="mt-4"
             >
-              <h1 className="font-display text-5xl sm:text-7xl lg:text-[5.5rem] font-extrabold uppercase leading-[0.92] tracking-[-0.045em] text-[#f7f3ec]">
+              <h1 className="font-display text-[clamp(2.15rem,9.5vw,5.5rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.045em] break-words text-[#f7f3ec]">
                 {project.title}
               </h1>
             </BlockReveal>
@@ -290,7 +290,7 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
             ))}
           </div>
 
-          {/* Mobile Swipe Track */}
+          {/* Mobile Swipe Track (tappable to open fullscreen lightbox) */}
           <div
             className="md:hidden overflow-hidden touch-pan-y"
             {...swipeHandlers}
@@ -299,15 +299,26 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
               className="flex transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]"
               style={{ transform: `translateX(-${galleryIndex * 100}%)` }}
             >
-              {project.gallery.map((frame) => (
+              {project.gallery.map((frame, idx) => (
                 <figure key={frame.caption} className="w-full shrink-0 pr-1">
-                  <div className="overflow-hidden rounded-[1.5rem] bg-[#0b0a0a]">
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIdx(idx)}
+                    aria-label={`Inspect frame ${idx + 1}: ${frame.caption}`}
+                    className="relative block w-full overflow-hidden rounded-[1.5rem] bg-[#0b0a0a] cursor-pointer text-left"
+                  >
                     <img
                       src={frame.src}
                       alt={frame.alt}
                       className="aspect-[4/3] w-full object-cover"
                     />
-                  </div>
+                    <span
+                      aria-hidden="true"
+                      className="absolute right-3 bottom-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0b0a0a]/80 text-[#f7f3ec]"
+                    >
+                      <Expand className="h-3.5 w-3.5" />
+                    </span>
+                  </button>
                   <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#0b0a0a]/70">
                     {frame.caption}
                   </figcaption>
@@ -388,7 +399,7 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
               <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#d9c5a3] group-hover:text-[#0b0a0a]/80">
                 NEXT CASE STUDY · {nextProject.index}
               </p>
-              <p className="mt-3 font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-[-0.045em] transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-x-3">
+              <p className="mt-3 font-display text-[clamp(2rem,9vw,4.5rem)] font-extrabold uppercase tracking-[-0.045em] break-words transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-x-3">
                 {nextTitle}
               </p>
             </div>

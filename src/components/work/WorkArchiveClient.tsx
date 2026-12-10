@@ -105,17 +105,17 @@ function ArchiveShowcaseCard({ project }: { project: CaseStudy }) {
               SCOPE: {project.scope}
             </p>
 
-            <div className="mt-6 grid grid-cols-3 gap-4 border-t border-[#f7f3ec]/12 pt-5">
+            <div className="mt-6 grid grid-cols-3 gap-3 sm:gap-4 border-t border-[#f7f3ec]/12 pt-5">
               {project.results.map((metric) => (
                 <div key={metric.label}>
                   <p
                     style={{ color: metric.color }}
-                    className="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.03em]"
+                    className="font-display text-xl sm:text-3xl font-extrabold tracking-[-0.03em]"
                   >
                     {metric.value.toFixed(metric.decimals ?? 0)}
                     {metric.suffix}
                   </p>
-                  <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#f7f3ec]/55">
+                  <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[#f7f3ec]/55">
                     {metric.label}
                   </p>
                 </div>

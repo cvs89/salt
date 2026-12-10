@@ -29,7 +29,7 @@ export function ImpactCtaSection() {
 
             <div className="lg:col-span-9">
               <BlockReveal blockColor="#ff4d2e" stagger={0.14}>
-                <h2 className="font-display text-5xl sm:text-6xl lg:text-[5rem] font-extrabold leading-[0.94] tracking-[-0.045em] text-[#f7f3ec]">
+                <h2 className="font-display text-[clamp(2.5rem,10vw,5rem)] font-extrabold leading-[0.94] tracking-[-0.045em] text-[#f7f3ec]">
                   Work With{" "}
                   <span className="font-serif italic font-normal text-[#d9c5a3]">
                     Impact

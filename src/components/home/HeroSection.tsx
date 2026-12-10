@@ -212,7 +212,7 @@ export function HeroSection() {
               <ScrambleLink
                 href="#about"
                 label="SCROLL TO EXPLORE ↓"
-                className="ml-auto sm:ml-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#d9c5a3] hover:text-[#ff4d2e]"
+                className="w-full sm:w-auto sm:ml-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#d9c5a3] hover:text-[#ff4d2e]"
               />
             </motion.div>
           </div>
@@ -224,12 +224,12 @@ export function HeroSection() {
           >
             <div className="rounded-[2rem] border border-[#f7f3ec]/14 bg-[#141211] p-3 sm:p-4 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.85)]">
               {/* Top Filmstrip Header */}
-              <div className="mb-3 flex items-center justify-between px-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#f7f3ec]/60">
-                <span className="inline-flex items-center gap-2">
+              <div className="mb-3 flex items-center justify-between gap-2 px-1.5 sm:px-2 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#f7f3ec]/60">
+                <span className="inline-flex shrink-0 items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-[#ff4d2e]" />
                   <span>REEL 0{activeFrame + 1} / 0{HERO_FRAMES.length}</span>
                 </span>
-                <span className="text-[#d9c5a3]">{current.caption}</span>
+                <span className="truncate text-right text-[#d9c5a3]">{current.caption}</span>
               </div>
 
               {/* Clipped Media Aperture */}
@@ -274,7 +274,7 @@ export function HeroSection() {
                       type="button"
                       aria-pressed={isActive}
                       onClick={() => setActiveFrame(idx)}
-                      className={`min-h-[36px] truncate rounded-xl border px-3 py-2 text-left font-mono text-[10px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                      className={`min-h-[38px] truncate rounded-xl border px-2.5 sm:px-3 py-2 text-left font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.08em] sm:tracking-[0.14em] transition-colors cursor-pointer ${
                         isActive
                           ? "border-[#ff4d2e] bg-[#ff4d2e]/15 text-[#f7f3ec]"
                           : "border-[#f7f3ec]/10 bg-[#0b0a0a]/60 text-[#f7f3ec]/55 hover:border-[#f7f3ec]/25 hover:text-[#f7f3ec]"

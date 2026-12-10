@@ -261,7 +261,7 @@ export function Header() {
         aria-modal="true"
         aria-label="Mobile Navigation"
         style={{ transform: "translateY(-100%)", visibility: "hidden" }}
-        className="fixed inset-0 z-40 flex flex-col justify-between bg-[#0b0a0a] px-6 pt-28 pb-10 text-[#f7f3ec] md:hidden"
+        className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#0b0a0a] px-6 pt-24 pb-8 text-[#f7f3ec] md:hidden"
       >
         <nav aria-label="Mobile Primary">
           <div ref={linksRef} className="flex flex-col">
@@ -289,13 +289,13 @@ export function Header() {
                     }
                   }
                 }}
-                className="group flex items-center justify-between border-b border-[#f7f3ec]/12 py-4"
+                className="group flex items-center justify-between border-b border-[#f7f3ec]/12 py-3.5 sm:py-4"
               >
                 <div className="flex items-baseline gap-4">
                   <span className="font-mono text-xs tracking-[0.2em] text-[#ff4d2e]">
                     0{idx + 1}
                   </span>
-                  <span className="font-serif italic text-4xl sm:text-5xl text-[#f7f3ec] transition-transform duration-300 group-hover:translate-x-2">
+                  <span className="font-serif italic text-3xl sm:text-5xl text-[#f7f3ec] transition-transform duration-300 group-hover:translate-x-2">
                     {item.label}
                   </span>
                 </div>
@@ -308,7 +308,7 @@ export function Header() {
           </div>
         </nav>
 
-        <div className="flex items-end justify-between border-t border-[#f7f3ec]/15 pt-5 font-mono text-[11px] uppercase tracking-[0.18em]">
+        <div className="mt-8 flex flex-wrap items-end justify-between gap-4 border-t border-[#f7f3ec]/15 pt-5 font-mono text-[11px] uppercase tracking-[0.18em]">
           <div>
             <p className="font-semibold text-[#f7f3ec]">SALT WORLDWIDE</p>
             <p className="mt-1 text-[#d9c5a3]/80">hello@saltworldwide.com</p>
