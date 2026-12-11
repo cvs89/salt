@@ -31,7 +31,7 @@ export function ImpactCtaSection() {
                   <span className="h-2.5 w-2.5 rounded-full bg-[#a0cc38]" />
                 </div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#c0b498]">
-                  MUMBAI · GLOBAL
+                  MUMBAI · BANGALORE · DUBAI
                   <span className="mt-1 block text-[#f7f4ee]/50">
                     #NOTWITHOUTUS
                   </span>

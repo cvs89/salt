@@ -18,40 +18,42 @@ const HERO_FRAMES = [
     alt: "SALT Worldwide team portrait with #NOTWITHOUTUS graphic on halftone lime backdrop",
   },
   {
-    id: "ooh",
-    label: "02 · PUNJAB SIND",
-    caption: "ARCHITECTURAL TRANSIT TAKEOVER",
-    accent: "#34c4f4",
-    src: "/images/billboard-corridor.jpg",
-    alt: "Punjab Sind large-format architectural transit corridor billboard installation",
-  },
-  {
-    id: "night",
-    label: "03 · NEON DISTRICT",
-    caption: "EXPERIENTIAL URBAN SIGNAGE",
+    id: "adidas",
+    label: "02 · ADIDAS × PBKS",
+    caption: "8.07M+ REACH · COTY FRAGRANCE",
     accent: "#ec1078",
-    src: "/images/neon-district.jpg",
-    alt: "Neon District illuminated multi-level facade signage at night",
+    src: "/images/creds/adidas-pbks-1.jpg",
+    alt: "Adidas Vibes x Punjab Kings Official Fragrance Partner player campaign creatives",
   },
   {
-    id: "digital",
-    label: "04 · PULSE COLLECTIVE",
-    caption: "SOCIAL-PROOF PERFORMANCE ENGINE",
+    id: "montra",
+    label: "03 · MONTRA EV",
+    caption: "NAYA RAASTA · 250+ DEALERS",
+    accent: "#34c4f4",
+    src: "/images/creds/montra-electric.jpg",
+    alt: "Montra Electric Naya Raasta campaign showcasing five commercial electric vehicles",
+  },
+  {
+    id: "canon",
+    label: "04 · CANON PIXMA",
+    caption: "24.16M IMPRESSIONS · ₹0.82 CPC",
     accent: "#fcb040",
-    src: "/images/collage-digital.jpg",
-    alt: "Consumer product review interface and digital engagement showcase",
+    src: "/images/creds/canon-pixma.jpg",
+    alt: "Canon PIXMA 'What Is Weird?' UGC performance marketing campaign",
   },
 ];
 
 const MARQUEE_TOKENS = [
   { text: "#NOTWITHOUTUS", color: "#ec1078" },
-  { text: "CONTENT", color: "#f7f4ee" },
-  { text: "STRATEGY", color: "#c0b498" },
-  { text: "MEDIA", color: "#34c4f4" },
-  { text: "DESIGN", color: "#fcb040" },
-  { text: "INFLUENCER", color: "#a0cc38" },
-  { text: "MUMBAI · GLOBAL", color: "#f7f4ee" },
-  { text: "THE RIGHT MIX", color: "#c0b498" },
+  { text: "BRAND STRATEGY", color: "#f7f4ee" },
+  { text: "PUBLIC RELATIONS", color: "#34c4f4" },
+  { text: "SOCIAL MEDIA", color: "#fcb040" },
+  { text: "CONTENT PRODUCTION", color: "#a0cc38" },
+  { text: "INFLUENCER MARKETING", color: "#c0b498" },
+  { text: "PERFORMANCE MARKETING", color: "#ec1078" },
+  { text: "OOH ADVERTISING", color: "#34c4f4" },
+  { text: "AI VIDEOS", color: "#fcb040" },
+  { text: "MUMBAI · BANGALORE · DUBAI", color: "#c0b498" },
 ];
 
 interface HeroShutterStripProps {
@@ -153,14 +155,14 @@ export function HeroSection() {
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Top Metadata Coordinates Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f7f4ee]/12 pb-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f7f4ee]/12 pb-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em]">
           <div className="flex flex-wrap items-center gap-3 text-[#c0b498]">
             <span className="inline-flex items-center gap-2 text-[#ec1078]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#ec1078]" />
-              CREATIVE &amp; CULTURE AGENCY
+              INDIA&apos;S OUTCOME COMMERCE AGENCY
             </span>
             <span className="text-[#f7f4ee]/25">/</span>
-            <span className="text-[#f7f4ee]/70">MUMBAI · GLOBAL · 2026</span>
+            <span className="text-[#f7f4ee]/70">MUMBAI · BANGALORE · DUBAI</span>
           </div>
           <span className="text-[#c0b498]">#NOTWITHOUTUS</span>
         </div>
@@ -187,11 +189,11 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-7 max-w-xl text-base sm:text-lg leading-relaxed text-[#f7f4ee]/74"
+              className="mt-7 max-w-xl text-base sm:text-lg leading-relaxed text-[#f7f4ee]/76"
             >
-              SALT Worldwide fuses Content, Strategy, Media, Design, and
-              Influencer culture under one roof—building brand worlds that own
-              cityscapes, feeds, and conversations.
+              We unite brand strategy, social, creators, content, PR, OOH, AI
+              videos, and performance to make brands matter, become part of
+              culture, and achieve the outcome they desire.
             </motion.p>
 
             {/* Primary CTA Row */}
@@ -202,7 +204,7 @@ export function HeroSection() {
               className="mt-9 flex flex-wrap items-center gap-4"
             >
               <AnimatedButton
-                label="EXPLORE WORK"
+                label="EXPLORE WORK (10)"
                 href="/work"
                 className="rounded-full bg-[#ec1078] text-[#f7f4ee] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em]"
                 hoverClassName="bg-[#f7f4ee] text-[#0b0a0a]"
@@ -221,7 +223,7 @@ export function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Right: Sculpted Cinema Reel Stage featuring unobstructed SALT team portrait */}
+          {/* Right: Sculpted Cinema Reel Stage featuring unobstructed SALT team portrait + real work */}
           <motion.div
             style={{ y: stageY }}
             className="lg:col-span-6 xl:col-span-6 will-change-transform"
@@ -243,7 +245,7 @@ export function HeroSection() {
 
               {/* Clipped Media Aperture */}
               <div
-                className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.35rem] bg-[#1b1917]"
+                className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.35rem] bg-[#0b0a0a]"
                 style={
                   stripCount > 0
                     ? { clipPath: "url(#hero-vertical-shutters)" }
@@ -306,7 +308,7 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Agency Signals Strip (4 Real SALT Metrics in S·A·L·T Spectrum) */}
+        {/* Real Verified Agency Creds Signals Strip (200M+ / 175+ / 60+ / 23+) */}
         <div className="grid grid-cols-2 gap-4 border-t border-[#f7f4ee]/12 py-8 lg:grid-cols-4 lg:gap-8">
           {AGENCY_SIGNALS.map((signal) => (
             <div key={signal.label} className="group">
@@ -319,7 +321,7 @@ export function HeroSection() {
               <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#c0b498]">
                 {signal.label}
               </p>
-              <p className="mt-1 text-xs text-[#f7f4ee]/50">{signal.detail}</p>
+              <p className="mt-1 text-xs text-[#f7f4ee]/52">{signal.detail}</p>
             </div>
           ))}
         </div>
@@ -347,7 +349,9 @@ export function HeroSection() {
                       <span
                         style={{ color: token.color }}
                         className={
-                          token.text === "#NOTWITHOUTUS" ? "font-semibold" : "opacity-85"
+                          token.text === "#NOTWITHOUTUS"
+                            ? "font-semibold"
+                            : "opacity-85"
                         }
                       >
                         {token.text}

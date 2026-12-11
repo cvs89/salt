@@ -3,7 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { Check, Copy, ArrowUpRight } from "lucide-react";
-import { SERVICES } from "@/data/saltData";
+import { OFFICES, SERVICES } from "@/data/saltData";
 import { AnimatedButton } from "@/components/motion/AnimatedButton";
 import { useBriefMix } from "@/components/context/BriefMixContext";
 
@@ -87,9 +87,10 @@ export function Footer() {
               </h2>
 
               <p className="mt-6 max-w-md text-base leading-relaxed text-[#f7f4ee]/72">
-                Whether you are launching a category-defining brand, scaling an
-                omnichannel campaign, or hunting for the right creative mix—our
-                team is ready to build it with you.
+                Let&apos;s create your next outcome. Whether you are launching a
+                category-defining brand, scaling an omnichannel campaign, or
+                hunting for the right creative mix—our team is ready to build it
+                with you.
               </p>
 
               {/* Quick Copy Direct Studio Email Pill */}
@@ -111,51 +112,77 @@ export function Footer() {
               </div>
             </div>
 
-            {/* Structured Contact Metadata Grid */}
-            <dl className="grid grid-cols-1 gap-x-6 gap-y-5 border-t border-[#f7f4ee]/12 pt-8 text-sm sm:grid-cols-2 sm:gap-y-6">
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#c0b498]">
-                  Email
-                </dt>
-                <dd className="mt-1.5 font-medium text-[#f7f4ee]">
-                  <a
-                    href="mailto:hello@saltworldwide.com"
-                    className="transition-colors hover:text-[#ec1078]"
-                  >
-                    hello@saltworldwide.com
-                  </a>
-                </dd>
+            {/* Structured Contact Metadata + 3 Global Studios */}
+            <div className="space-y-6 border-t border-[#f7f4ee]/12 pt-8">
+              <dl className="grid grid-cols-1 gap-x-6 gap-y-5 text-sm sm:grid-cols-2 sm:gap-y-6">
+                <div>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#c0b498]">
+                    Email
+                  </dt>
+                  <dd className="mt-1.5 font-medium text-[#f7f4ee]">
+                    <a
+                      href="mailto:hello@saltworldwide.com"
+                      className="transition-colors hover:text-[#ec1078]"
+                    >
+                      hello@saltworldwide.com
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#c0b498]">
+                    Website
+                  </dt>
+                  <dd className="mt-1.5 font-medium text-[#f7f4ee]">
+                    saltworldwide.com
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#c0b498]">
+                    Phone
+                  </dt>
+                  <dd className="mt-1.5 font-medium text-[#f7f4ee]">
+                    <a
+                      href="tel:+912248907210"
+                      className="transition-colors hover:text-[#34c4f4]"
+                    >
+                      +91 22 4890 7210
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#c0b498]">
+                    Headquarters
+                  </dt>
+                  <dd className="mt-1.5 font-medium text-[#f7f4ee]">
+                    Bandra West, Mumbai
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="border-t border-[#f7f4ee]/10 pt-5">
+                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#c0b498]">
+                  STUDIOS &amp; PRESENCE
+                </p>
+                <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  {OFFICES.map((office) => (
+                    <div
+                      key={office.city}
+                      className="rounded-xl border border-[#f7f4ee]/10 bg-[#131211]/80 px-3.5 py-2.5"
+                    >
+                      <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.2em]">
+                        <span className="font-semibold text-[#f7f4ee]">
+                          {office.city}
+                        </span>
+                        <span className="text-[#a0cc38]">{office.tag}</span>
+                      </div>
+                      <p className="mt-1 text-[11px] text-[#f7f4ee]/60">
+                        {office.region}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#c0b498]">
-                  Website
-                </dt>
-                <dd className="mt-1.5 font-medium text-[#f7f4ee]">
-                  saltworldwide.com
-                </dd>
-              </div>
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#c0b498]">
-                  Phone
-                </dt>
-                <dd className="mt-1.5 font-medium text-[#f7f4ee]">
-                  <a
-                    href="tel:+912248907210"
-                    className="transition-colors hover:text-[#34c4f4]"
-                  >
-                    +91 22 4890 7210
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#c0b498]">
-                  Location
-                </dt>
-                <dd className="mt-1.5 font-medium text-[#f7f4ee]">
-                  Bandra West, Mumbai
-                </dd>
-              </div>
-            </dl>
+            </div>
           </div>
 
           {/* Right Column: Interactive Dark-Atelier Project Brief Builder */}

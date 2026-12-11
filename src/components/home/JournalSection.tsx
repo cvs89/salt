@@ -100,11 +100,11 @@ export function JournalSection() {
 
   const mapCategoryToDiscipline = (cat: string) => {
     const normalized = cat.toLowerCase();
-    if (normalized.includes("strategy")) return "Strategy";
-    if (normalized.includes("media")) return "Media";
-    if (normalized.includes("influencer")) return "Influencer";
-    if (normalized.includes("design")) return "Design";
-    return "Content";
+    if (normalized.includes("strategy")) return "Brand Strategy";
+    if (normalized.includes("media")) return "Out-of-Home Advertising";
+    if (normalized.includes("influencer")) return "Influencer Marketing";
+    if (normalized.includes("design")) return "Content Production";
+    return "Social Media";
   };
 
   return (

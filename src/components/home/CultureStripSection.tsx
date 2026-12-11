@@ -61,7 +61,7 @@ export function CultureStripSection() {
                   className="aspect-[4/3] w-full"
                 />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-[#0b0a0a]/85 to-transparent p-5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#f7f4ee]">
-                  <span>SALT STUDIO · MUMBAI</span>
+                  <span>MUMBAI · BANGALORE · DUBAI</span>
                   <span className="text-[#c0b498]">EST. CULTURE FIRST</span>
                 </div>
               </div>

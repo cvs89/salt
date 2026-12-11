@@ -171,7 +171,7 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
               <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#c40b63]">
-                01 / CONTEXT &amp; TENSION
+                01 / THE UNSALTED TRUTH
               </p>
               <h2 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-[-0.04em] text-[#0b0a0a]">
                 THE CHALLENGE
@@ -204,7 +204,7 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#34c4f4]">
-                STRATEGIC EXECUTION
+                02 / WHAT WE DID
               </p>
               <h2 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-[-0.04em] text-[#fcb040]">
                 OUR APPROACH
@@ -345,26 +345,29 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
       <section className="border-t border-[#f7f4ee]/10 bg-[#131211] py-24 sm:py-32 text-[#f7f4ee]">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
+            <div className="max-w-2xl">
               <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#a0cc38]">
-                MEASURED IMPACT
+                AFTER A TOUCH OF SALT
               </p>
               <BlockReveal blockColor="#a0cc38" stagger={0.14} className="mt-3">
                 <h2 className="font-display text-5xl sm:text-6xl font-extrabold uppercase tracking-[-0.045em] text-[#f7f4ee]">
                   RESULTS
                 </h2>
               </BlockReveal>
+              <p className="mt-4 font-serif italic text-xl sm:text-2xl text-[#c0b498]">
+                {project.touchOfSalt}
+              </p>
             </div>
 
             <AnimatedButton
               label="BUILD SOMETHING LIKE THIS"
               onClick={() =>
                 addDisciplineAndScroll(
-                  "Strategy",
+                  project.vertical,
                   `Inspired by ${project.title} (${project.scope}) — let's discuss a campaign.`
                 )
               }
-              className="rounded-full bg-[#ec1078] text-[#f7f4ee] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em]"
+              className="shrink-0 rounded-full bg-[#ec1078] text-[#f7f4ee] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em]"
               hoverClassName="bg-[#f7f4ee] text-[#0b0a0a]"
             />
           </div>

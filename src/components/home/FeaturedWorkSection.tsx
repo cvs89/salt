@@ -10,9 +10,9 @@ import { useSwipeStep } from "@/hooks/useSwipeStep";
 import { BlockReveal } from "@/components/motion/BlockReveal";
 import { AnimatedButton } from "@/components/motion/AnimatedButton";
 
-const INDUSTRIES = [
+const VERTICAL_FILTERS = [
   "ALL",
-  ...Array.from(new Set(CASE_STUDIES.map((c) => c.industry))),
+  ...Array.from(new Set(CASE_STUDIES.map((c) => c.vertical))),
 ];
 
 function SpotlightCard({ project }: { project: CaseStudy }) {
@@ -31,14 +31,14 @@ function SpotlightCard({ project }: { project: CaseStudy }) {
           alt={project.heroAlt}
           className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-105"
         />
-        <div className="absolute top-5 left-5 flex items-center gap-2 rounded-full bg-[#0b0a0a]/85 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#f7f4ee] backdrop-blur-md">
+        <div className="absolute top-5 left-5 flex items-center gap-2 rounded-full bg-[#0b0a0a]/88 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#f7f4ee] backdrop-blur-md">
           <span
             style={{ backgroundColor: project.accentColor }}
             className="h-1.5 w-1.5 rounded-full"
           />
           <span>FEATURED · {project.index}</span>
           <span className="opacity-45">/</span>
-          <span className="text-[#c0b498]">{project.industry}</span>
+          <span className="text-[#c0b498]">{project.vertical}</span>
         </div>
       </div>
 
@@ -49,7 +49,7 @@ function SpotlightCard({ project }: { project: CaseStudy }) {
             <span>{project.year}</span>
           </div>
 
-          <h3 className="mt-4 font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#f7f4ee] transition-colors group-hover:text-[#ec1078]">
+          <h3 className="mt-4 font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#f7f4ee] transition-colors group-hover:text-[#ec1078]">
             {display}
           </h3>
 
@@ -65,6 +65,7 @@ function SpotlightCard({ project }: { project: CaseStudy }) {
                   style={{ color: metric.color }}
                   className="font-display text-3xl font-extrabold tracking-[-0.04em]"
                 >
+                  {metric.prefix ?? ""}
                   {metric.value.toFixed(metric.decimals ?? 0)}
                   {metric.suffix}
                 </p>
@@ -106,18 +107,19 @@ function EditorialWorkCard({ project }: { project: CaseStudy }) {
           className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-105"
         />
 
-        <div className="absolute top-3.5 left-3.5 flex items-center gap-2 rounded-full bg-[#0b0a0a]/85 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#f7f4ee] backdrop-blur-sm">
+        <div className="absolute top-3.5 left-3.5 flex items-center gap-2 rounded-full bg-[#0b0a0a]/88 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#f7f4ee] backdrop-blur-sm">
           <span
             style={{ backgroundColor: project.accentColor }}
             className="h-1.5 w-1.5 rounded-full"
           />
           <span>{project.index}</span>
           <span className="opacity-45">/</span>
-          <span>{project.industry}</span>
+          <span>{project.vertical}</span>
         </div>
 
         {topMetric && (
           <div className="absolute right-3.5 bottom-3.5 rounded-full bg-[#f4f0e8]/95 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0b0a0a]">
+            {topMetric.prefix ?? ""}
             {topMetric.value.toFixed(topMetric.decimals ?? 0)}
             {topMetric.suffix} {topMetric.label}
           </div>
@@ -140,7 +142,7 @@ function EditorialWorkCard({ project }: { project: CaseStudy }) {
         </div>
 
         <div className="mt-5 flex items-center justify-between border-t border-[#0b0a0a]/12 pt-3.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#0b0a0a]/70">
-          <span className="truncate pr-3">{project.category}</span>
+          <span className="truncate pr-3">{project.client}</span>
           <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0b0a0a] text-[#f7f4ee] transition-colors group-hover:bg-[#ec1078] group-hover:text-[#f7f4ee]">
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
@@ -151,13 +153,13 @@ function EditorialWorkCard({ project }: { project: CaseStudy }) {
 }
 
 export function FeaturedWorkSection() {
-  const [selectedIndustry, setSelectedIndustry] = useState("ALL");
+  const [selectedVertical, setSelectedVertical] = useState("ALL");
   const [slideIndex, setSlideIndex] = useState(0);
 
   const visibleProjects =
-    selectedIndustry === "ALL"
-      ? CASE_STUDIES
-      : CASE_STUDIES.filter((c) => c.industry === selectedIndustry);
+    selectedVertical === "ALL"
+      ? CASE_STUDIES.slice(0, 7)
+      : CASE_STUDIES.filter((c) => c.vertical === selectedVertical);
 
   const leadProject = visibleProjects[0];
   const secondaryProjects = visibleProjects.slice(1);
@@ -178,7 +180,7 @@ export function FeaturedWorkSection() {
         <div className="mb-10 flex flex-col gap-6 border-b border-[#0b0a0a]/15 pb-8 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#c40b63]">
-              04 / SELECTED WORK
+              04 / SELECTED WORK · REAL OUTCOMES
             </p>
             <BlockReveal blockColor="#0b0a0a" stagger={0.14} className="mt-3">
               <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.0] tracking-[-0.04em] text-[#0b0a0a]">
@@ -193,7 +195,7 @@ export function FeaturedWorkSection() {
 
           <div className="flex items-center gap-4">
             <AnimatedButton
-              label="ALL PROJECTS (04)"
+              label={`ALL PROJECTS (${CASE_STUDIES.length})`}
               href="/work"
               className="rounded-full bg-[#0b0a0a] text-[#f7f4ee] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em]"
               hoverClassName="bg-[#ec1078] text-[#f7f4ee]"
@@ -201,21 +203,21 @@ export function FeaturedWorkSection() {
           </div>
         </div>
 
-        {/* Interactive Industry Filter Pills */}
+        {/* Interactive Vertical Filter Pills */}
         <div
           role="group"
-          aria-label="Filter case studies by industry"
+          aria-label="Filter case studies by vertical"
           className="mb-10 flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar"
         >
-          {INDUSTRIES.map((industry) => {
-            const active = selectedIndustry === industry;
+          {VERTICAL_FILTERS.map((vertical) => {
+            const active = selectedVertical === vertical;
             return (
               <button
-                key={industry}
+                key={vertical}
                 type="button"
                 aria-pressed={active}
                 onClick={() => {
-                  setSelectedIndustry(industry);
+                  setSelectedVertical(vertical);
                   setSlideIndex(0);
                 }}
                 className={`shrink-0 min-h-[36px] rounded-full border px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors cursor-pointer ${
@@ -224,7 +226,7 @@ export function FeaturedWorkSection() {
                     : "border-[#0b0a0a]/18 bg-transparent text-[#0b0a0a]/70 hover:border-[#0b0a0a] hover:text-[#0b0a0a]"
                 }`}
               >
-                {industry}
+                {vertical}
               </button>
             );
           })}
@@ -232,7 +234,7 @@ export function FeaturedWorkSection() {
 
         {/* Desktop Asymmetric Editorial Feature Layout */}
         <motion.div
-          key={selectedIndustry}
+          key={selectedVertical}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -266,7 +268,7 @@ export function FeaturedWorkSection() {
 
           {visibleProjects.length > 1 && (
             <div className="mt-6 flex items-center justify-between">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 {visibleProjects.map((project, idx) => (
                   <button
                     key={project.slug}
@@ -275,7 +277,7 @@ export function FeaturedWorkSection() {
                     onClick={() => setSlideIndex(idx)}
                     className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                       slideIndex === idx
-                        ? "w-8 bg-[#ec1078]"
+                        ? "w-7 bg-[#ec1078]"
                         : "w-2 bg-[#0b0a0a]/25"
                     }`}
                   />

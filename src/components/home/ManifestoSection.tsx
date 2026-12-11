@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
+import { FOUNDER_QUOTE } from "@/data/saltData";
 import { BlockReveal } from "@/components/motion/BlockReveal";
 import { AnimatedButton } from "@/components/motion/AnimatedButton";
 import { VerticalStripReveal } from "@/components/motion/VerticalStripReveal";
@@ -45,20 +46,32 @@ export function ManifestoSection() {
               </h2>
             </BlockReveal>
 
-            <div className="mt-8 space-y-5 text-base sm:text-lg leading-relaxed text-[#0b0a0a]/76">
+            <div className="mt-8 space-y-5 text-base sm:text-lg leading-relaxed text-[#0b0a0a]/78">
               <p>
-                Brands rarely stall because they lack ambition—they stall
-                because strategy, design, media, and creator culture operate in
-                disconnected silos.
+                Every day, millions of people discover, compare, aspire, share,
+                choose, and buy. They connect with brands that understand their
+                needs, remember the ones that speak with conviction, and choose
+                the ones that add value to their lives.
               </p>
               <p>
-                At SALT Worldwide, we fuse all five disciplines under one roof
-                so every campaign lands with unmistakable clarity and cultural
-                momentum.
+                When people see value, they choose. When they choose, markets
+                move. When markets move, businesses grow. At SALT Worldwide, we
+                fuse all eight verticals under one roof so strategy, design,
+                media, and creator culture never operate in silos.
               </p>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center gap-5">
+            {/* Official Parag Pandya Philosophy Quote */}
+            <blockquote className="mt-8 rounded-2xl border-l-4 border-[#c40b63] bg-[#eae3d5]/85 p-5 sm:p-6">
+              <p className="font-serif italic text-xl sm:text-2xl leading-snug text-[#0b0a0a]">
+                &ldquo;{FOUNDER_QUOTE.text}&rdquo;
+              </p>
+              <footer className="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#0b0a0a]/65">
+                — {FOUNDER_QUOTE.author} · {FOUNDER_QUOTE.role}
+              </footer>
+            </blockquote>
+
+            <div className="mt-9 flex flex-wrap items-center gap-5">
               <AnimatedButton
                 label="EXPLORE WORK"
                 href="/work"
@@ -73,17 +86,17 @@ export function ManifestoSection() {
 
           {/* Right: Museum-Style 3-Plate Architectural Contact Sheet */}
           <div ref={platesRef} className="lg:col-span-7 space-y-6">
-            {/* Primary Plate 01 with Scroll-Driven VerticalStripReveal */}
+            {/* Primary Plate 01: Real Airport OOH Architectural Corridor */}
             <figure className="overflow-hidden rounded-[1.75rem] border border-[#0b0a0a]/12 bg-[#0b0a0a] p-3">
               <div className="overflow-hidden rounded-[1.25rem]">
                 <VerticalStripReveal
-                  src="/images/billboard-corridor.jpg"
-                  alt="Large-format transit corridor billboard campaign space"
+                  src="/images/creds/ooh-airport.jpg"
+                  alt="Large-format illuminated Airport OOH corridor brand takeover"
                   className="aspect-[16/10] w-full"
                 />
               </div>
               <figcaption className="mt-3 flex items-center justify-between px-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#f7f4ee]/70">
-                <span>PLATE 01 · SPATIAL MEDIA</span>
+                <span>PLATE 01 · SPATIAL &amp; AIRPORT OOH</span>
                 <span className="text-[#34c4f4]">ARCHITECTURAL SCALE</span>
               </figcaption>
             </figure>
@@ -103,7 +116,7 @@ export function ManifestoSection() {
                 </div>
                 <figcaption className="mt-3 flex items-center justify-between px-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#0b0a0a]/70">
                   <span>PLATE 02 · STUDIO</span>
-                  <span>ONE TABLE</span>
+                  <span>MUMBAI · BLR · DUBAI</span>
                 </figcaption>
               </motion.figure>
 
@@ -113,27 +126,27 @@ export function ManifestoSection() {
               >
                 <div className="overflow-hidden rounded-[1rem] bg-[#0b0a0a]">
                   <img
-                    src="/images/collage-digital.jpg"
-                    alt="Digital social proof and five-star consumer interaction interface"
+                    src="/images/creds/surabhi-display.jpg"
+                    alt="Surabhi flagship retail display and omnichannel campaign rollout"
                     className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] hover:scale-105"
                   />
                 </div>
                 <figcaption className="mt-3 flex items-center justify-between px-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#0b0a0a]/70">
-                  <span>PLATE 03 · DIGITAL</span>
-                  <span>PERFORMANCE</span>
+                  <span>PLATE 03 · RETAIL &amp; CONTENT</span>
+                  <span>OUTCOME COMMERCE</span>
                 </figcaption>
               </motion.figure>
             </div>
           </div>
         </div>
 
-        {/* Full-Width Editorial Thesis Band tinted with SALT Logo Stone */}
+        {/* Full-Width Editorial Thesis Band */}
         <div className="mt-24 lg:mt-32 rounded-[2rem] border border-[#c0b498]/55 bg-[#eae3d5]/85 p-8 sm:p-12 lg:p-16">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#0b0a0a]/60">
-              BUILT FOR VELOCITY
+              BUILT FOR OUTCOMES
               <span className="mt-2 block font-semibold text-[#c40b63]">
-                5 DISCIPLINES · 1 TEAM
+                8 VERTICALS · 3 CITIES · 1 TEAM
               </span>
             </div>
             <div className="lg:col-span-9">
@@ -141,9 +154,9 @@ export function ManifestoSection() {
                 <p className="font-display text-2xl sm:text-3xl lg:text-[2.15rem] font-semibold leading-[1.3] tracking-[-0.025em] text-[#0b0a0a]">
                   We partner with ambitious founders and category leaders to
                   engineer brand worlds that perform in the real world—from
-                  unmissable transit corridors and flagship packaging to
-                  high-velocity digital ecosystems and creator-led culture
-                  drops.
+                  unmissable transit corridors, retail displays, and earned
+                  business press to high-velocity performance funnels, AI films,
+                  and creator-led culture drops.
                 </p>
               </BlockReveal>
             </div>

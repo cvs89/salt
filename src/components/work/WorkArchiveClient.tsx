@@ -9,9 +9,9 @@ import { useScramble } from "@/hooks/useScramble";
 import { BlockReveal } from "@/components/motion/BlockReveal";
 import { AnimatedButton } from "@/components/motion/AnimatedButton";
 
-const INDUSTRIES = [
+const VERTICALS = [
   "ALL",
-  ...Array.from(new Set(CASE_STUDIES.map((c) => c.industry))),
+  ...Array.from(new Set(CASE_STUDIES.map((c) => c.vertical))),
 ];
 
 function ArchiveShowcaseCard({ project }: { project: CaseStudy }) {
@@ -126,6 +126,7 @@ function ArchiveShowcaseCard({ project }: { project: CaseStudy }) {
                     style={{ color: metric.color }}
                     className="font-display text-xl sm:text-3xl font-extrabold tracking-[-0.03em]"
                   >
+                    {metric.prefix ?? ""}
                     {metric.value.toFixed(metric.decimals ?? 0)}
                     {metric.suffix}
                   </p>
@@ -235,14 +236,14 @@ function ArchiveIndexRow({
 }
 
 export function WorkArchiveClient() {
-  const [selectedIndustry, setSelectedIndustry] = useState("ALL");
+  const [selectedVertical, setSelectedVertical] = useState("ALL");
   const [viewMode, setViewMode] = useState<"editorial" | "index">("editorial");
-  const [openSlug, setOpenSlug] = useState<string | null>("punjab-sind");
+  const [openSlug, setOpenSlug] = useState<string | null>("adidas-vibes-pbks");
 
   const filtered =
-    selectedIndustry === "ALL"
+    selectedVertical === "ALL"
       ? CASE_STUDIES
-      : CASE_STUDIES.filter((c) => c.industry === selectedIndustry);
+      : CASE_STUDIES.filter((c) => c.vertical === selectedVertical);
 
   return (
     <div className="bg-[#0b0a0a] pt-32 pb-28 sm:pt-36 lg:pt-44 lg:pb-36 text-[#f7f4ee] atelier-grain">
@@ -250,7 +251,7 @@ export function WorkArchiveClient() {
         {/* Header */}
         <div className="mb-12 grid grid-cols-1 gap-6 border-b border-[#f7f4ee]/14 pb-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-4 font-mono text-[11px] uppercase tracking-[0.26em] text-[#ec1078]">
-            SELECTED ARCHIVE · 2025—2026
+            SELECTED ARCHIVE · 10 REAL OUTCOMES
           </div>
           <div className="lg:col-span-8">
             <BlockReveal
@@ -273,24 +274,24 @@ export function WorkArchiveClient() {
         <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div
             role="group"
-            aria-label="Filter archive by industry"
+            aria-label="Filter archive by vertical"
             className="flex flex-wrap items-center gap-2"
           >
-            {INDUSTRIES.map((industry) => {
-              const active = selectedIndustry === industry;
+            {VERTICALS.map((vertical) => {
+              const active = selectedVertical === vertical;
               return (
                 <button
-                  key={industry}
+                  key={vertical}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => setSelectedIndustry(industry)}
+                  onClick={() => setSelectedVertical(vertical)}
                   className={`min-h-[36px] rounded-full border px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors cursor-pointer ${
                     active
                       ? "border-[#ec1078] bg-[#ec1078] text-[#f7f4ee] font-semibold"
                       : "border-[#f7f4ee]/16 text-[#f7f4ee]/65 hover:border-[#f7f4ee]/45 hover:text-[#f7f4ee]"
                   }`}
                 >
-                  {industry}
+                  {vertical}
                 </button>
               );
             })}

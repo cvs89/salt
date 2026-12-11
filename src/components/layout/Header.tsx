@@ -170,11 +170,11 @@ export function Header() {
                 aria-hidden="true"
                 className="h-1.5 w-1.5 rounded-full bg-[#a0cc38]"
               />
-              <span>#NOTWITHOUTUS</span>
+              <span>MUM · BLR · DXB</span>
               {mumbaiTime && (
                 <>
                   <span className="text-[#f7f4ee]/25">·</span>
-                  <span className="text-[#f7f4ee]/65">MUMBAI {mumbaiTime}</span>
+                  <span className="text-[#f7f4ee]/65">{mumbaiTime}</span>
                 </>
               )}
             </div>

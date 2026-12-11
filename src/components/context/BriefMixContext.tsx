@@ -21,7 +21,7 @@ const BriefMixContext = createContext<BriefMixContextValue | null>(null);
 
 export function BriefMixProvider({ children }: { children: ReactNode }) {
   const [selectedDisciplines, setSelectedDisciplines] = useState<string[]>([
-    "Strategy",
+    "Brand Strategy",
   ]);
   const [briefNote, setBriefNote] = useState("");
 
