@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import {
-  Syne,
+  Space_Grotesk,
   Instrument_Serif,
   Plus_Jakarta_Sans,
   IBM_Plex_Mono,
@@ -8,14 +8,15 @@ import {
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import { ScrollProgressBar } from "@/components/motion/ScrollProgressBar";
+import { ScrollThread } from "@/components/motion/ScrollThread";
 import { BriefMixProvider } from "@/components/context/BriefMixContext";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
-const syne = Syne({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-syne",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
@@ -43,11 +44,11 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "SALT Worldwide — Creative, Strategy & Culture Agency",
+    default: "SALT Worldwide — India's Outcome Commerce Agency",
     template: "%s | SALT Worldwide",
   },
   description:
-    "The right mix can change everything. SALT Worldwide fuses Content, Strategy, Media, Design, and Influencer culture into unmistakable brand impact. #NOTWITHOUTUS",
+    "The right mix can change everything. SALT Worldwide unites Brand Strategy, PR, Social Media, Content, Influencer, Performance, OOH, and AI Videos across Mumbai, Bangalore & Dubai. #NOTWITHOUTUS",
   icons: {
     icon: [
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
@@ -65,14 +66,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${instrumentSerif.variable} ${plusJakartaSans.variable} ${ibmPlexMono.variable}`}
+      className={`${spaceGrotesk.variable} ${instrumentSerif.variable} ${plusJakartaSans.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="bg-[#0b0a0a] text-[#f7f4ee] antialiased">
+      <body className="bg-[#f7f4ed] text-[#11100f] antialiased">
         <SmoothScrollProvider>
           <BriefMixProvider>
             <ScrollProgressBar />
+            <ScrollThread />
             <Header />
-            <main id="main-content" className="relative z-10 bg-[#0b0a0a]">
+            <main id="main-content" className="relative z-10 bg-[#f7f4ed]">
               {children}
             </main>
             <Footer />

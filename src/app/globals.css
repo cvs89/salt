@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-syne), "Syne", system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
   --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: var(--font-ibm-mono), ui-monospace, monospace;
 
-  /* Official SALT Logo Palette (sampled directly from saltworldwide.in logo) */
+  /* Official SALT Logo Print Inks (sampled directly from saltworldwide.in logo) */
   --color-salt-magenta: #ec1078;
   --color-salt-magenta-deep: #c40b63;
   --color-salt-cyan: #34c4f4;
@@ -14,21 +14,19 @@
   --color-salt-lime: #a0cc38;
   --color-salt-stone: #c0b498;
 
-  /* Atelier Noir & Mineral Stone Editorial Surfaces */
-  --color-obsidian: #0b0a0a;
-  --color-obsidian-soft: #131211;
-  --color-obsidian-elevated: #1b1917;
-  --color-travertine: #f4f0e8;
-  --color-travertine-soft: #eae3d5;
-  --color-ivory: #f7f4ee;
+  /* Hand-Stitched Archival Paper & Letterpress Carbon Ink Surfaces */
+  --color-paper: #f7f4ed;
+  --color-paper-stone: #ede7db;
+  --color-ink: #11100f;
+  --color-ink-muted: #5a554e;
 
   --ease-expo: cubic-bezier(0.76, 0, 0.24, 1);
   --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
-  --background: #0b0a0a;
-  --foreground: #f7f4ee;
+  --background: #f7f4ed;
+  --foreground: #11100f;
 }
 
 html {
@@ -62,10 +60,35 @@ body {
   overflow-x: clip;
 }
 
-/* Subtle architectural editorial film grain overlay */
-.atelier-grain {
-  background-image: radial-gradient(rgba(192, 180, 152, 0.065) 1px, transparent 0);
-  background-size: 24px 24px;
+/* Subtle uncoated cotton paper micro-texture */
+.paper-texture {
+  background-image: radial-gradient(rgba(17, 16, 15, 0.045) 0.75px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Hand-stitched horizontal editorial thread seam */
+.stitch-rule {
+  height: 1px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(17, 16, 15, 0.32) 0px,
+    rgba(17, 16, 15, 0.32) 8px,
+    transparent 8px,
+    transparent 15px
+  );
+}
+
+.stitch-rule-light {
+  height: 1px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(247, 244, 237, 0.28) 0px,
+    rgba(247, 244, 237, 0.28) 8px,
+    transparent 8px,
+    transparent 15px
+  );
 }
 
 /* Accessible visually hidden utility */
@@ -81,7 +104,7 @@ body {
   white-space: nowrap !important;
 }
 
-/* High-contrast keyboard focus indicators using SALT Logo Magenta */
+/* High-contrast keyboard focus indicators */
 :where(a:any-link, button, input, textarea, [tabindex]):focus-visible {
   outline: 2.5px solid #ec1078;
   outline-offset: 3px;
@@ -92,8 +115,8 @@ body {
   position: relative;
   display: block;
   overflow: hidden;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
 
 .block-revealer {
@@ -104,13 +127,13 @@ body {
   will-change: transform;
 }
 
-/* Native CSS Scroll-Driven Top Progress Bar in Official S·A·L·T Spectrum */
+/* Native CSS Scroll-Driven Top Progress Thread in Official S·A·L·T Spectrum */
 .salt-scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
+  height: 2px;
   z-index: 70;
   background: linear-gradient(
     90deg,
@@ -142,13 +165,13 @@ body {
   }
 }
 
-/* Native CSS Scroll-Driven subtle card rise (opt-in under no-preference) */
+/* Native CSS Scroll-Driven subtle editorial plate rise */
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes salt-editorial-rise {
+    @keyframes salt-plate-rise {
       from {
-        opacity: 0.78;
-        transform: translateY(28px);
+        opacity: 0.82;
+        transform: translateY(22px);
       }
       to {
         opacity: 1;
@@ -157,14 +180,14 @@ body {
     }
 
     .scroll-entry-rise {
-      animation: salt-editorial-rise linear both;
+      animation: salt-plate-rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 34%;
+      animation-range: entry 0% entry 32%;
     }
   }
 }
 
-/* Kinetic Marquee (paused when prefers-reduced-motion or user toggles pause) */
+/* Kinetic Folio Ticker (accessible pauseable) */
 @keyframes salt-marquee-track {
   from {
     transform: translateX(0);
@@ -182,7 +205,7 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   .salt-marquee[data-paused="false"] {
-    animation: salt-marquee-track 34s linear infinite;
+    animation: salt-marquee-track 38s linear infinite;
   }
 }
 
@@ -190,58 +213,56 @@ body {
   animation-play-state: paused;
 }
 
-/* Native <dialog> smooth entry/exit using @starting-style & allow-discrete */
-dialog.atelier-dialog {
+/* Sharp-corner archival <dialog> for case study lightbox */
+dialog.editorial-dialog {
   margin: auto;
   padding: 0;
   border: 0;
   background: transparent;
   color: inherit;
-  max-width: min(92vw, 920px);
+  max-width: min(94vw, 1040px);
   max-height: 90dvh;
   overflow: visible;
   opacity: 0;
-  transform: translateY(14px) scale(0.98);
+  transform: translateY(10px);
   transition:
-    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    display 0.28s allow-discrete,
-    overlay 0.28s allow-discrete;
+    opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    display 0.25s allow-discrete,
+    overlay 0.25s allow-discrete;
 }
 
-dialog.atelier-dialog[open] {
+dialog.editorial-dialog[open] {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translateY(0);
 }
 
 @starting-style {
-  dialog.atelier-dialog[open] {
+  dialog.editorial-dialog[open] {
     opacity: 0;
-    transform: translateY(14px) scale(0.98);
+    transform: translateY(10px);
   }
 }
 
-dialog.atelier-dialog::backdrop {
-  background: rgba(11, 10, 10, 0.8);
-  backdrop-filter: blur(10px);
+dialog.editorial-dialog::backdrop {
+  background: rgba(17, 16, 15, 0.86);
   opacity: 0;
   transition:
-    opacity 0.28s ease,
-    display 0.28s allow-discrete,
-    overlay 0.28s allow-discrete;
+    opacity 0.25s ease,
+    display 0.25s allow-discrete,
+    overlay 0.25s allow-discrete;
 }
 
-dialog.atelier-dialog[open]::backdrop {
+dialog.editorial-dialog[open]::backdrop {
   opacity: 1;
 }
 
 @starting-style {
-  dialog.atelier-dialog[open]::backdrop {
+  dialog.editorial-dialog[open]::backdrop {
     opacity: 0;
   }
 }
 
-/* Tablist horizontal scroll without cluttering scrollbar */
 .no-scrollbar {
   scrollbar-width: none;
 }
@@ -249,8 +270,7 @@ dialog.atelier-dialog[open]::backdrop {
   display: none;
 }
 
-/* Selection styling */
 ::selection {
   background-color: #ec1078;
-  color: #f7f4ee;
+  color: #f7f4ed;
 }

@@ -20,7 +20,7 @@ interface CaseStudyClientProps {
 }
 
 export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) {
-  const heroStageRef = useRef<HTMLDivElement>(null);
+  const heroMediaRef = useRef<HTMLDivElement>(null);
   const lightboxRef = useRef<HTMLDialogElement>(null);
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
@@ -30,11 +30,10 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
   );
 
   const { scrollYProgress } = useScroll({
-    target: heroStageRef,
-    offset: ["start start", "end start"],
+    target: heroMediaRef,
+    offset: ["start end", "end start"],
   });
-  const heroBgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const heroBgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const heroImageY = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"]);
 
   const handleNextSlide = () =>
     setGalleryIndex((prev) => Math.min(project.gallery.length - 1, prev + 1));
@@ -68,43 +67,31 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
   const darkHoverOnNext = nextProject.accentColor !== "#ec1078";
 
   return (
-    <article className="bg-[#0b0a0a] text-[#f7f4ee]">
-      {/* 1. Full-Bleed Cinema Cover Hero */}
-      <section
-        ref={heroStageRef}
-        className="relative min-h-[86svh] overflow-hidden pt-28 pb-14 sm:pt-32 lg:pt-36 lg:pb-20 flex flex-col justify-between"
-      >
-        {/* Parallax Backdrop Image */}
-        <motion.div
-          aria-hidden="true"
-          style={{ y: heroBgY, scale: heroBgScale }}
-          className="pointer-events-none absolute inset-0 will-change-transform"
-        >
-          <img
-            src={project.heroImage}
-            alt=""
-            className="h-full w-full object-cover opacity-45"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0b0a0a] via-[#0b0a0a]/65 to-[#0b0a0a]/80" />
-        </motion.div>
-
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
+    <article className="bg-[#f7f4ed] pt-28 sm:pt-32 lg:pt-36 text-[#11100f] paper-texture">
+      {/* 1. Unboxed Editorial Monograph Opening */}
+      <section className="mx-auto max-w-[1440px] px-5 pb-16 sm:px-8 lg:px-14 lg:pb-24">
+        <div className="mb-8 flex items-center justify-between">
           <ScrambleLink
             href="/work"
             label="← ALL WORK"
-            className="inline-flex items-center gap-2 rounded-full border border-[#f7f4ee]/20 bg-[#0b0a0a]/60 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f7f4ee] backdrop-blur-md no-underline hover:border-[#ec1078] hover:text-[#ec1078]"
+            className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#11100f]"
           />
+          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#5a554e]">
+            CASE MONOGRAPH {project.index} / {project.year}
+          </span>
         </div>
 
-        <div className="relative z-10 mx-auto mt-16 w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <div className="max-w-4xl">
-            <span className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.26em] text-[#c0b498]">
+        <div className="stitch-rule mb-12" aria-hidden="true" />
+
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+          <div className="lg:col-span-5">
+            <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[#5a554e]">
               <span
                 aria-hidden="true"
                 style={{ backgroundColor: project.accentColor }}
-                className="h-2 w-2 rounded-full"
+                className="h-2 w-2"
               />
-              CASE STUDY {project.index} / {project.year} · {project.category}
+              {project.vertical} · {project.category}
             </span>
 
             <BlockReveal
@@ -113,248 +100,247 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
               stagger={0.14}
               className="mt-4"
             >
-              <h1 className="font-display text-[clamp(2.15rem,9.5vw,5.5rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.045em] break-words text-[#f7f4ee]">
+              <h1 className="font-display text-[clamp(2.25rem,8vw,4.5rem)] font-bold uppercase leading-[0.94] tracking-[-0.04em] break-words text-[#11100f]">
                 {project.title}
               </h1>
             </BlockReveal>
 
-            <p className="mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-[#f7f4ee]/82">
+            <p className="mt-7 text-base sm:text-lg leading-relaxed text-[#11100f]/80">
               {project.summary}
             </p>
-            <p className="mt-4 font-mono text-xs uppercase tracking-[0.2em] text-[#c0b498]">
+            <p className="mt-5 font-mono text-xs uppercase tracking-[0.2em] text-[#5a554e]">
               CLIENT — {project.client}
             </p>
           </div>
 
-          {/* 2. Floating Glass Metadata Ribbon (INDUSTRY / SCOPE / DURATION) */}
-          <dl className="mt-14 grid grid-cols-1 gap-6 rounded-[1.75rem] border border-[#f7f4ee]/14 bg-[#131211]/85 p-6 backdrop-blur-md sm:grid-cols-3 sm:p-8">
-            <div>
-              <dt
-                style={{ color: project.accentColor }}
-                className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em]"
-              >
-                INDUSTRY
-              </dt>
-              <dd className="mt-2 font-display text-lg sm:text-xl font-bold text-[#f7f4ee]">
-                {project.industry}
-              </dd>
-            </div>
-            <div>
-              <dt
-                style={{ color: project.accentColor }}
-                className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em]"
-              >
-                SCOPE
-              </dt>
-              <dd className="mt-2 font-display text-lg sm:text-xl font-bold text-[#f7f4ee]">
-                {project.scope}
-              </dd>
-            </div>
-            <div>
-              <dt
-                style={{ color: project.accentColor }}
-                className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em]"
-              >
-                DURATION
-              </dt>
-              <dd className="mt-2 font-display text-lg sm:text-xl font-bold text-[#f7f4ee]">
-                {project.duration}
-              </dd>
-            </div>
-          </dl>
+          <div
+            ref={heroMediaRef}
+            className="lg:col-span-7 overflow-hidden bg-[#11100f]"
+          >
+            <motion.div
+              style={{ y: heroImageY }}
+              className="scale-110 will-change-transform"
+            >
+              <img
+                src={project.heroImage}
+                alt={project.heroAlt}
+                className="aspect-[16/11] w-full object-cover"
+              />
+            </motion.div>
+          </div>
         </div>
+
+        {/* 2. Bare Hairline Metadata Ledger (INDUSTRY / SCOPE / DURATION) */}
+        <dl className="mt-14 grid grid-cols-1 divide-y divide-[#11100f]/15 border-y border-[#11100f]/18 sm:grid-cols-3 sm:divide-y-0 sm:divide-x lg:mt-20">
+          <div className="py-6 sm:pr-6">
+            <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[#5a554e]">
+              INDUSTRY
+            </dt>
+            <dd className="mt-2 font-display text-lg sm:text-xl font-semibold text-[#11100f]">
+              {project.industry}
+            </dd>
+          </div>
+          <div className="py-6 sm:px-6">
+            <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[#5a554e]">
+              SCOPE
+            </dt>
+            <dd className="mt-2 font-display text-lg sm:text-xl font-semibold text-[#11100f]">
+              {project.scope}
+            </dd>
+          </div>
+          <div className="py-6 sm:pl-6">
+            <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[#5a554e]">
+              DURATION
+            </dt>
+            <dd className="mt-2 font-display text-lg sm:text-xl font-semibold text-[#11100f]">
+              {project.duration}
+            </dd>
+          </div>
+        </dl>
       </section>
 
-      {/* 3. THE CHALLENGE — Warm Mineral Stone Chapter */}
-      <section className="bg-[#f4f0e8] py-20 sm:py-28 lg:py-32 text-[#0b0a0a]">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-            <div className="lg:col-span-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#c40b63]">
-                01 / THE UNSALTED TRUTH
-              </p>
-              <h2 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-[-0.04em] text-[#0b0a0a]">
-                THE CHALLENGE
-              </h2>
-              <motion.div
-                aria-hidden="true"
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-                style={{ backgroundColor: project.accentColor }}
-                className="mt-5 h-1.5 w-36 origin-left"
-              />
-            </div>
+      {/* 3. THE CHALLENGE — 01 / THE UNSALTED TRUTH */}
+      <section className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-14 lg:py-24">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#c40b63]">
+              01 / THE UNSALTED TRUTH
+            </p>
+            <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold uppercase tracking-[-0.035em] text-[#11100f]">
+              THE CHALLENGE
+            </h2>
+            <motion.div
+              aria-hidden="true"
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+              style={{ backgroundColor: project.accentColor }}
+              className="mt-4 h-2 w-40 origin-left"
+            />
+          </div>
 
-            <div className="lg:col-span-7">
-              <BlockReveal blockColor="#0b0a0a" stagger={0.12}>
-                <p className="text-xl sm:text-2xl lg:text-[1.65rem] leading-[1.5] text-[#0b0a0a]/85">
-                  {project.challenge}
-                </p>
-              </BlockReveal>
-            </div>
+          <div className="lg:col-span-7">
+            <BlockReveal blockColor="#11100f" stagger={0.12}>
+              <p className="text-lg sm:text-xl lg:text-2xl leading-relaxed text-[#11100f]/85">
+                {project.challenge}
+              </p>
+            </BlockReveal>
           </div>
         </div>
       </section>
 
-      {/* 4. OUR APPROACH — Deep Obsidian Chapter + VerticalStripReveal Cinema Stage */}
-      <section className="bg-[#0b0a0a] py-24 sm:py-32 text-[#f7f4ee]">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+      {/* 4. OUR APPROACH — 02 / WHAT WE DID (Full-Bleed Carbon Ink Sheet + Strip Reveal) */}
+      <section className="bg-[#11100f] py-20 sm:py-28 text-[#f7f4ed]">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#34c4f4]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#34c4f4]">
                 02 / WHAT WE DID
               </p>
-              <h2 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-[-0.04em] text-[#fcb040]">
+              <h2 className="mt-3 font-display text-4xl sm:text-5xl font-bold uppercase tracking-[-0.035em] text-[#fcb040]">
                 OUR APPROACH
               </h2>
             </div>
 
             <div className="lg:col-span-7">
               <BlockReveal blockColor="#fcb040" stagger={0.12}>
-                <p className="text-xl sm:text-2xl lg:text-[1.65rem] leading-[1.5] text-[#f7f4ee]/85">
+                <p className="text-lg sm:text-xl lg:text-2xl leading-relaxed text-[#f7f4ed]/85">
                   {project.approach}
                 </p>
               </BlockReveal>
             </div>
           </div>
 
-          <div className="mt-16 overflow-hidden rounded-[2rem] border border-[#f7f4ee]/14 bg-[#131211] p-3">
-            <div className="overflow-hidden rounded-[1.4rem]">
-              <VerticalStripReveal
-                src={project.gallery[0]?.src ?? project.heroImage}
-                alt={project.gallery[0]?.alt ?? project.heroAlt}
-                className="aspect-[16/8] w-full"
-              />
-            </div>
+          {/* Unframed Full-Edge VerticalStripReveal */}
+          <div className="mt-14 overflow-hidden border border-[#f7f4ed]/15">
+            <VerticalStripReveal
+              src={project.gallery[0]?.src ?? project.heroImage}
+              alt={project.gallery[0]?.alt ?? project.heroAlt}
+              className="aspect-[16/8] w-full"
+            />
           </div>
         </div>
       </section>
 
-      {/* 5. CAMPAIGN FRAMES — Warm Mineral Stone + Interactive Fullscreen Lightbox */}
-      <section className="bg-[#f4f0e8] py-20 sm:py-28 lg:py-32 text-[#0b0a0a]">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <div className="mb-12 flex items-end justify-between gap-4">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#c40b63]">
-                CAMPAIGN FRAMES
-              </p>
-              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.035em] text-[#0b0a0a]">
-                Visual System{" "}
-                <span className="font-serif italic font-normal text-[#c40b63]">
-                  In The Wild
-                </span>
-              </h2>
-            </div>
-
-            <div className="flex items-center gap-2 md:hidden font-mono text-xs uppercase tracking-[0.18em]">
-              <button
-                type="button"
-                onClick={handlePrevSlide}
-                disabled={galleryIndex === 0}
-                aria-label="Previous frame"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0b0a0a]/25 transition-opacity disabled:opacity-30 cursor-pointer"
-              >
-                <ArrowLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={handleNextSlide}
-                disabled={galleryIndex === project.gallery.length - 1}
-                aria-label="Next frame"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0b0a0a]/25 transition-opacity disabled:opacity-30 cursor-pointer"
-              >
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
+      {/* 5. CAMPAIGN FRAMES — Unframed 3-Up Filmstrip + Sharp Fullscreen Lightbox */}
+      <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-14 lg:py-28">
+        <div className="mb-10 flex items-end justify-between">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#5a554e]">
+              03 / CAMPAIGN FRAMES
+            </p>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#11100f]">
+              Visual System{" "}
+              <span className="font-serif italic font-normal text-[#c40b63]">
+                In The Wild
+              </span>
+            </h2>
           </div>
 
-          {/* Desktop 3-Up Interactive Lightbox Cards */}
-          <div className="hidden md:grid md:grid-cols-3 md:gap-6 lg:gap-8">
-            {project.gallery.map((frame, idx) => (
-              <figure
-                key={frame.caption}
-                className="group overflow-hidden scroll-entry-rise"
+          <div className="flex items-center gap-2 md:hidden font-mono text-xs uppercase tracking-[0.18em]">
+            <button
+              type="button"
+              onClick={handlePrevSlide}
+              disabled={galleryIndex === 0}
+              aria-label="Previous frame"
+              className="inline-flex h-10 w-10 items-center justify-center border border-[#11100f]/25 transition-opacity disabled:opacity-30 cursor-pointer"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={handleNextSlide}
+              disabled={galleryIndex === project.gallery.length - 1}
+              aria-label="Next frame"
+              className="inline-flex h-10 w-10 items-center justify-center border border-[#11100f]/25 transition-opacity disabled:opacity-30 cursor-pointer"
+            >
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Desktop 3-Column Sharp Plates */}
+        <div className="hidden md:grid md:grid-cols-3 md:gap-6 lg:gap-8">
+          {project.gallery.map((frame, idx) => (
+            <figure
+              key={frame.caption}
+              className="group overflow-hidden scroll-entry-rise"
+            >
+              <button
+                type="button"
+                onClick={() => setLightboxIdx(idx)}
+                aria-label={`Inspect frame ${idx + 1}: ${frame.caption}`}
+                className="relative block w-full overflow-hidden bg-[#11100f] cursor-pointer text-left"
               >
+                <img
+                  src={frame.src}
+                  alt={frame.alt}
+                  className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-105"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute right-3 bottom-3 inline-flex h-8 w-8 items-center justify-center bg-[#f7f4ed] text-[#11100f] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                >
+                  <Expand className="h-3.5 w-3.5" />
+                </span>
+              </button>
+              <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#5a554e]">
+                {frame.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        {/* Mobile Swipe Track */}
+        <div className="md:hidden overflow-hidden touch-pan-y" {...swipeHandlers}>
+          <div
+            className="flex transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]"
+            style={{ transform: `translateX(-${galleryIndex * 100}%)` }}
+          >
+            {project.gallery.map((frame, idx) => (
+              <figure key={frame.caption} className="w-full shrink-0 pr-1">
                 <button
                   type="button"
                   onClick={() => setLightboxIdx(idx)}
                   aria-label={`Inspect frame ${idx + 1}: ${frame.caption}`}
-                  className="relative block w-full overflow-hidden rounded-[1.5rem] bg-[#0b0a0a] cursor-pointer text-left"
+                  className="relative block w-full overflow-hidden bg-[#11100f] cursor-pointer text-left"
                 >
                   <img
                     src={frame.src}
                     alt={frame.alt}
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-105"
+                    className="aspect-[4/3] w-full object-cover"
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute right-3.5 bottom-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#0b0a0a]/80 text-[#f7f4ee] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    className="absolute right-3 bottom-3 inline-flex h-8 w-8 items-center justify-center bg-[#f7f4ed] text-[#11100f]"
                   >
-                    <Expand className="h-4 w-4" />
+                    <Expand className="h-3.5 w-3.5" />
                   </span>
                 </button>
-                <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#0b0a0a]/70">
+                <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#5a554e]">
                   {frame.caption}
                 </figcaption>
               </figure>
             ))}
           </div>
-
-          {/* Mobile Swipe Track (tappable to open fullscreen lightbox) */}
-          <div
-            className="md:hidden overflow-hidden touch-pan-y"
-            {...swipeHandlers}
-          >
-            <div
-              className="flex transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]"
-              style={{ transform: `translateX(-${galleryIndex * 100}%)` }}
-            >
-              {project.gallery.map((frame, idx) => (
-                <figure key={frame.caption} className="w-full shrink-0 pr-1">
-                  <button
-                    type="button"
-                    onClick={() => setLightboxIdx(idx)}
-                    aria-label={`Inspect frame ${idx + 1}: ${frame.caption}`}
-                    className="relative block w-full overflow-hidden rounded-[1.5rem] bg-[#0b0a0a] cursor-pointer text-left"
-                  >
-                    <img
-                      src={frame.src}
-                      alt={frame.alt}
-                      className="aspect-[4/3] w-full object-cover"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="absolute right-3 bottom-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0b0a0a]/80 text-[#f7f4ee]"
-                    >
-                      <Expand className="h-3.5 w-3.5" />
-                    </span>
-                  </button>
-                  <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#0b0a0a]/70">
-                    {frame.caption}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* 6. RESULTS — Dark Luxury KPI Architecture in Official Logo Colors */}
-      <section className="border-t border-[#f7f4ee]/10 bg-[#131211] py-24 sm:py-32 text-[#f7f4ee]">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      {/* 6. RESULTS — AFTER A TOUCH OF SALT (Hairline Print Ledger on Warm Stone) */}
+      <section className="border-t border-[#11100f]/15 bg-[#ede7db] py-20 sm:py-28">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#a0cc38]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#c40b63]">
                 AFTER A TOUCH OF SALT
               </p>
-              <BlockReveal blockColor="#a0cc38" stagger={0.14} className="mt-3">
-                <h2 className="font-display text-5xl sm:text-6xl font-extrabold uppercase tracking-[-0.045em] text-[#f7f4ee]">
+              <BlockReveal blockColor="#11100f" stagger={0.14} className="mt-2">
+                <h2 className="font-display text-5xl sm:text-6xl font-bold uppercase tracking-[-0.04em] text-[#11100f]">
                   RESULTS
                 </h2>
               </BlockReveal>
-              <p className="mt-4 font-serif italic text-xl sm:text-2xl text-[#c0b498]">
+              <p className="mt-4 font-serif italic text-xl sm:text-2xl text-[#11100f]/80">
                 {project.touchOfSalt}
               </p>
             </div>
@@ -367,33 +353,28 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
                   `Inspired by ${project.title} (${project.scope}) — let's discuss a campaign.`
                 )
               }
-              className="shrink-0 rounded-full bg-[#ec1078] text-[#f7f4ee] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em]"
-              hoverClassName="bg-[#f7f4ee] text-[#0b0a0a]"
+              className="shrink-0 border border-[#11100f] bg-[#11100f] text-[#f7f4ed] px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.2em]"
+              hoverClassName="bg-[#ec1078] text-[#f7f4ed]"
             />
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+          <div className="mt-14 grid grid-cols-1 divide-y divide-[#11100f]/18 border-y border-[#11100f]/18 md:grid-cols-3 md:divide-y-0 md:divide-x">
             {project.results.map((metric) => (
               <div
                 key={metric.label}
-                className="relative overflow-hidden rounded-[1.75rem] border border-[#f7f4ee]/12 bg-[#0b0a0a] p-7 sm:p-9"
+                className="py-8 md:px-8 md:first:pl-0 md:last:pr-0"
               >
-                <div
-                  aria-hidden="true"
-                  style={{ backgroundColor: metric.color }}
-                  className="absolute inset-x-0 top-0 h-[2px] opacity-80"
-                />
                 <CountUpMetric
                   value={metric.value}
                   prefix={metric.prefix}
                   suffix={metric.suffix}
                   decimals={metric.decimals}
-                  color={metric.color}
+                  color={metric.color === "#c0b498" ? "#11100f" : metric.color}
                 />
-                <h3 className="mt-5 font-display text-xl font-bold tracking-[-0.02em] text-[#f7f4ee]">
+                <h3 className="mt-4 font-display text-xl font-bold tracking-[-0.02em] text-[#11100f]">
                   {metric.label}
                 </h3>
-                <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#f7f4ee]/70">
+                <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#5a554e]">
                   {metric.description}
                 </p>
               </div>
@@ -402,8 +383,8 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
         </div>
       </section>
 
-      {/* 7. Next Case Study Cinema Portal */}
-      <section className="border-t border-[#f7f4ee]/12 bg-[#0b0a0a]">
+      {/* 7. Next Case Study Full-Width Wipe Banner */}
+      <section className="border-t border-[#11100f]/18 bg-[#f7f4ed]">
         <Link
           href={`/work/${nextProject.slug}`}
           onMouseEnter={triggerNext}
@@ -416,32 +397,29 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
             className="pointer-events-none absolute inset-0 origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-x-100"
           />
           <div
-            className={`relative z-10 mx-auto flex max-w-[1440px] flex-col gap-6 px-5 py-16 transition-colors duration-500 sm:flex-row sm:items-end sm:justify-between sm:px-8 lg:px-12 lg:py-24 ${
+            className={`relative z-10 mx-auto flex max-w-[1440px] flex-col gap-4 px-5 py-16 transition-colors duration-500 sm:flex-row sm:items-end sm:justify-between sm:px-8 lg:px-14 lg:py-22 ${
               darkHoverOnNext
-                ? "group-hover:text-[#0b0a0a]"
-                : "group-hover:text-[#f7f4ee]"
+                ? "text-[#11100f]"
+                : "text-[#11100f] group-hover:text-[#f7f4ed]"
             }`}
           >
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#c0b498] group-hover:text-current group-hover:opacity-80">
+              <p className="font-mono text-[11px] uppercase tracking-[0.24em] opacity-65">
                 NEXT CASE STUDY · {nextProject.index}
               </p>
-              <p className="mt-3 font-display text-[clamp(2rem,9vw,4.5rem)] font-extrabold uppercase tracking-[-0.045em] break-words transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-x-3">
+              <p className="mt-2 font-display text-[clamp(2rem,8vw,4.25rem)] font-bold uppercase tracking-[-0.04em] break-words transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-x-3">
                 {nextTitle}
               </p>
             </div>
-            <span
-              style={{ color: nextProject.accentColor }}
-              className="inline-flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] group-hover:text-current"
-            >
-              <span>READ CASE STUDY</span>
+            <span className="inline-flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.2em]">
+              <span>READ MONOGRAPH</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </span>
           </div>
         </Link>
       </section>
 
-      {/* Native Accessible Lightbox <dialog> */}
+      {/* Sharp-Corner Archival Lightbox <dialog> */}
       <dialog
         ref={lightboxRef}
         aria-label={activeLightbox?.caption ?? "Campaign frame lightbox"}
@@ -454,25 +432,25 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
             setLightboxIdx(null);
           }
         }}
-        className="atelier-dialog w-full"
+        className="editorial-dialog w-full"
       >
         {activeLightbox && lightboxIdx !== null && (
-          <div className="rounded-[2rem] border border-[#f7f4ee]/18 bg-[#131211] p-4 sm:p-6 text-[#f7f4ee] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.95)]">
+          <div className="border border-[#f7f4ed]/20 bg-[#11100f] p-4 sm:p-6 text-[#f7f4ed]">
             <div className="mb-4 flex items-center justify-between gap-4">
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#c0b498]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#c0b498]">
                 {activeLightbox.caption}
               </span>
               <button
                 type="button"
                 onClick={() => setLightboxIdx(null)}
                 aria-label="Close lightbox"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#f7f4ee]/20 text-[#f7f4ee] hover:border-[#ec1078] hover:bg-[#ec1078] hover:text-[#f7f4ee] cursor-pointer"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-[#f7f4ed]/25 text-[#f7f4ed] hover:bg-[#ec1078] hover:border-[#ec1078] cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="overflow-hidden rounded-[1.25rem] bg-[#0b0a0a]">
+            <div className="overflow-hidden bg-[#000000]">
               <img
                 src={activeLightbox.src}
                 alt={activeLightbox.alt}
@@ -489,12 +467,12 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
                       project.gallery.length
                   )
                 }
-                className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#f7f4ee]/18 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#f7f4ee] hover:border-[#ec1078] cursor-pointer"
+                className="inline-flex min-h-[36px] items-center gap-2 border border-[#f7f4ed]/25 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#f7f4ed] hover:border-[#ec1078] cursor-pointer"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Previous</span>
               </button>
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#f7f4ee]/55">
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#c0b498]">
                 0{lightboxIdx + 1} / 0{project.gallery.length}
               </span>
               <button
@@ -502,7 +480,7 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
                 onClick={() =>
                   setLightboxIdx((lightboxIdx + 1) % project.gallery.length)
                 }
-                className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#f7f4ee]/18 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#f7f4ee] hover:border-[#ec1078] cursor-pointer"
+                className="inline-flex min-h-[36px] items-center gap-2 border border-[#f7f4ed]/25 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#f7f4ed] hover:border-[#ec1078] cursor-pointer"
               >
                 <span>Next</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

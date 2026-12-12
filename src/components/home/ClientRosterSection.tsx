@@ -1,9 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "motion/react";
 import { CLIENT_SECTORS, TIER1_CLIENTS } from "@/data/saltData";
 import { BlockReveal } from "@/components/motion/BlockReveal";
+
+const DARK_CLIENT_LOGOS = TIER1_CLIENTS.map((client) => ({
+  ...client,
+  darkLogo: client.logo.replace("/images/clients/", "/images/clients-dark/"),
+}));
 
 export function ClientRosterSection() {
   const [activeSector, setActiveSector] = useState(0);
@@ -12,67 +16,54 @@ export function ClientRosterSection() {
   return (
     <section
       aria-label="Brands That Found Their SALT"
-      className="relative overflow-hidden border-y border-[#f7f4ee]/10 bg-[#0b0a0a] py-20 sm:py-28 text-[#f7f4ee]"
+      className="relative border-y border-[#11100f]/15 bg-[#ede7db] py-20 sm:py-28 text-[#11100f]"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        {/* Section Header */}
-        <div className="mb-12 flex flex-col gap-5 border-b border-[#f7f4ee]/12 pb-8 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#fcb040]">
-              TRUSTED BY 60+ INDIAN &amp; INTERNATIONAL BRANDS
-            </p>
-            <BlockReveal blockColor="#fcb040" stagger={0.12} className="mt-3">
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.04em] text-[#f7f4ee]">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+        {/* Folio Header */}
+        <div className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-4 font-mono text-[11px] uppercase tracking-[0.24em] text-[#5a554e]">
+            02 / 60+ BRANDS &amp; PARTNERS
+          </div>
+          <div className="lg:col-span-8">
+            <BlockReveal blockColor="#11100f" stagger={0.12}>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.04] tracking-[-0.035em] text-[#11100f]">
                 Brands that found their{" "}
-                <span className="font-serif italic font-normal text-[#c0b498]">
+                <span className="font-serif italic font-normal text-[#c40b63]">
                   SALT.
                 </span>
               </h2>
             </BlockReveal>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#f7f4ee]/65">
-            From global icons and NSE-listed leaders to heritage Indian
-            households and category challengers across FMCG, retail, tech,
-            mobility, and finance.
-          </p>
         </div>
 
-        {/* Tier-1 Transparent White Logo Grid (extracted directly from SALT CREDS.pdf Page 73) */}
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-4">
-          {TIER1_CLIENTS.map((client, idx) => (
-            <motion.div
+        {/* Raw Hairline 4x2 Print Ledger (Zero Boxes / Zero Gaps / Zero Rounded Corners) */}
+        <div className="grid grid-cols-2 border-t border-l border-[#11100f]/18 sm:grid-cols-4">
+          {DARK_CLIENT_LOGOS.map((client) => (
+            <div
               key={client.name}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.45,
-                delay: idx * 0.04,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="group flex h-24 sm:h-28 items-center justify-center rounded-2xl border border-[#f7f4ee]/10 bg-[#131211] px-6 transition-all duration-300 hover:border-[#f7f4ee]/28 hover:bg-[#1b1917]"
+              className="group flex h-28 sm:h-36 items-center justify-center border-r border-b border-[#11100f]/18 px-6 transition-colors duration-300 hover:bg-[#f7f4ed]"
             >
               <img
-                src={client.logo}
+                src={client.darkLogo}
                 alt={client.name}
                 loading="lazy"
-                className="max-h-10 sm:max-h-12 w-auto max-w-[145px] object-contain opacity-82 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100"
+                className="max-h-10 sm:max-h-12 w-auto max-w-[150px] object-contain opacity-85 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100"
               />
-            </motion.div>
+            </div>
           ))}
         </div>
 
-        {/* Interactive Sector Directory (FMCG, Retail, Tech/Media/Edu, Mobility/Finance/Infra) */}
-        <div className="mt-10 rounded-[1.75rem] border border-[#f7f4ee]/10 bg-[#131211]/80 p-5 sm:p-7">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#c0b498]">
-              FULL CLIENT ROSTER BY SECTOR
-            </p>
+        {/* Unboxed Gallery Colophon Sector Directory */}
+        <div className="mt-12 pt-8">
+          <div className="flex flex-col gap-5 md:flex-row md:items-baseline md:justify-between border-b border-[#11100f]/15 pb-4">
+            <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#5a554e]">
+              ARCHIVE INDEX BY SECTOR
+            </span>
 
             <div
               role="group"
               aria-label="Filter client roster by sector"
-              className="flex flex-wrap gap-2"
+              className="flex flex-wrap gap-x-6 gap-y-2"
             >
               {CLIENT_SECTORS.map((item, idx) => {
                 const active = idx === activeSector;
@@ -82,43 +73,43 @@ export function ClientRosterSection() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setActiveSector(idx)}
-                    style={
+                    className={`relative min-h-[32px] pb-1 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors cursor-pointer ${
                       active
-                        ? {
-                            borderColor: item.accentColor,
-                            backgroundColor: `${item.accentColor}22`,
-                            color: "#f7f4ee",
-                          }
-                        : undefined
-                    }
-                    className={`min-h-[34px] rounded-full border px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors cursor-pointer ${
-                      active
-                        ? "font-semibold"
-                        : "border-[#f7f4ee]/14 text-[#f7f4ee]/60 hover:border-[#f7f4ee]/35 hover:text-[#f7f4ee]"
+                        ? "font-semibold text-[#11100f]"
+                        : "text-[#5a554e] hover:text-[#11100f]"
                     }`}
                   >
                     {item.sector}
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        style={{ backgroundColor: item.accentColor }}
+                        className="absolute inset-x-0 bottom-0 h-[2px]"
+                      />
+                    )}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          <ul className="mt-5 flex flex-wrap gap-2.5 border-t border-[#f7f4ee]/10 pt-5">
-            {currentSector.brands.map((brand) => (
-              <li
-                key={brand}
-                className="inline-flex items-center gap-2 rounded-full border border-[#f7f4ee]/10 bg-[#0b0a0a]/75 px-4 py-2 font-sans text-xs sm:text-sm font-medium text-[#f7f4ee]/85"
-              >
-                <span
-                  aria-hidden="true"
-                  style={{ backgroundColor: currentSector.accentColor }}
-                  className="h-1.5 w-1.5 rounded-full"
-                />
-                <span>{brand}</span>
-              </li>
+          <p className="mt-6 font-display text-lg sm:text-xl lg:text-2xl font-medium leading-relaxed tracking-[-0.02em] text-[#11100f]/88">
+            {currentSector.brands.map((brand, idx) => (
+              <span key={brand}>
+                <span className="hover:text-[#c40b63] transition-colors">
+                  {brand}
+                </span>
+                {idx < currentSector.brands.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="mx-3 font-mono text-xs text-[#11100f]/30"
+                  >
+                    /
+                  </span>
+                )}
+              </span>
             ))}
-          </ul>
+          </p>
         </div>
       </div>
     </section>

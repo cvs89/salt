@@ -15,7 +15,7 @@ const VERTICAL_FILTERS = [
   ...Array.from(new Set(CASE_STUDIES.map((c) => c.vertical))),
 ];
 
-function SpotlightCard({ project }: { project: CaseStudy }) {
+function LeadEditorialSpread({ project }: { project: CaseStudy }) {
   const { display, trigger } = useScramble(project.title);
 
   return (
@@ -23,53 +23,51 @@ function SpotlightCard({ project }: { project: CaseStudy }) {
       href={`/work/${project.slug}`}
       onMouseEnter={trigger}
       onFocus={trigger}
-      className="group grid grid-cols-1 overflow-hidden rounded-[2rem] border border-[#0b0a0a]/14 bg-[#0b0a0a] text-[#f7f4ee] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 lg:grid-cols-12"
+      className="group grid grid-cols-1 gap-8 border-b border-[#11100f]/18 pb-14 lg:grid-cols-12 lg:items-center lg:gap-12"
     >
-      <div className="relative aspect-[16/10] overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-[440px]">
+      {/* Raw Sharp-Edged Full-Bleed Plate */}
+      <div className="relative aspect-[16/10] overflow-hidden bg-[#11100f] lg:col-span-7">
         <img
           src={project.heroImage}
           alt={project.heroAlt}
           className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-105"
         />
-        <div className="absolute top-5 left-5 flex items-center gap-2 rounded-full bg-[#0b0a0a]/88 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#f7f4ee] backdrop-blur-md">
+        <div className="absolute top-4 left-4 bg-[#11100f]/90 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#f7f4ed]">
           <span
-            style={{ backgroundColor: project.accentColor }}
-            className="h-1.5 w-1.5 rounded-full"
-          />
-          <span>FEATURED · {project.index}</span>
-          <span className="opacity-45">/</span>
-          <span className="text-[#c0b498]">{project.vertical}</span>
+            style={{ color: project.accentColor }}
+            className="mr-2 font-semibold"
+          >
+            {project.index}
+          </span>
+          {project.vertical}
         </div>
       </div>
 
-      <div className="flex flex-col justify-between p-7 sm:p-9 lg:col-span-5 lg:p-11">
+      {/* Open Unboxed Typographic Spec Sheet Directly on Paper */}
+      <div className="lg:col-span-5 flex flex-col justify-between">
         <div>
-          <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-[#c0b498]">
-            <span>{project.category}</span>
+          <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-[#5a554e]">
+            <span>{project.client}</span>
             <span>{project.year}</span>
           </div>
 
-          <h3 className="mt-4 font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#f7f4ee] transition-colors group-hover:text-[#ec1078]">
+          <h3 className="mt-4 font-display text-4xl sm:text-5xl font-bold leading-[0.96] tracking-[-0.04em] text-[#11100f] transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-x-2">
             {display}
           </h3>
 
-          <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#f7f4ee]/72">
+          <p className="mt-5 text-base leading-relaxed text-[#11100f]/75">
             {project.summary}
           </p>
 
-          {/* Top 2 Live Result Callouts in Official Logo Colors */}
-          <div className="mt-7 grid grid-cols-2 gap-4 border-t border-[#f7f4ee]/12 pt-6">
+          <div className="mt-8 grid grid-cols-2 gap-6 border-t border-[#11100f]/15 pt-6">
             {project.results.slice(0, 2).map((metric) => (
               <div key={metric.label}>
-                <p
-                  style={{ color: metric.color }}
-                  className="font-display text-3xl font-extrabold tracking-[-0.04em]"
-                >
+                <p className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.04em] text-[#11100f]">
                   {metric.prefix ?? ""}
                   {metric.value.toFixed(metric.decimals ?? 0)}
-                  {metric.suffix}
+                  <span style={{ color: metric.color }}>{metric.suffix}</span>
                 </p>
-                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#f7f4ee]/60">
+                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#5a554e]">
                   {metric.label}
                 </p>
               </div>
@@ -77,19 +75,26 @@ function SpotlightCard({ project }: { project: CaseStudy }) {
           </div>
         </div>
 
-        <div className="mt-8 flex items-center justify-between border-t border-[#f7f4ee]/12 pt-5 font-mono text-[11px] uppercase tracking-[0.2em]">
-          <span className="text-[#c0b498]">{project.client}</span>
-          <span className="inline-flex items-center gap-2 text-[#f7f4ee] group-hover:text-[#ec1078]">
-            <span>CASE STUDY</span>
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </span>
+        <div className="mt-8 inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#11100f] group-hover:text-[#c40b63] transition-colors">
+          <span>READ CASE MONOGRAPH</span>
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </div>
       </div>
     </Link>
   );
 }
 
-function EditorialWorkCard({ project }: { project: CaseStudy }) {
+function ZinePlate({
+  project,
+  spanClass,
+  aspectClass,
+  offsetClass = "",
+}: {
+  project: CaseStudy;
+  spanClass: string;
+  aspectClass: string;
+  offsetClass?: string;
+}) {
   const { display, trigger } = useScramble(project.title);
   const topMetric = project.results[0];
 
@@ -98,56 +103,52 @@ function EditorialWorkCard({ project }: { project: CaseStudy }) {
       href={`/work/${project.slug}`}
       onMouseEnter={trigger}
       onFocus={trigger}
-      className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-[#0b0a0a]/12 bg-[#eae3d5]/80 p-3 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[#0b0a0a]/30 scroll-entry-rise"
+      className={`group block scroll-entry-rise ${spanClass} ${offsetClass}`}
     >
-      <div className="relative aspect-[4/3.4] w-full overflow-hidden rounded-[1.25rem] bg-[#0b0a0a]">
+      {/* Sharp Borderless Print Image */}
+      <div className={`relative w-full overflow-hidden bg-[#11100f] ${aspectClass}`}>
         <img
           src={project.heroImage}
           alt={project.heroAlt}
           className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-105"
         />
-
-        <div className="absolute top-3.5 left-3.5 flex items-center gap-2 rounded-full bg-[#0b0a0a]/88 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#f7f4ee] backdrop-blur-sm">
-          <span
-            style={{ backgroundColor: project.accentColor }}
-            className="h-1.5 w-1.5 rounded-full"
-          />
-          <span>{project.index}</span>
-          <span className="opacity-45">/</span>
-          <span>{project.vertical}</span>
+        <div className="absolute right-3.5 bottom-3.5 flex h-9 w-9 items-center justify-center bg-[#f7f4ed] text-[#11100f] opacity-0 translate-y-2 transition-all duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:opacity-100 group-hover:translate-y-0">
+          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </div>
+      </div>
 
+      {/* Bare Archival Marginalia Beneath Plate */}
+      <div className="mt-4 flex items-center justify-between border-b border-[#11100f]/15 pb-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#5a554e]">
+        <span>
+          <span
+            style={{ color: project.accentColor }}
+            className="mr-2 font-semibold"
+          >
+            {project.index}
+          </span>
+          {project.vertical}
+        </span>
         {topMetric && (
-          <div className="absolute right-3.5 bottom-3.5 rounded-full bg-[#f4f0e8]/95 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0b0a0a]">
+          <span className="font-semibold text-[#11100f]">
             {topMetric.prefix ?? ""}
             {topMetric.value.toFixed(topMetric.decimals ?? 0)}
             {topMetric.suffix} {topMetric.label}
-          </div>
+          </span>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col justify-between px-3 pt-5 pb-3">
-        <div>
-          <div className="flex items-baseline justify-between gap-3">
-            <h3 className="font-display text-2xl font-extrabold leading-tight tracking-[-0.03em] text-[#0b0a0a] transition-colors group-hover:text-[#c40b63]">
-              {display}
-            </h3>
-            <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.18em] text-[#0b0a0a]/55">
-              {project.year}
-            </span>
-          </div>
-          <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-[#0b0a0a]/72">
-            {project.summary}
-          </p>
-        </div>
-
-        <div className="mt-5 flex items-center justify-between border-t border-[#0b0a0a]/12 pt-3.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#0b0a0a]/70">
-          <span className="truncate pr-3">{project.client}</span>
-          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0b0a0a] text-[#f7f4ee] transition-colors group-hover:bg-[#ec1078] group-hover:text-[#f7f4ee]">
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </span>
-        </div>
+      <div className="mt-3.5 flex items-baseline justify-between gap-4">
+        <h3 className="font-display text-2xl sm:text-3xl font-bold leading-tight tracking-[-0.03em] text-[#11100f] transition-transform duration-300 group-hover:translate-x-1.5 group-hover:text-[#c40b63]">
+          {display}
+        </h3>
+        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-[#5a554e]">
+          {project.year}
+        </span>
       </div>
+
+      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#5a554e]">
+        {project.summary}
+      </p>
     </Link>
   );
 }
@@ -173,17 +174,27 @@ export function FeaturedWorkSection() {
     onPrev: handlePrev,
   });
 
+  // Hand-staggered editorial column rhythms (7/5 then 5/7)
+  const layoutPattern = [
+    { span: "md:col-span-7", aspect: "aspect-[16/10]", offset: "" },
+    { span: "md:col-span-5", aspect: "aspect-[4/4.2]", offset: "md:mt-16" },
+    { span: "md:col-span-5", aspect: "aspect-[4/4.2]", offset: "" },
+    { span: "md:col-span-7", aspect: "aspect-[16/10]", offset: "md:mt-14" },
+    { span: "md:col-span-6", aspect: "aspect-[16/10]", offset: "" },
+    { span: "md:col-span-6", aspect: "aspect-[16/10]", offset: "md:mt-10" },
+  ];
+
   return (
-    <section className="relative bg-[#f4f0e8] py-24 sm:py-32 lg:py-36 text-[#0b0a0a]">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        {/* Section Header */}
-        <div className="mb-10 flex flex-col gap-6 border-b border-[#0b0a0a]/15 pb-8 md:flex-row md:items-end md:justify-between">
+    <section className="relative bg-[#f7f4ed] py-24 sm:py-32 lg:py-36 text-[#11100f] paper-texture">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+        {/* Header */}
+        <div className="mb-10 flex flex-col gap-6 pb-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#c40b63]">
-              04 / SELECTED WORK · REAL OUTCOMES
+            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#5a554e]">
+              05 / SELECTED WORK · REAL OUTCOMES
             </p>
-            <BlockReveal blockColor="#0b0a0a" stagger={0.14} className="mt-3">
-              <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.0] tracking-[-0.04em] text-[#0b0a0a]">
+            <BlockReveal blockColor="#ec1078" stagger={0.14} className="mt-3">
+              <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-bold leading-[1.0] tracking-[-0.04em] text-[#11100f]">
                 Work built to{" "}
                 <span className="font-serif italic font-normal text-[#c40b63]">
                   command
@@ -193,21 +204,19 @@ export function FeaturedWorkSection() {
             </BlockReveal>
           </div>
 
-          <div className="flex items-center gap-4">
-            <AnimatedButton
-              label={`ALL PROJECTS (${CASE_STUDIES.length})`}
-              href="/work"
-              className="rounded-full bg-[#0b0a0a] text-[#f7f4ee] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em]"
-              hoverClassName="bg-[#ec1078] text-[#f7f4ee]"
-            />
-          </div>
+          <AnimatedButton
+            label={`ALL PROJECTS (${CASE_STUDIES.length})`}
+            href="/work"
+            className="border border-[#11100f] text-[#11100f] px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.2em]"
+            hoverClassName="bg-[#11100f] text-[#f7f4ed]"
+          />
         </div>
 
-        {/* Interactive Vertical Filter Pills */}
+        {/* Bare Underline Filter Bar (Zero Pill Buttons!) */}
         <div
           role="group"
           aria-label="Filter case studies by vertical"
-          className="mb-10 flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar"
+          className="mb-14 flex items-center gap-6 overflow-x-auto border-y border-[#11100f]/15 py-3.5 no-scrollbar"
         >
           {VERTICAL_FILTERS.map((vertical) => {
             const active = selectedVertical === vertical;
@@ -220,38 +229,53 @@ export function FeaturedWorkSection() {
                   setSelectedVertical(vertical);
                   setSlideIndex(0);
                 }}
-                className={`shrink-0 min-h-[36px] rounded-full border px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors cursor-pointer ${
+                className={`relative shrink-0 min-h-[32px] pb-1 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors cursor-pointer ${
                   active
-                    ? "border-[#0b0a0a] bg-[#0b0a0a] text-[#f7f4ee]"
-                    : "border-[#0b0a0a]/18 bg-transparent text-[#0b0a0a]/70 hover:border-[#0b0a0a] hover:text-[#0b0a0a]"
+                    ? "font-semibold text-[#11100f]"
+                    : "text-[#5a554e] hover:text-[#11100f]"
                 }`}
               >
                 {vertical}
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-[2px] bg-[#ec1078]"
+                  />
+                )}
               </button>
             );
           })}
         </div>
 
-        {/* Desktop Asymmetric Editorial Feature Layout */}
+        {/* Desktop Asymmetric Hand-Composed Editorial Spread */}
         <motion.div
           key={selectedVertical}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden md:block space-y-8"
+          className="hidden md:block space-y-16"
         >
-          {leadProject && <SpotlightCard project={leadProject} />}
+          {leadProject && <LeadEditorialSpread project={leadProject} />}
 
           {secondaryProjects.length > 0 && (
-            <div className="grid grid-cols-1 gap-7 md:grid-cols-3">
-              {secondaryProjects.map((project) => (
-                <EditorialWorkCard key={project.slug} project={project} />
-              ))}
+            <div className="grid grid-cols-1 gap-y-16 md:grid-cols-12 md:gap-x-10 lg:gap-x-14">
+              {secondaryProjects.map((project, idx) => {
+                const pat = layoutPattern[idx % layoutPattern.length];
+                return (
+                  <ZinePlate
+                    key={project.slug}
+                    project={project}
+                    spanClass={pat.span}
+                    aspectClass={pat.aspect}
+                    offsetClass={pat.offset}
+                  />
+                );
+              })}
             </div>
           )}
         </motion.div>
 
-        {/* Mobile Touch-Swipeable Carousel Track */}
+        {/* Mobile Touch-Swipeable Unboxed Plate Track */}
         <div className="md:hidden">
           <div className="overflow-hidden touch-pan-y" {...swipeHandlers}>
             <div
@@ -260,14 +284,18 @@ export function FeaturedWorkSection() {
             >
               {visibleProjects.map((project) => (
                 <div key={project.slug} className="w-full shrink-0 pr-1">
-                  <EditorialWorkCard project={project} />
+                  <ZinePlate
+                    project={project}
+                    spanClass="w-full"
+                    aspectClass="aspect-[4/3.6]"
+                  />
                 </div>
               ))}
             </div>
           </div>
 
           {visibleProjects.length > 1 && (
-            <div className="mt-6 flex items-center justify-between">
+            <div className="mt-7 flex items-center justify-between border-t border-[#11100f]/15 pt-4">
               <div className="flex items-center gap-1.5">
                 {visibleProjects.map((project, idx) => (
                   <button
@@ -275,20 +303,20 @@ export function FeaturedWorkSection() {
                     type="button"
                     aria-label={`Show project ${idx + 1}: ${project.title}`}
                     onClick={() => setSlideIndex(idx)}
-                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    className={`h-1.5 transition-all duration-300 cursor-pointer ${
                       slideIndex === idx
                         ? "w-7 bg-[#ec1078]"
-                        : "w-2 bg-[#0b0a0a]/25"
+                        : "w-2 bg-[#11100f]/25"
                     }`}
                   />
                 ))}
               </div>
-              <div className="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.18em]">
+              <div className="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.2em]">
                 <button
                   type="button"
                   disabled={slideIndex === 0}
                   onClick={handlePrev}
-                  className="min-h-[32px] px-2 transition-opacity disabled:opacity-30 cursor-pointer disabled:cursor-default"
+                  className="min-h-[32px] px-1 transition-opacity disabled:opacity-30 cursor-pointer disabled:cursor-default"
                 >
                   Prev
                 </button>
@@ -296,7 +324,7 @@ export function FeaturedWorkSection() {
                   type="button"
                   disabled={slideIndex === visibleProjects.length - 1}
                   onClick={handleNext}
-                  className="min-h-[32px] px-2 transition-opacity disabled:opacity-30 cursor-pointer disabled:cursor-default"
+                  className="min-h-[32px] px-1 transition-opacity disabled:opacity-30 cursor-pointer disabled:cursor-default"
                 >
                   Next
                 </button>

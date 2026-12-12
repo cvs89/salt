@@ -8,18 +8,20 @@ import { BlockReveal } from "@/components/motion/BlockReveal";
 import { AnimatedButton } from "@/components/motion/AnimatedButton";
 import { ScrambleLink } from "@/components/motion/ScrambleLink";
 
-const HERO_FRAMES = [
+const HERO_PLATES = [
   {
     id: "team",
-    label: "01 · #NOTWITHOUTUS",
-    caption: "SALT WORLDWIDE CREATIVE LEADS",
+    code: "01",
+    label: "#NOTWITHOUTUS",
+    caption: "SALT WORLDWIDE CREATIVE LEADS · MUMBAI",
     accent: "#a0cc38",
     src: "/images/hero-salt.png",
     alt: "SALT Worldwide team portrait with #NOTWITHOUTUS graphic on halftone lime backdrop",
   },
   {
     id: "adidas",
-    label: "02 · ADIDAS × PBKS",
+    code: "02",
+    label: "ADIDAS × PBKS",
     caption: "8.07M+ REACH · COTY FRAGRANCE",
     accent: "#ec1078",
     src: "/images/creds/adidas-pbks-1.jpg",
@@ -27,7 +29,8 @@ const HERO_FRAMES = [
   },
   {
     id: "montra",
-    label: "03 · MONTRA EV",
+    code: "03",
+    label: "MONTRA EV",
     caption: "NAYA RAASTA · 250+ DEALERS",
     accent: "#34c4f4",
     src: "/images/creds/montra-electric.jpg",
@@ -35,7 +38,8 @@ const HERO_FRAMES = [
   },
   {
     id: "canon",
-    label: "04 · CANON PIXMA",
+    code: "04",
+    label: "CANON PIXMA",
     caption: "24.16M IMPRESSIONS · ₹0.82 CPC",
     accent: "#fcb040",
     src: "/images/creds/canon-pixma.jpg",
@@ -44,62 +48,67 @@ const HERO_FRAMES = [
 ];
 
 const MARQUEE_TOKENS = [
-  { text: "#NOTWITHOUTUS", color: "#ec1078" },
-  { text: "BRAND STRATEGY", color: "#f7f4ee" },
-  { text: "PUBLIC RELATIONS", color: "#34c4f4" },
-  { text: "SOCIAL MEDIA", color: "#fcb040" },
-  { text: "CONTENT PRODUCTION", color: "#a0cc38" },
-  { text: "INFLUENCER MARKETING", color: "#c0b498" },
-  { text: "PERFORMANCE MARKETING", color: "#ec1078" },
-  { text: "OOH ADVERTISING", color: "#34c4f4" },
-  { text: "AI VIDEOS", color: "#fcb040" },
-  { text: "MUMBAI · BANGALORE · DUBAI", color: "#c0b498" },
+  "#NOTWITHOUTUS",
+  "BRAND STRATEGY",
+  "PUBLIC RELATIONS",
+  "SOCIAL MEDIA",
+  "CONTENT PRODUCTION",
+  "INFLUENCER MARKETING",
+  "PERFORMANCE MARKETING",
+  "OUT-OF-HOME ADVERTISING",
+  "AI VIDEOS",
+  "MUMBAI · BANGALORE · DUBAI",
 ];
 
-interface HeroShutterStripProps {
+interface HeroBlindRectProps {
   index: number;
   total: number;
   scrollYProgress: MotionValue<number>;
 }
 
-function HeroShutterStrip({
+/**
+ * Signature horizontal Venetian blind shutter closing bottom-to-top on scroll.
+ */
+function HeroBlindRect({
   index,
   total,
   scrollYProgress,
-}: HeroShutterStripProps) {
-  const stripWidth = 1 / total;
-  const baseX = index * stripWidth;
-  const midX = baseX + stripWidth / 2;
+}: HeroBlindRectProps) {
+  const stripHeight = 1 / total;
+  const baseY = index * stripHeight;
+  const midY = baseY + stripHeight / 2;
 
-  const start = 0.25 + (index / total) * 0.28;
-  const end = start + 0.22;
+  const start = 0.24 + ((total - 1 - index) / total) * 0.22;
+  const end = start + 0.16;
 
-  const x = useTransform(scrollYProgress, [start, end], [baseX, midX]);
-  const width = useTransform(
+  const y = useTransform(scrollYProgress, [start, end], [baseY, midY]);
+  const height = useTransform(
     scrollYProgress,
     [start, end],
-    [stripWidth + 0.002, 0]
+    [stripHeight + 0.002, 0]
   );
 
-  return <motion.rect y={0} height={1} x={x} width={width} />;
+  return <motion.rect x={0} width={1} y={y} height={height} />;
 }
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [activeFrame, setActiveFrame] = useState(0);
+  const [activePlate, setActivePlate] = useState(0);
   const [marqueePaused, setMarqueePaused] = useState(false);
-  const [stripCount, setStripCount] = useState(14);
+  const [stripCount, setStripCount] = useState(20);
 
   useEffect(() => {
     const update = () => {
       if (
-        window.innerWidth < 768 ||
+        window.innerWidth < 640 ||
         window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ) {
         setStripCount(0);
         return;
       }
-      setStripCount(14);
+      setStripCount(
+        Math.min(26, Math.max(16, Math.ceil(window.innerHeight / 40)))
+      );
     };
     update();
     window.addEventListener("resize", update);
@@ -111,37 +120,25 @@ export function HeroSection() {
     offset: ["start start", "end start"],
   });
 
-  const stageY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
-  const mediaScale = useTransform(scrollYProgress, [0, 0.8], [1, 1.08]);
-
-  const current = HERO_FRAMES[activeFrame] ?? HERO_FRAMES[0];
+  const mediaScale = useTransform(scrollYProgress, [0, 0.7], [1, 1.07]);
+  const current = HERO_PLATES[activePlate] ?? HERO_PLATES[0];
 
   return (
     <section
       ref={sectionRef}
       aria-label="SALT Worldwide Hero"
-      className="relative overflow-hidden bg-[#0b0a0a] pt-24 sm:pt-28 lg:pt-32 text-[#f7f4ee] atelier-grain"
+      className="relative bg-[#f7f4ed] pt-[74px] text-[#11100f] paper-texture"
     >
-      {/* Subtle Logo-Harmonized Ambient Auras (Magenta & Cyan) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 right-[-8%] h-[34rem] w-[34rem] rounded-full bg-[#ec1078]/14 blur-[135px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-20 left-[-10%] h-[26rem] w-[26rem] rounded-full bg-[#34c4f4]/10 blur-[130px]"
-      />
-
-      {/* Vertical Cinema Shutter SVG ClipPath on Scroll */}
+      {/* Inline SVG ClipPath for Venetian Blind Scroll Shutter */}
       {stripCount > 0 && (
         <svg
           aria-hidden="true"
           className="pointer-events-none absolute h-0 w-0"
         >
           <defs>
-            <clipPath id="hero-vertical-shutters" clipPathUnits="objectBoundingBox">
+            <clipPath id="hero-strips" clipPathUnits="objectBoundingBox">
               {Array.from({ length: stripCount }, (_, i) => (
-                <HeroShutterStrip
+                <HeroBlindRect
                   key={i}
                   index={i}
                   total={stripCount}
@@ -153,184 +150,159 @@ export function HeroSection() {
         </svg>
       )}
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        {/* Top Metadata Coordinates Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f7f4ee]/12 pb-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em]">
-          <div className="flex flex-wrap items-center gap-3 text-[#c0b498]">
-            <span className="inline-flex items-center gap-2 text-[#ec1078]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#ec1078]" />
-              INDIA&apos;S OUTCOME COMMERCE AGENCY
-            </span>
-            <span className="text-[#f7f4ee]/25">/</span>
-            <span className="text-[#f7f4ee]/70">MUMBAI · BANGALORE · DUBAI</span>
-          </div>
-          <span className="text-[#c0b498]">#NOTWITHOUTUS</span>
+      {/* Unboxed Archival Monograph Opening */}
+      <div className="mx-auto max-w-[1440px] px-5 pt-8 pb-10 sm:px-8 sm:pt-12 lg:px-14 lg:pt-14 lg:pb-12">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-6 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#5a554e]">
+          <span className="inline-flex items-center gap-2.5 text-[#11100f]">
+            <span className="inline-block h-1.5 w-1.5 bg-[#ec1078]" />
+            FOLIO 00 / INDIA&apos;S OUTCOME COMMERCE AGENCY
+          </span>
+          <span className="text-[#11100f]/75">#NOTWITHOUTUS · 2026</span>
         </div>
 
-        {/* Asymmetric Split Editorial Hero */}
-        <div className="grid grid-cols-1 gap-12 py-12 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-16">
-          {/* Left: Monumental Typography & Positioning */}
-          <div className="lg:col-span-6 xl:col-span-6">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
             <BlockReveal
               animateOnScroll={false}
-              blockColor="#ec1078"
+              blockColor="#11100f"
               stagger={0.12}
             >
-              <h1 className="font-display text-[clamp(2.5rem,5.4vw,4.85rem)] font-extrabold leading-[0.96] tracking-[-0.045em] text-[#f7f4ee]">
-                Culture, strategy{" "}
-                <span className="font-serif italic font-normal text-[#c0b498]">
-                  &amp; media
-                </span>{" "}
-                mixed to move markets.
+              <h1 className="font-display text-[clamp(2.55rem,6.4vw,5.75rem)] font-bold leading-[0.94] tracking-[-0.045em] text-[#11100f]">
+                Culture, strategy &amp; media{" "}
+                <span className="font-serif italic font-normal text-[#c40b63]">
+                  mixed to move markets.
+                </span>
               </h1>
             </BlockReveal>
+          </div>
 
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-7 max-w-xl text-base sm:text-lg leading-relaxed text-[#f7f4ee]/76"
-            >
-              We unite brand strategy, social, creators, content, PR, OOH, AI
-              videos, and performance to make brands matter, become part of
-              culture, and achieve the outcome they desire.
-            </motion.p>
-
-            {/* Primary CTA Row */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-9 flex flex-wrap items-center gap-4"
-            >
+          <div className="lg:col-span-4 lg:border-l lg:border-[#11100f]/15 lg:pl-8">
+            <p className="text-sm sm:text-base leading-relaxed text-[#5a554e]">
+              We unite brand strategy, PR, social, creators, content, OOH, AI
+              videos, and performance so brands matter, enter culture, and earn
+              real commercial outcomes.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
               <AnimatedButton
                 label="EXPLORE WORK (10)"
                 href="/work"
-                className="rounded-full bg-[#ec1078] text-[#f7f4ee] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em]"
-                hoverClassName="bg-[#f7f4ee] text-[#0b0a0a]"
-              />
-              <AnimatedButton
-                label="START A BRIEF"
-                href="#contact"
-                className="rounded-full border border-[#f7f4ee]/25 text-[#f7f4ee] px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.18em]"
-                hoverClassName="bg-[#fcb040] text-[#0b0a0a]"
+                className="border border-[#11100f] bg-[#11100f] text-[#f7f4ed] px-6 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.18em]"
+                hoverClassName="bg-[#ec1078] text-[#f7f4ed]"
               />
               <ScrambleLink
                 href="#about"
-                label="SCROLL TO EXPLORE ↓"
-                className="w-full sm:w-auto sm:ml-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#c0b498] hover:text-[#34c4f4]"
+                label="SCROLL ↓"
+                className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#11100f]"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Full-Bleed Unboxed Cinema Plate with Venetian Blind Scroll Shutter */}
+      <div className="relative w-full border-y border-[#11100f]/18 bg-[#11100f]">
+        <div
+          className="relative aspect-[16/10] sm:aspect-[16/8.6] max-h-[76svh] w-full overflow-hidden bg-[#11100f]"
+          style={
+            stripCount > 0 ? { clipPath: "url(#hero-strips)" } : undefined
+          }
+        >
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current.id}
+              initial={{ opacity: 0.3, scale: 1.04 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0.25 }}
+              transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
+              className="h-full w-full"
+            >
+              <motion.img
+                style={{ scale: mediaScale }}
+                src={current.src}
+                alt={current.alt}
+                className="h-full w-full object-cover object-center will-change-transform"
               />
             </motion.div>
-          </div>
-
-          {/* Right: Sculpted Cinema Reel Stage featuring unobstructed SALT team portrait + real work */}
-          <motion.div
-            style={{ y: stageY }}
-            className="lg:col-span-6 xl:col-span-6 will-change-transform"
-          >
-            <div className="rounded-[2rem] border border-[#f7f4ee]/14 bg-[#131211] p-3 sm:p-4 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.85)]">
-              {/* Top Filmstrip Header */}
-              <div className="mb-3 flex items-center justify-between gap-2 px-1.5 sm:px-2 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#f7f4ee]/60">
-                <span className="inline-flex shrink-0 items-center gap-2">
-                  <span
-                    style={{ backgroundColor: current.accent }}
-                    className="h-2 w-2 rounded-full transition-colors duration-300"
-                  />
-                  <span>REEL 0{activeFrame + 1} / 0{HERO_FRAMES.length}</span>
-                </span>
-                <span className="truncate text-right text-[#c0b498]">
-                  {current.caption}
-                </span>
-              </div>
-
-              {/* Clipped Media Aperture */}
-              <div
-                className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.35rem] bg-[#0b0a0a]"
-                style={
-                  stripCount > 0
-                    ? { clipPath: "url(#hero-vertical-shutters)" }
-                    : undefined
-                }
-              >
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={current.id}
-                    initial={{ opacity: 0.25, scale: 1.06 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0.15, scale: 0.98 }}
-                    transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
-                    className="h-full w-full"
-                  >
-                    <motion.img
-                      style={{ scale: mediaScale }}
-                      src={current.src}
-                      alt={current.alt}
-                      className="h-full w-full object-cover object-center will-change-transform"
-                    />
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              {/* Interactive Frame Selector Pills */}
-              <div
-                role="group"
-                aria-label="Hero showcase frames"
-                className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4"
-              >
-                {HERO_FRAMES.map((frame, idx) => {
-                  const isActive = idx === activeFrame;
-                  return (
-                    <button
-                      key={frame.id}
-                      type="button"
-                      aria-pressed={isActive}
-                      onClick={() => setActiveFrame(idx)}
-                      style={
-                        isActive
-                          ? {
-                              borderColor: frame.accent,
-                              backgroundColor: `${frame.accent}22`,
-                            }
-                          : undefined
-                      }
-                      className={`min-h-[38px] truncate rounded-xl border px-2.5 sm:px-3 py-2 text-left font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.08em] sm:tracking-[0.14em] transition-colors cursor-pointer ${
-                        isActive
-                          ? "text-[#f7f4ee]"
-                          : "border-[#f7f4ee]/10 bg-[#0b0a0a]/60 text-[#f7f4ee]/55 hover:border-[#f7f4ee]/25 hover:text-[#f7f4ee]"
-                      }`}
-                    >
-                      {frame.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </motion.div>
+          </AnimatePresence>
         </div>
 
-        {/* Real Verified Agency Creds Signals Strip (200M+ / 175+ / 60+ / 23+) */}
-        <div className="grid grid-cols-2 gap-4 border-t border-[#f7f4ee]/12 py-8 lg:grid-cols-4 lg:gap-8">
+        {/* Hairline Plate Index Switcher directly stitched below the image (zero rounded pills) */}
+        <div className="border-t border-[#f7f4ed]/15 bg-[#11100f] text-[#f7f4ed]">
+          <div className="mx-auto flex max-w-[1440px] flex-col sm:flex-row sm:items-center sm:justify-between px-5 sm:px-8 lg:px-14">
+            <div
+              role="group"
+              aria-label="Hero showcase plates"
+              className="flex items-center overflow-x-auto no-scrollbar divide-x divide-[#f7f4ed]/12"
+            >
+              {HERO_PLATES.map((plate, idx) => {
+                const active = idx === activePlate;
+                return (
+                  <button
+                    key={plate.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setActivePlate(idx)}
+                    className={`relative shrink-0 min-h-[46px] px-4 first:pl-0 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors cursor-pointer ${
+                      active
+                        ? "text-[#f7f4ed]"
+                        : "text-[#f7f4ed]/50 hover:text-[#f7f4ed]/85"
+                    }`}
+                  >
+                    <span
+                      style={{ color: active ? plate.accent : undefined }}
+                      className="mr-2"
+                    >
+                      {plate.code}
+                    </span>
+                    <span>{plate.label}</span>
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        style={{ backgroundColor: plate.accent }}
+                        className="absolute inset-x-0 bottom-0 h-[2px]"
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            <span className="hidden lg:inline-block py-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#c0b498]">
+              {current.caption}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Unboxed 4-Column Architectural Outcome Ledger (divided only by 1px ink rules) */}
+      <div className="border-b border-[#11100f]/15 bg-[#f7f4ed]">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-2 divide-x divide-y divide-[#11100f]/12 lg:grid-cols-4 lg:divide-y-0">
           {AGENCY_SIGNALS.map((signal) => (
-            <div key={signal.label} className="group">
-              <p className="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.04em] text-[#f7f4ee]">
+            <div
+              key={signal.label}
+              className="px-5 py-7 sm:px-8 lg:px-10 lg:py-9"
+            >
+              <p className="font-display text-4xl sm:text-5xl font-bold leading-none tracking-[-0.04em] text-[#11100f]">
                 {signal.value.toFixed(signal.decimals ?? 0)}
                 <span style={{ color: signal.accentColor }}>
                   {signal.suffix}
                 </span>
               </p>
-              <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#c0b498]">
+              <p className="mt-3 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[#11100f]">
                 {signal.label}
               </p>
-              <p className="mt-1 text-xs text-[#f7f4ee]/52">{signal.detail}</p>
+              <p className="mt-1 text-xs leading-relaxed text-[#5a554e]">
+                {signal.detail}
+              </p>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Accessible Pauseable Kinetic Marquee Ribbon (WCAG 2.2.2 compliant) */}
-      <div className="relative border-y border-[#f7f4ee]/12 bg-[#131211] py-3.5">
+      {/* Accessible Pauseable Archival Folio Ticker */}
+      <div className="border-b border-[#11100f]/15 bg-[#ede7db] py-3">
         <div className="flex items-center">
-          <div className="overflow-hidden flex-1">
+          <div className="flex-1 overflow-hidden">
             <div
               className="salt-marquee flex items-center gap-8"
               data-paused={marqueePaused ? "true" : "false"}
@@ -339,25 +311,24 @@ export function HeroSection() {
                 <div
                   key={dup}
                   aria-hidden={dup === 1}
-                  className="flex shrink-0 items-center gap-8 pr-8 font-mono text-xs uppercase tracking-[0.28em]"
+                  className="flex shrink-0 items-center gap-8 pr-8 font-mono text-[11px] uppercase tracking-[0.26em] text-[#11100f]/80"
                 >
                   {MARQUEE_TOKENS.map((token) => (
                     <span
-                      key={`${dup}-${token.text}`}
+                      key={`${dup}-${token}`}
                       className="inline-flex items-center gap-8"
                     >
                       <span
-                        style={{ color: token.color }}
                         className={
-                          token.text === "#NOTWITHOUTUS"
-                            ? "font-semibold"
-                            : "opacity-85"
+                          token === "#NOTWITHOUTUS"
+                            ? "font-semibold text-[#c40b63]"
+                            : ""
                         }
                       >
-                        {token.text}
+                        {token}
                       </span>
-                      <span aria-hidden="true" className="text-[#c0b498]/35">
-                        ✦
+                      <span aria-hidden="true" className="text-[#11100f]/30">
+                        —
                       </span>
                     </span>
                   ))}
@@ -366,11 +337,11 @@ export function HeroSection() {
             </div>
           </div>
 
-          <div className="shrink-0 border-l border-[#f7f4ee]/12 bg-[#131211] px-3 sm:px-5">
+          <div className="shrink-0 border-l border-[#11100f]/18 bg-[#ede7db] px-4 sm:px-6">
             <button
               type="button"
               onClick={() => setMarqueePaused((p) => !p)}
-              className="inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-[#f7f4ee]/18 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#c0b498] transition-colors hover:border-[#ec1078] hover:text-[#f7f4ee] cursor-pointer"
+              className="inline-flex min-h-[28px] items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#11100f] hover:text-[#c40b63] transition-colors cursor-pointer"
             >
               {marqueePaused ? (
                 <>
