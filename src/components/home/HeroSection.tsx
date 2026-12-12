@@ -155,7 +155,7 @@ export function HeroSection() {
         <div className="flex flex-wrap items-center justify-between gap-2 pb-6 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#5a554e]">
           <span className="inline-flex items-center gap-2.5 text-[#11100f]">
             <span className="inline-block h-1.5 w-1.5 bg-[#ec1078]" />
-            FOLIO 00 / INDIA&apos;S OUTCOME COMMERCE AGENCY
+            INDIA&apos;S OUTCOME COMMERCE AGENCY
           </span>
           <span className="text-[#11100f]/75">#NOTWITHOUTUS · 2026</span>
         </div>

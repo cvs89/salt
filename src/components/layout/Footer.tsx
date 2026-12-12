@@ -57,7 +57,7 @@ export function Footer() {
         <div className="lg:col-span-5 flex flex-col justify-between gap-8">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#ec1078]">
-              FOLIO 07 / START A CONVERSATION
+              START A CONVERSATION
             </p>
             <h2 className="mt-4 font-serif italic text-6xl sm:text-7xl lg:text-[5rem] font-normal leading-[0.9] tracking-[-0.02em] text-[#f7f4ed]">
               Get in touch<span className="text-[#ec1078]">.</span>

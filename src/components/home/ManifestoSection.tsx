@@ -109,9 +109,9 @@ export function ManifestoSection() {
                   className="aspect-[16/10] w-full"
                 />
               </div>
-              <figcaption className="mt-3 flex items-center justify-between border-b border-[#11100f]/15 pb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#5a554e]">
-                <span>FIG. 01 — SPATIAL &amp; AIRPORT OOH</span>
-                <span className="text-[#11100f]">ARCHITECTURAL SCALE</span>
+              <figcaption className="mt-3 flex items-center justify-between border-b border-[#11100f]/15 pb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#5a554e]">
+                <span>Airport OOH — Transit Takeover</span>
+                <span className="text-[#11100f]">Out-of-Home Media</span>
               </figcaption>
             </motion.figure>
 
@@ -128,8 +128,8 @@ export function ManifestoSection() {
                     className="aspect-[4/3] w-full object-cover"
                   />
                 </div>
-                <figcaption className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#5a554e]">
-                  <span>FIG. 02 — ONE TABLE</span>
+                <figcaption className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[#5a554e]">
+                  <span>Mumbai Studio — Creative Strategy</span>
                   <span>MUM · BLR · DXB</span>
                 </figcaption>
               </motion.figure>
@@ -145,9 +145,9 @@ export function ManifestoSection() {
                     className="aspect-[4/3] w-full object-cover"
                   />
                 </div>
-                <figcaption className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#5a554e]">
-                  <span>FIG. 03 — RETAIL &amp; CONTENT</span>
-                  <span>OUTCOME COMMERCE</span>
+                <figcaption className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[#5a554e]">
+                  <span>Surabhi — Retail &amp; Storefront</span>
+                  <span>Brand Experience</span>
                 </figcaption>
               </motion.figure>
             </div>

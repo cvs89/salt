@@ -76,7 +76,7 @@ function LeadEditorialSpread({ project }: { project: CaseStudy }) {
         </div>
 
         <div className="mt-8 inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#11100f] group-hover:text-[#c40b63] transition-colors">
-          <span>READ CASE MONOGRAPH</span>
+          <span>VIEW CASE STUDY</span>
           <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </div>
       </div>

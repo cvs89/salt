@@ -27,7 +27,7 @@ export function ScrollThread() {
         />
       </div>
       <span className="font-mono text-[8px] tracking-[0.26em] uppercase text-[#f7f4ed]/70 [writing-mode:vertical-rl] rotate-180">
-        SALT MONOGRAPH
+        SALT WORLDWIDE
       </span>
     </div>
   );

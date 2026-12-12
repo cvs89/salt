@@ -77,7 +77,7 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
             className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#11100f]"
           />
           <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#5a554e]">
-            CASE MONOGRAPH {project.index} / {project.year}
+            CASE STUDY {project.index} / {project.year}
           </span>
         </div>
 
@@ -412,7 +412,7 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
               </p>
             </div>
             <span className="inline-flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.2em]">
-              <span>READ MONOGRAPH</span>
+              <span>VIEW CASE STUDY</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </span>
           </div>

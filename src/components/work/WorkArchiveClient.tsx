@@ -122,7 +122,7 @@ function ArchiveRow({
                             : "border border-[#f7f4ed]/25 text-[#f7f4ed]/70 hover:border-[#f7f4ed]"
                         }`}
                       >
-                        Plate 0{idx + 1}
+                        Frame 0{idx + 1}
                       </button>
                     ))}
                   </div>
@@ -165,7 +165,7 @@ function ArchiveRow({
 
                 <div>
                   <AnimatedButton
-                    label="READ CASE MONOGRAPH"
+                    label="VIEW CASE STUDY"
                     href={`/work/${project.slug}`}
                     className="border border-[#f7f4ed] text-[#f7f4ed] px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.2em]"
                     hoverClassName="bg-[#ec1078] text-[#f7f4ed]"
