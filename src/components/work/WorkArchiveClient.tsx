@@ -3,8 +3,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CASE_STUDIES, CaseStudy } from "@/data/saltData";
-import { useScramble } from "@/hooks/useScramble";
-import { BlockReveal } from "@/components/motion/BlockReveal";
 import { AnimatedButton } from "@/components/motion/AnimatedButton";
 
 const VERTICALS = [
@@ -21,21 +19,16 @@ function ArchiveRow({
   isOpen: boolean;
   onToggle: () => void;
 }) {
-  const { display, trigger } = useScramble(project.title);
   const [assetIdx, setAssetIdx] = useState(0);
   const darkTextOnHover = project.accentColor !== "#ec1078";
 
   return (
-    <div
-      className="group relative border-b border-[#11100f]/18"
-      onMouseEnter={trigger}
-    >
-      {/* Signature Full-Width Left-Origin Official SALT Color Wipe */}
+    <div className="group relative border-b border-[#11100f]/14">
       <div
         aria-hidden="true"
         style={{ backgroundColor: project.accentColor }}
-        className={`pointer-events-none absolute inset-0 origin-left transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
-          isOpen ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
+          isOpen ? "opacity-100" : "opacity-0 group-hover:opacity-100"
         }`}
       />
 
@@ -44,34 +37,32 @@ function ArchiveRow({
         aria-expanded={isOpen}
         aria-controls={`archive-panel-${project.slug}`}
         onClick={onToggle}
-        onFocus={trigger}
         className={`relative z-10 grid w-full grid-cols-12 items-center gap-4 px-4 py-7 text-left transition-colors duration-300 cursor-pointer sm:px-6 lg:px-8 lg:py-9 ${
           darkTextOnHover
             ? "text-[#11100f]"
             : isOpen
-              ? "text-[#f7f4ed]"
-              : "text-[#11100f] group-hover:text-[#f7f4ed]"
+              ? "text-[#f8f7f4]"
+              : "text-[#11100f] group-hover:text-[#f8f7f4]"
         }`}
       >
-        <span className="col-span-2 sm:col-span-1 font-mono text-xs tracking-[0.2em] opacity-70">
+        <span className="col-span-2 sm:col-span-1 text-xs font-bold tracking-[0.2em] opacity-70">
           {project.index}
         </span>
 
-        <span className="col-span-10 sm:col-span-6 lg:col-span-5 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.035em] transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-x-2">
-          {display}
+        <span className="col-span-10 sm:col-span-6 lg:col-span-5 font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-[-0.01em]">
+          {project.title}
         </span>
 
-        <span className="hidden sm:block sm:col-span-3 lg:col-span-4 font-mono text-[10px] uppercase tracking-[0.2em] opacity-80">
+        <span className="hidden sm:block sm:col-span-3 lg:col-span-4 text-[11px] font-bold uppercase tracking-[0.16em] opacity-80">
           {project.vertical} · {project.industry}
         </span>
 
-        <span className="hidden sm:flex sm:col-span-2 items-center justify-end gap-4 font-mono text-xs uppercase tracking-[0.18em]">
+        <span className="hidden sm:flex sm:col-span-2 items-center justify-end gap-4 text-xs font-bold uppercase tracking-[0.18em]">
           <span>{project.year}</span>
-          <span className="font-bold">{isOpen ? "−" : "+"}</span>
+          <span>{isOpen ? "−" : "+"}</span>
         </span>
       </button>
 
-      {/* Expandable Inline Print Proof Sheet (Sharp 0px Edges, Carbon Ink) */}
       <AnimatePresence initial={false}>
         {isOpen && (
           <motion.div
@@ -79,24 +70,20 @@ function ArchiveRow({
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
-            className="relative z-10 overflow-hidden bg-[#11100f] text-[#f7f4ed]"
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 overflow-hidden bg-[#11100f] text-[#f8f7f4]"
           >
             <div className="grid grid-cols-1 gap-8 px-5 py-9 sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-10 lg:py-12">
               <div className="lg:col-span-6">
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#1b1917]">
-                  <motion.img
+                  <img
                     key={project.gallery[assetIdx]?.src}
                     src={project.gallery[assetIdx]?.src ?? project.heroImage}
                     alt={project.gallery[assetIdx]?.alt ?? project.heroAlt}
-                    initial={{ opacity: 0.4, scale: 1.04 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
                     className="h-full w-full object-cover"
                   />
                 </div>
 
-                {/* Sharp Asset Index Switcher */}
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     {project.gallery.map((item, idx) => (
@@ -111,22 +98,22 @@ function ArchiveRow({
                                 backgroundColor: project.accentColor,
                                 color:
                                   project.accentColor === "#ec1078"
-                                    ? "#f7f4ed"
+                                    ? "#f8f7f4"
                                     : "#11100f",
                               }
                             : undefined
                         }
-                        className={`min-h-[32px] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors cursor-pointer ${
+                        className={`min-h-[32px] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] transition-colors cursor-pointer ${
                           assetIdx === idx
-                            ? "font-semibold"
-                            : "border border-[#f7f4ed]/25 text-[#f7f4ed]/70 hover:border-[#f7f4ed]"
+                            ? ""
+                            : "border border-[#f8f7f4]/25 text-[#f8f7f4]/75 hover:border-[#f8f7f4]"
                         }`}
                       >
                         Frame 0{idx + 1}
                       </button>
                     ))}
                   </div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#c0b498]">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#c0b498]">
                     {project.duration}
                   </span>
                 </div>
@@ -136,26 +123,26 @@ function ArchiveRow({
                 <div>
                   <p
                     style={{ color: project.accentColor }}
-                    className="font-mono text-[10px] uppercase tracking-[0.24em]"
+                    className="text-[11px] font-bold uppercase tracking-[0.2em]"
                   >
                     {project.client} · {project.scope}
                   </p>
-                  <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#f7f4ed]/85">
+                  <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#f8f7f4]/85">
                     {project.summary}
                   </p>
 
-                  <div className="mt-7 grid grid-cols-3 gap-4 border-t border-[#f7f4ed]/15 pt-5">
+                  <div className="mt-7 grid grid-cols-3 gap-4 border-t border-[#f8f7f4]/15 pt-5">
                     {project.results.map((metric) => (
                       <div key={metric.label}>
                         <p
                           style={{ color: metric.color }}
-                          className="font-display text-xl sm:text-3xl font-bold tracking-[-0.03em]"
+                          className="font-display text-2xl sm:text-4xl font-bold tracking-[-0.02em]"
                         >
                           {metric.prefix ?? ""}
                           {metric.value.toFixed(metric.decimals ?? 0)}
                           {metric.suffix}
                         </p>
-                        <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.12em] text-[#f7f4ed]/60">
+                        <p className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#f8f7f4]/65">
                           {metric.label}
                         </p>
                       </div>
@@ -167,8 +154,8 @@ function ArchiveRow({
                   <AnimatedButton
                     label="VIEW CASE STUDY"
                     href={`/work/${project.slug}`}
-                    className="border border-[#f7f4ed] text-[#f7f4ed] px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.2em]"
-                    hoverClassName="bg-[#ec1078] text-[#f7f4ed]"
+                    className="border border-[#f8f7f4] text-[#f8f7f4] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.18em]"
+                    hoverClassName="bg-[#ec1078] text-[#f8f7f4]"
                   />
                 </div>
               </div>
@@ -190,34 +177,26 @@ export function WorkArchiveClient() {
       : CASE_STUDIES.filter((c) => c.vertical === selectedVertical);
 
   return (
-    <div className="bg-[#f7f4ed] pt-32 pb-28 sm:pt-36 lg:pt-44 lg:pb-36 text-[#11100f] paper-texture">
+    <div className="bg-[#f8f7f4] pt-32 pb-28 sm:pt-36 lg:pt-40 lg:pb-36 text-[#11100f]">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-        <div className="mb-10 grid grid-cols-1 gap-6 pb-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-4 font-mono text-[11px] uppercase tracking-[0.24em] text-[#5a554e]">
+        <div className="mb-12 grid grid-cols-1 gap-6 pb-4 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-4 text-[11px] font-bold uppercase tracking-[0.22em] text-[#5a554e]">
             COMPLETE ARCHIVE · {CASE_STUDIES.length} REAL OUTCOMES
           </div>
           <div className="lg:col-span-8">
-            <BlockReveal
-              animateOnScroll={false}
-              blockColor="#ec1078"
-              stagger={0.14}
-            >
-              <h1 className="font-display text-5xl sm:text-6xl lg:text-[4.5rem] font-bold leading-[0.95] tracking-[-0.04em] text-[#11100f]">
-                Case studies built on{" "}
-                <span className="font-serif italic font-normal text-[#c40b63]">
-                  culture
-                </span>{" "}
-                and measurable lift.
-              </h1>
-            </BlockReveal>
+            <h1 className="font-display text-5xl sm:text-6xl lg:text-[4.75rem] font-bold uppercase leading-[0.94] tracking-[-0.015em] text-[#11100f]">
+              Case studies built on{" "}
+              <span className="text-[#c40b63]">culture</span> and measurable
+              lift.
+            </h1>
           </div>
         </div>
 
-        {/* Bare Underline Vertical Filter Bar */}
+        {/* Clean Underline Vertical Filter Bar */}
         <div
           role="group"
           aria-label="Filter archive by vertical"
-          className="mb-10 flex items-center gap-6 overflow-x-auto border-y border-[#11100f]/18 py-3.5 no-scrollbar"
+          className="mb-10 flex items-center gap-7 overflow-x-auto border-y border-[#11100f]/14 py-4 no-scrollbar"
         >
           {VERTICALS.map((vertical) => {
             const active = selectedVertical === vertical;
@@ -227,9 +206,9 @@ export function WorkArchiveClient() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedVertical(vertical)}
-                className={`relative shrink-0 min-h-[32px] pb-1 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors cursor-pointer ${
+                className={`relative shrink-0 min-h-[32px] pb-1 text-[11px] font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer ${
                   active
-                    ? "font-semibold text-[#11100f]"
+                    ? "text-[#11100f]"
                     : "text-[#5a554e] hover:text-[#11100f]"
                 }`}
               >
@@ -245,8 +224,8 @@ export function WorkArchiveClient() {
           })}
         </div>
 
-        {/* Numbered Interactive Exhibition Catalogue Index */}
-        <div className="border-t border-[#11100f]/18">
+        {/* Numbered Interactive Case Studies Index */}
+        <div className="border-t border-[#11100f]/14">
           {filtered.map((project) => (
             <ArchiveRow
               key={project.slug}

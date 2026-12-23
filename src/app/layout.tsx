@@ -1,44 +1,23 @@
 import type { Metadata } from "next";
-import {
-  Space_Grotesk,
-  Instrument_Serif,
-  Plus_Jakarta_Sans,
-  IBM_Plex_Mono,
-} from "next/font/google";
+import { Barlow_Condensed, Inter } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import { ScrollProgressBar } from "@/components/motion/ScrollProgressBar";
-import { ScrollThread } from "@/components/motion/ScrollThread";
 import { BriefMixProvider } from "@/components/context/BriefMixContext";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
-const spaceGrotesk = Space_Grotesk({
+const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-space-grotesk",
+  weight: ["600", "700", "800"],
+  variable: "--font-barlow-condensed",
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-ibm-mono",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -66,15 +45,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${instrumentSerif.variable} ${plusJakartaSans.variable} ${ibmPlexMono.variable}`}
+      className={`${barlowCondensed.variable} ${inter.variable}`}
     >
-      <body className="bg-[#f7f4ed] text-[#11100f] antialiased">
+      <body className="bg-[#f8f7f4] text-[#11100f] antialiased">
         <SmoothScrollProvider>
           <BriefMixProvider>
             <ScrollProgressBar />
-            <ScrollThread />
             <Header />
-            <main id="main-content" className="relative z-10 bg-[#f7f4ed]">
+            <main id="main-content" className="relative z-10 bg-[#f8f7f4]">
               {children}
             </main>
             <Footer />

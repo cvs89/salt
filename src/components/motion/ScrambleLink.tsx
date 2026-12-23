@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useScramble } from "@/hooks/useScramble";
 
 interface ScrambleLinkProps {
   href: string;
@@ -11,6 +10,9 @@ interface ScrambleLinkProps {
   ariaLabel?: string;
 }
 
+/**
+ * Clean editorial link (character scramble removed per client feedback).
+ */
 export function ScrambleLink({
   href,
   label,
@@ -18,8 +20,6 @@ export function ScrambleLink({
   onClick,
   ariaLabel,
 }: ScrambleLinkProps) {
-  const { display, trigger } = useScramble(label);
-
   const isHashOnly = href.startsWith("#");
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -37,13 +37,11 @@ export function ScrambleLink({
     return (
       <a
         href={href}
-        onMouseEnter={trigger}
-        onFocus={trigger}
         onClick={handleClick}
         aria-label={ariaLabel ?? label}
-        className={`inline-block transition-all hover:underline underline-offset-4 ${className}`}
+        className={`inline-block transition-colors hover:text-[#c40b63] ${className}`}
       >
-        {display}
+        {label}
       </a>
     );
   }
@@ -51,13 +49,11 @@ export function ScrambleLink({
   return (
     <Link
       href={href}
-      onMouseEnter={trigger}
-      onFocus={trigger}
       onClick={handleClick}
       aria-label={ariaLabel ?? label}
-      className={`inline-block transition-all hover:underline underline-offset-4 ${className}`}
+      className={`inline-block transition-colors hover:text-[#c40b63] ${className}`}
     >
-      {display}
+      {label}
     </Link>
   );
 }

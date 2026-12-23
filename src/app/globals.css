@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
-  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-mono: var(--font-ibm-mono), ui-monospace, monospace;
+  /* Primary SALT Font: Helvetica Neue Condensed Bold (with Barlow Condensed web fallback) */
+  --font-display: "Helvetica Neue Condensed Bold", "HelveticaNeue-CondensedBold", var(--font-barlow-condensed), "Helvetica Neue", "Arial Narrow", sans-serif;
+  /* Secondary SALT Font: Helvetica Bold / Helvetica Neue (with Inter web fallback) */
+  --font-sans: "Helvetica Neue", Helvetica, var(--font-inter), Arial, sans-serif;
+  --font-serif: "Helvetica Neue Condensed Bold", "HelveticaNeue-CondensedBold", var(--font-barlow-condensed), "Helvetica Neue", sans-serif;
+  --font-mono: "Helvetica Neue", Helvetica, var(--font-inter), Arial, sans-serif;
 
-  /* Official SALT Logo Print Inks (sampled directly from saltworldwide.in logo) */
+  /* Official SALT Logo Print Inks */
   --color-salt-magenta: #ec1078;
   --color-salt-magenta-deep: #c40b63;
   --color-salt-cyan: #34c4f4;
@@ -14,9 +16,9 @@
   --color-salt-lime: #a0cc38;
   --color-salt-stone: #c0b498;
 
-  /* Hand-Stitched Archival Paper & Letterpress Carbon Ink Surfaces */
-  --color-paper: #f7f4ed;
-  --color-paper-stone: #ede7db;
+  /* Clean Archival Surfaces */
+  --color-paper: #f8f7f4;
+  --color-paper-stone: #efede8;
   --color-ink: #11100f;
   --color-ink-muted: #5a554e;
 
@@ -25,7 +27,7 @@
 }
 
 :root {
-  --background: #f7f4ed;
+  --background: #f8f7f4;
   --foreground: #11100f;
 }
 
@@ -60,35 +62,22 @@ body {
   overflow-x: clip;
 }
 
-/* Subtle uncoated cotton paper micro-texture */
-.paper-texture {
-  background-image: radial-gradient(rgba(17, 16, 15, 0.045) 0.75px, transparent 0);
-  background-size: 20px 20px;
+/* Enforce condensed styling on display primary font */
+.font-display {
+  font-stretch: condensed;
 }
 
-/* Hand-stitched horizontal editorial thread seam */
+/* Clean subtle divider rule */
 .stitch-rule {
   height: 1px;
   width: 100%;
-  background-image: repeating-linear-gradient(
-    to right,
-    rgba(17, 16, 15, 0.32) 0px,
-    rgba(17, 16, 15, 0.32) 8px,
-    transparent 8px,
-    transparent 15px
-  );
+  background-color: rgba(17, 16, 15, 0.14);
 }
 
 .stitch-rule-light {
   height: 1px;
   width: 100%;
-  background-image: repeating-linear-gradient(
-    to right,
-    rgba(247, 244, 237, 0.28) 0px,
-    rgba(247, 244, 237, 0.28) 8px,
-    transparent 8px,
-    transparent 15px
-  );
+  background-color: rgba(248, 247, 244, 0.16);
 }
 
 /* Accessible visually hidden utility */
@@ -110,24 +99,7 @@ body {
   outline-offset: 3px;
 }
 
-/* BlockReveal GSAP line wrapper */
-.block-line-wrapper {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-
-.block-revealer {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  will-change: transform;
-}
-
-/* Native CSS Scroll-Driven Top Progress Thread in Official S·A·L·T Spectrum */
+/* Native CSS Scroll-Driven Top Progress Bar in Official S·A·L·T Spectrum */
 .salt-scroll-progress {
   position: fixed;
   top: 0;
@@ -161,28 +133,6 @@ body {
     .salt-scroll-progress {
       animation: salt-grow-progress auto linear;
       animation-timeline: scroll(root block);
-    }
-  }
-}
-
-/* Native CSS Scroll-Driven subtle editorial plate rise */
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes salt-plate-rise {
-      from {
-        opacity: 0.82;
-        transform: translateY(22px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .scroll-entry-rise {
-      animation: salt-plate-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 32%;
     }
   }
 }
@@ -272,5 +222,5 @@ dialog.editorial-dialog[open]::backdrop {
 
 ::selection {
   background-color: #ec1078;
-  color: #f7f4ed;
+  color: #f8f7f4;
 }

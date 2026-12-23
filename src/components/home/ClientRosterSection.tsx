@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { CLIENT_SECTORS, TIER1_CLIENTS } from "@/data/saltData";
-import { BlockReveal } from "@/components/motion/BlockReveal";
 
 const DARK_CLIENT_LOGOS = TIER1_CLIENTS.map((client) => ({
   ...client,
@@ -15,55 +14,52 @@ export function ClientRosterSection() {
 
   return (
     <section
+      id="brands"
       aria-label="Brands That Found Their SALT"
-      className="relative border-y border-[#11100f]/15 bg-[#ede7db] py-20 sm:py-28 text-[#11100f]"
+      className="relative scroll-mt-[74px] border-y border-[#11100f]/12 bg-[#efede8] py-24 sm:py-32 lg:py-36 text-[#11100f]"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-        {/* Folio Header */}
-        <div className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-4 font-mono text-[11px] uppercase tracking-[0.24em] text-[#5a554e]">
-            02 / 60+ BRANDS &amp; PARTNERS
+        {/* Section Header */}
+        <div className="mb-14 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-4 text-[11px] font-bold uppercase tracking-[0.22em] text-[#5a554e]">
+            03 / 60+ BRANDS &amp; PARTNERS
           </div>
           <div className="lg:col-span-8">
-            <BlockReveal blockColor="#11100f" stagger={0.12}>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.04] tracking-[-0.035em] text-[#11100f]">
-                Brands that found their{" "}
-                <span className="font-serif italic font-normal text-[#c40b63]">
-                  SALT.
-                </span>
-              </h2>
-            </BlockReveal>
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase leading-[0.98] tracking-[-0.015em] text-[#11100f]">
+              Brands that found their{" "}
+              <span className="text-[#c40b63]">SALT.</span>
+            </h2>
           </div>
         </div>
 
-        {/* Raw Hairline 4x2 Print Ledger (Zero Boxes / Zero Gaps / Zero Rounded Corners) */}
-        <div className="grid grid-cols-2 border-t border-l border-[#11100f]/18 sm:grid-cols-4">
+        {/* Clean 4x2 Brand Logo Grid */}
+        <div className="grid grid-cols-2 border-t border-l border-[#11100f]/14 bg-[#f8f7f4] sm:grid-cols-4">
           {DARK_CLIENT_LOGOS.map((client) => (
             <div
               key={client.name}
-              className="group flex h-28 sm:h-36 items-center justify-center border-r border-b border-[#11100f]/18 px-6 transition-colors duration-300 hover:bg-[#f7f4ed]"
+              className="group flex h-32 sm:h-40 items-center justify-center border-r border-b border-[#11100f]/14 px-8 transition-colors duration-250 hover:bg-white"
             >
               <img
                 src={client.darkLogo}
                 alt={client.name}
                 loading="lazy"
-                className="max-h-10 sm:max-h-12 w-auto max-w-[150px] object-contain opacity-85 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100"
+                className="max-h-11 sm:max-h-13 w-auto max-w-[155px] object-contain opacity-90 transition-transform duration-300 group-hover:scale-105 group-hover:opacity-100"
               />
             </div>
           ))}
         </div>
 
-        {/* Unboxed Gallery Colophon Sector Directory */}
-        <div className="mt-12 pt-8">
-          <div className="flex flex-col gap-5 md:flex-row md:items-baseline md:justify-between border-b border-[#11100f]/15 pb-4">
-            <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#5a554e]">
-              ARCHIVE INDEX BY SECTOR
+        {/* Clean Sector Index Directory */}
+        <div className="mt-14 pt-6">
+          <div className="flex flex-col gap-5 md:flex-row md:items-baseline md:justify-between border-b border-[#11100f]/14 pb-5">
+            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#5a554e]">
+              BRAND DIRECTORY BY SECTOR
             </span>
 
             <div
               role="group"
               aria-label="Filter client roster by sector"
-              className="flex flex-wrap gap-x-6 gap-y-2"
+              className="flex flex-wrap gap-x-7 gap-y-2.5"
             >
               {CLIENT_SECTORS.map((item, idx) => {
                 const active = idx === activeSector;
@@ -73,9 +69,9 @@ export function ClientRosterSection() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setActiveSector(idx)}
-                    className={`relative min-h-[32px] pb-1 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors cursor-pointer ${
+                    className={`relative min-h-[32px] pb-1.5 text-[11px] font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer ${
                       active
-                        ? "font-semibold text-[#11100f]"
+                        ? "text-[#11100f]"
                         : "text-[#5a554e] hover:text-[#11100f]"
                     }`}
                   >
@@ -93,7 +89,7 @@ export function ClientRosterSection() {
             </div>
           </div>
 
-          <p className="mt-6 font-display text-lg sm:text-xl lg:text-2xl font-medium leading-relaxed tracking-[-0.02em] text-[#11100f]/88">
+          <p className="mt-7 text-lg sm:text-xl lg:text-2xl font-bold leading-relaxed tracking-[-0.01em] text-[#11100f]/88">
             {currentSector.brands.map((brand, idx) => (
               <span key={brand}>
                 <span className="hover:text-[#c40b63] transition-colors">
@@ -102,7 +98,7 @@ export function ClientRosterSection() {
                 {idx < currentSector.brands.length - 1 && (
                   <span
                     aria-hidden="true"
-                    className="mx-3 font-mono text-xs text-[#11100f]/30"
+                    className="mx-3.5 text-sm font-normal text-[#11100f]/28"
                   >
                     /
                   </span>

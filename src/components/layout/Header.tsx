@@ -4,15 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
-import { ScrambleLink } from "@/components/motion/ScrambleLink";
 import { AnimatedButton } from "@/components/motion/AnimatedButton";
 import { useBriefMix } from "@/components/context/BriefMixContext";
 
 const NAV_ITEMS = [
   { label: "ABOUT", href: "/#about", homeHash: "#about" },
   { label: "SERVICES", href: "/#services", homeHash: "#services" },
+  { label: "BRANDS", href: "/#brands", homeHash: "#brands" },
   { label: "WORK", href: "/work", homeHash: "/work" },
-  { label: "BLOG", href: "/#blog", homeHash: "#blog" },
 ];
 
 export function Header() {
@@ -20,17 +19,32 @@ export function Header() {
   const isHome = pathname === "/";
   const { selectedDisciplines } = useBriefMix();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(!isHome);
   const drawerRef = useRef<HTMLDivElement>(null);
   const linksRef = useRef<HTMLDivElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 28);
+    if (!isHome) {
+      setPastHero(true);
+      return;
+    }
+
+    const onScroll = () => {
+      const threshold = Math.max(240, window.innerHeight * 0.72);
+      setPastHero(window.scrollY > threshold);
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [isHome]);
+
+  const headerVisible = !isHome || pastHero || menuOpen;
 
   useEffect(() => {
     const drawer = drawerRef.current;
@@ -49,18 +63,18 @@ export function Header() {
         gsap.fromTo(
           drawer,
           { x: "100%", visibility: "visible" },
-          { x: "0%", duration: 0.52, ease: "power4.out" }
+          { x: "0%", duration: 0.45, ease: "power4.out" }
         );
         if (linksRef.current) {
           gsap.fromTo(
             linksRef.current.children,
-            { y: 24, opacity: 0 },
+            { y: 20, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              duration: 0.45,
-              stagger: 0.055,
-              delay: 0.16,
+              duration: 0.4,
+              stagger: 0.05,
+              delay: 0.14,
               ease: "power3.out",
             }
           );
@@ -74,7 +88,7 @@ export function Header() {
       } else {
         gsap.to(drawer, {
           x: "100%",
-          duration: 0.45,
+          duration: 0.38,
           ease: "power3.in",
           onComplete: () => {
             gsap.set(drawer, { visibility: "hidden" });
@@ -100,30 +114,47 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
+  const handleHashClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    if (href.startsWith("#")) {
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  };
+
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
+        aria-hidden={!headerVisible}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          headerVisible
+            ? "translate-y-0 opacity-100 pointer-events-auto"
+            : "-translate-y-full opacity-0 pointer-events-none"
+        } ${
           menuOpen
             ? "bg-transparent text-[#11100f] border-b border-transparent"
-            : scrolled
-              ? "bg-[#f7f4ed]/95 text-[#11100f] border-b border-[#11100f]/15 backdrop-blur-sm"
-              : "bg-[#f7f4ed] text-[#11100f] border-b border-[#11100f]/12"
+            : "bg-[#f8f7f4]/95 text-[#11100f] border-b border-[#11100f]/12 backdrop-blur-md"
         }`}
       >
         <a
           href="#main-content"
-          className="visually-hidden fixed top-4 left-4 z-[80] bg-[#11100f] px-4 py-2 font-mono text-xs uppercase tracking-widest text-[#f7f4ed]"
+          className="visually-hidden fixed top-4 left-4 z-[80] bg-[#11100f] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#f8f7f4]"
         >
           Skip to main content
         </a>
 
         <div className="mx-auto flex h-[74px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-14">
-          {/* Left: Official Black-Ink SALT Logo + Editorial Dateline */}
+          {/* Left: Official Black-Ink SALT Logo + Studio Cities */}
           <div className="flex items-center gap-5">
             <Link
               href="/"
               aria-label="SALT Worldwide Home"
+              tabIndex={headerVisible ? 0 : -1}
               onClick={() => setMenuOpen(false)}
               className="group inline-flex items-center"
             >
@@ -136,29 +167,47 @@ export function Header() {
               />
             </Link>
 
-            <span className="hidden xl:inline-block border-l border-[#11100f]/20 pl-5 font-mono text-[10px] uppercase tracking-[0.24em] text-[#5a554e]">
+            <span className="hidden xl:inline-block border-l border-[#11100f]/20 pl-5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#5a554e]">
               MUMBAI · BANGALORE · DUBAI
             </span>
           </div>
 
-          {/* Right: Raw Hairline Editorial Navigation */}
+          {/* Right: Clean Helvetica Bold Navigation */}
           <nav
             aria-label="Primary"
             className="hidden md:flex items-center gap-7 lg:gap-9"
           >
-            <ul className="flex items-center gap-6 lg:gap-8 font-mono text-[11px] tracking-[0.2em] text-[#11100f]">
+            <ul className="flex items-center gap-7 lg:gap-8 text-[12px] font-bold tracking-[0.16em] text-[#11100f]">
               {NAV_ITEMS.map((item) => {
                 const isActive =
                   item.href === "/work" && pathname.startsWith("/work");
+                const targetHref = isHome ? item.homeHash : item.href;
+                const isHash = targetHref.startsWith("#");
+
                 return (
                   <li key={item.label}>
-                    <ScrambleLink
-                      href={isHome ? item.homeHash : item.href}
-                      label={item.label}
-                      className={`py-1 ${
-                        isActive ? "text-[#c40b63] underline underline-offset-4" : ""
-                      }`}
-                    />
+                    {isHash ? (
+                      <a
+                        href={targetHref}
+                        tabIndex={headerVisible ? 0 : -1}
+                        onClick={(e) => handleHashClick(e, targetHref)}
+                        className="py-1 transition-colors hover:text-[#c40b63]"
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <Link
+                        href={targetHref}
+                        tabIndex={headerVisible ? 0 : -1}
+                        className={`py-1 transition-colors hover:text-[#c40b63] ${
+                          isActive
+                            ? "text-[#c40b63] underline underline-offset-4"
+                            : ""
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    )}
                   </li>
                 );
               })}
@@ -167,18 +216,13 @@ export function Header() {
             {selectedDisciplines.length > 0 && (
               <a
                 href="#contact"
-                onClick={(e) => {
-                  const target = document.querySelector("#contact");
-                  if (target) {
-                    e.preventDefault();
-                    target.scrollIntoView({ behavior: "smooth" });
-                  }
-                }}
+                tabIndex={headerVisible ? 0 : -1}
+                onClick={(e) => handleHashClick(e, "#contact")}
                 aria-label={`Brief mix has ${selectedDisciplines.length} verticals selected`}
-                className="hidden lg:inline-flex items-center gap-1.5 border-l border-[#11100f]/20 pl-5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#5a554e] hover:text-[#c40b63] transition-colors"
+                className="hidden lg:inline-flex items-center gap-1.5 border-l border-[#11100f]/20 pl-5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#5a554e] hover:text-[#c40b63] transition-colors"
               >
                 <span>BRIEF MIX</span>
-                <span className="font-semibold text-[#c40b63]">
+                <span className="text-[#c40b63]">
                   ({selectedDisciplines.length})
                 </span>
               </a>
@@ -187,21 +231,22 @@ export function Header() {
             <AnimatedButton
               label="LET'S TALK"
               href="#contact"
-              className="border border-[#11100f] text-[#11100f] px-6 py-2.5 font-mono text-[11px] font-medium tracking-[0.2em]"
-              hoverClassName="bg-[#11100f] text-[#f7f4ed]"
+              className="border border-[#11100f] text-[#11100f] px-6 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em]"
+              hoverClassName="bg-[#11100f] text-[#f8f7f4]"
             />
           </nav>
 
-          {/* Mobile Trigger (< 768px) — sharp architectural tab */}
+          {/* Mobile Trigger (< 768px) */}
           <button
             ref={menuBtnRef}
             type="button"
+            tabIndex={headerVisible ? 0 : -1}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation-drawer"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex min-h-[40px] items-center gap-3 border border-[#11100f] bg-[#f7f4ed] px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#11100f] cursor-pointer"
+            className="md:hidden inline-flex min-h-[40px] items-center gap-3 border border-[#11100f] bg-[#f8f7f4] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#11100f] cursor-pointer"
           >
-            <span>{menuOpen ? "CLOSE" : "INDEX"}</span>
+            <span>{menuOpen ? "CLOSE" : "MENU"}</span>
             <span
               aria-hidden="true"
               className={`h-2 w-2 transition-colors ${
@@ -212,7 +257,7 @@ export function Header() {
         </div>
       </header>
 
-      {/* Fullscreen Hand-Stitched Editorial Folio Drawer (Warm Mineral Stone #ede7db) */}
+      {/* Fullscreen Mobile Drawer */}
       <div
         id="mobile-navigation-drawer"
         ref={drawerRef}
@@ -220,17 +265,29 @@ export function Header() {
         aria-modal="true"
         aria-label="Mobile Navigation"
         style={{ transform: "translateX(100%)", visibility: "hidden" }}
-        className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#ede7db] px-6 pt-24 pb-8 text-[#11100f] md:hidden"
+        className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#efede8] px-6 pt-24 pb-8 text-[#11100f] md:hidden"
       >
         <nav aria-label="Mobile Primary">
           <div className="stitch-rule mb-4" aria-hidden="true" />
           <div ref={linksRef} className="flex flex-col">
             {[
               { label: "HOME", href: "/", color: "#c40b63" },
-              { label: "ABOUT", href: isHome ? "#about" : "/#about", color: "#007fa8" },
-              { label: "SERVICES", href: isHome ? "#services" : "/#services", color: "#b36b00" },
-              { label: "WORK", href: "/work", color: "#5a7a14" },
-              { label: "BLOG", href: isHome ? "#blog" : "/#blog", color: "#11100f" },
+              {
+                label: "ABOUT",
+                href: isHome ? "#about" : "/#about",
+                color: "#007fa8",
+              },
+              {
+                label: "SERVICES",
+                href: isHome ? "#services" : "/#services",
+                color: "#b36b00",
+              },
+              {
+                label: "BRANDS",
+                href: isHome ? "#brands" : "/#brands",
+                color: "#5a7a14",
+              },
+              { label: "WORK", href: "/work", color: "#11100f" },
               { label: "LET'S TALK", href: "#contact", color: "#c40b63" },
             ].map((item, idx) => (
               <Link
@@ -244,19 +301,19 @@ export function Header() {
                       e.preventDefault();
                       setTimeout(
                         () => target.scrollIntoView({ behavior: "smooth" }),
-                        280
+                        260
                       );
                     }
                   }
                 }}
-                className="group flex items-baseline justify-between border-b border-[#11100f]/18 py-4"
+                className="group flex items-baseline justify-between border-b border-[#11100f]/15 py-4"
               >
-                <span className="font-serif italic text-4xl text-[#11100f] transition-transform duration-300 group-hover:translate-x-2">
+                <span className="font-display text-4xl font-bold uppercase tracking-[-0.01em] text-[#11100f] transition-transform duration-300 group-hover:translate-x-2">
                   {item.label}
                 </span>
                 <span
                   style={{ color: item.color }}
-                  className="font-mono text-xs tracking-[0.2em]"
+                  className="text-xs font-bold tracking-[0.2em]"
                 >
                   0{idx + 1}
                 </span>
@@ -265,14 +322,14 @@ export function Header() {
           </div>
         </nav>
 
-        <div className="mt-8 border-t border-[#11100f]/20 pt-5 font-mono text-[11px] uppercase tracking-[0.18em]">
+        <div className="mt-8 border-t border-[#11100f]/18 pt-5 text-[11px] font-bold uppercase tracking-[0.16em]">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="font-semibold text-[#11100f]">SALT WORLDWIDE</p>
-              <p className="mt-1 text-[10px] text-[#5a554e]">
+              <p className="text-[#11100f]">SALT WORLDWIDE</p>
+              <p className="mt-1 text-[10px] font-medium text-[#5a554e]">
                 MUMBAI · BANGALORE · DUBAI
               </p>
-              <p className="mt-0.5 text-[10px] text-[#5a554e]">
+              <p className="mt-0.5 text-[10px] font-medium text-[#5a554e]">
                 hello@saltworldwide.com
               </p>
             </div>
