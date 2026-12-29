@@ -20,9 +20,7 @@ interface BriefMixContextValue {
 const BriefMixContext = createContext<BriefMixContextValue | null>(null);
 
 export function BriefMixProvider({ children }: { children: ReactNode }) {
-  const [selectedDisciplines, setSelectedDisciplines] = useState<string[]>([
-    "Brand Strategy",
-  ]);
+  const [selectedDisciplines, setSelectedDisciplines] = useState<string[]>([]);
   const [briefNote, setBriefNote] = useState("");
 
   const toggleDiscipline = useCallback((title: string) => {
@@ -43,7 +41,10 @@ export function BriefMixProvider({ children }: { children: ReactNode }) {
       }
       const target = document.querySelector("#contact");
       if (target) {
-        target.scrollIntoView({ behavior: "smooth" });
+        const reduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+        target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
       }
     },
     []

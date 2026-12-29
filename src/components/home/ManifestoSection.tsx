@@ -2,6 +2,10 @@
 
 import { FOUNDER_QUOTE } from "@/data/saltData";
 import { AnimatedButton } from "@/components/motion/AnimatedButton";
+import {
+  Reveal,
+  SubtleParallaxImage,
+} from "@/components/motion/EditorialReveal";
 
 export function ManifestoSection() {
   return (
@@ -11,14 +15,17 @@ export function ManifestoSection() {
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
         {/* Section Header */}
-        <div className="mb-10 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.22em] text-[#5a554e]">
+        <Reveal className="mb-10 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.22em] text-[#5a554e]">
           <span>01 / WHO WE ARE</span>
           <span className="hidden sm:inline">#NOTWITHOUTUS</span>
-        </div>
+        </Reveal>
         <div className="stitch-rule mb-16 sm:mb-20" aria-hidden="true" />
 
         {/* Founder Pull-Quote */}
-        <div className="mb-20 lg:mb-28 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <Reveal
+          delay={0.05}
+          className="mb-20 lg:mb-28 grid grid-cols-1 gap-6 lg:grid-cols-12"
+        >
           <div className="lg:col-span-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#c40b63]">
             PHILOSOPHY
           </div>
@@ -36,12 +43,12 @@ export function ManifestoSection() {
               — {FOUNDER_QUOTE.author} · {FOUNDER_QUOTE.role}
             </footer>
           </blockquote>
-        </div>
+        </Reveal>
 
         {/* Clean Two-Column Spread */}
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-start lg:gap-16">
           {/* Sticky Editorial Copy Column */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
+          <Reveal className="lg:col-span-5 lg:sticky lg:top-28">
             <h2 className="font-display text-[clamp(2.6rem,5.2vw,4.5rem)] font-bold uppercase leading-[0.94] tracking-[-0.015em] text-[#11100f]">
               The right <span className="text-[#c40b63]">mix</span> can change
               everything.
@@ -64,8 +71,8 @@ export function ManifestoSection() {
 
             <div className="mt-10 flex flex-wrap items-center gap-6">
               <AnimatedButton
-                label="EXPLORE WORK"
-                href="/work"
+                label="EXPLORE BRANDS"
+                href="#brands"
                 className="border border-[#11100f] text-[#11100f] px-8 py-3.5 text-xs font-bold uppercase tracking-[0.18em]"
                 hoverClassName="bg-[#11100f] text-[#f8f7f4]"
               />
@@ -73,58 +80,61 @@ export function ManifestoSection() {
                 #NOTWITHOUTUS
               </span>
             </div>
-          </div>
+          </Reveal>
 
-          {/* Right: Clean Uncluttered Photography Stack */}
+          {/* Right: Editorial Photography Stack with Subtle Motion */}
           <div className="lg:col-span-7 space-y-10">
-            <figure>
-              <div className="relative overflow-hidden bg-[#11100f]">
-                <img
+            <Reveal delay={0.06}>
+              <figure className="group">
+                <SubtleParallaxImage
                   src="/images/creds/ooh-airport.jpg"
                   alt="Large-format illuminated Airport OOH corridor brand takeover"
-                  className="aspect-[16/10] w-full object-cover"
+                  aspectClassName="aspect-[16/10]"
+                  range={18}
                 />
-              </div>
-              <figcaption className="mt-3.5 flex items-center justify-between border-b border-[#11100f]/14 pb-3.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#5a554e]">
-                <span>Airport OOH — Transit Takeover</span>
-                <span className="text-[#11100f]">Out-of-Home Media</span>
-              </figcaption>
-            </figure>
+                <figcaption className="mt-3.5 flex items-center justify-between border-b border-[#11100f]/14 pb-3.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#5a554e] transition-colors duration-300 group-hover:border-[#ec1078]/60">
+                  <span>Airport OOH — Transit Takeover</span>
+                  <span className="text-[#11100f]">Out-of-Home Media</span>
+                </figcaption>
+              </figure>
+            </Reveal>
 
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-              <figure>
-                <div className="overflow-hidden bg-[#11100f]">
-                  <img
+              <Reveal delay={0.08}>
+                <figure className="group">
+                  <SubtleParallaxImage
                     src="/images/collage-team.jpg"
                     alt="SALT creative strategists and designers collaborating in the studio"
-                    className="aspect-[4/3] w-full object-cover"
+                    aspectClassName="aspect-[4/3]"
+                    range={14}
                   />
-                </div>
-                <figcaption className="mt-3.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.14em] text-[#5a554e]">
-                  <span>Mumbai Studio</span>
-                  <span>MUM · BLR · DXB</span>
-                </figcaption>
-              </figure>
+                  <figcaption className="mt-3.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.14em] text-[#5a554e] transition-colors duration-300 group-hover:text-[#11100f]">
+                    <span>Mumbai Studio</span>
+                    <span>MUM · BLR · DXB</span>
+                  </figcaption>
+                </figure>
+              </Reveal>
 
-              <figure>
-                <div className="overflow-hidden bg-[#11100f]">
-                  <img
+              <Reveal delay={0.14}>
+                <figure className="group">
+                  <SubtleParallaxImage
                     src="/images/creds/surabhi-display.jpg"
                     alt="Surabhi flagship retail display and omnichannel campaign rollout"
-                    className="aspect-[4/3] w-full object-cover"
+                    aspectClassName="aspect-[4/3]"
+                    range={14}
                   />
-                </div>
-                <figcaption className="mt-3.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.14em] text-[#5a554e]">
-                  <span>Surabhi — Retail</span>
-                  <span>Brand Experience</span>
-                </figcaption>
-              </figure>
+                  <figcaption className="mt-3.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.14em] text-[#5a554e] transition-colors duration-300 group-hover:text-[#11100f]">
+                    <span>Surabhi — Retail</span>
+                    <span>Brand Experience</span>
+                  </figcaption>
+                </figure>
+              </Reveal>
             </div>
           </div>
         </div>
 
-        {/* Clean Thesis Band (No BlockReveal Animation) */}
-        <div className="mt-24 lg:mt-32 pt-12 lg:pt-16">
+        {/* Clean Thesis Band */}
+        <Reveal className="mt-24 lg:mt-32 pt-12 lg:pt-16">
           <div className="stitch-rule mb-12" aria-hidden="true" />
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-3 text-xs font-bold uppercase tracking-[0.2em] text-[#5a554e]">
@@ -143,7 +153,7 @@ export function ManifestoSection() {
               </p>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

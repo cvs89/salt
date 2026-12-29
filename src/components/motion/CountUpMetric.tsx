@@ -1,14 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useInView } from "motion/react";
+import { useInView, useReducedMotion } from "motion/react";
 
 interface CountUpMetricProps {
   value: number;
   prefix?: string;
   suffix: string;
   decimals?: number;
-  color: string;
+  color?: string;
+  suffixColor?: string;
+  className?: string;
 }
 
 export function CountUpMetric({
@@ -17,22 +19,32 @@ export function CountUpMetric({
   suffix,
   decimals = 0,
   color,
+  suffixColor,
+  className = "font-display text-6xl sm:text-7xl lg:text-[5.5rem] font-bold tracking-[-0.04em] leading-none tabular-nums",
 }: CountUpMetricProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-15%" });
-  const [current, setCurrent] = useState(0);
+  const inView = useInView(ref, { once: true, amount: "some" });
+  const prefersReducedMotion = useReducedMotion();
+  const [current, setCurrent] = useState<number>(value);
+  const hasAnimatedRef = useRef(false);
 
   useEffect(() => {
-    if (!inView) return;
+    if (!inView || hasAnimatedRef.current) return;
+    hasAnimatedRef.current = true;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      prefersReducedMotion ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       setCurrent(value);
       return;
     }
 
-    const duration = 1100;
+    const duration = 1150;
     const startTime = performance.now();
     let frameId = 0;
+
+    setCurrent(0);
 
     const tick = (now: number) => {
       const progress = Math.min(1, (now - startTime) / duration);
@@ -48,17 +60,26 @@ export function CountUpMetric({
 
     frameId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frameId);
-  }, [inView, value]);
+  }, [inView, prefersReducedMotion, value]);
+
+  const formattedFinal = `${prefix}${value.toFixed(decimals)}${suffix}`;
 
   return (
     <span
       ref={ref}
-      style={{ color }}
-      className="font-display text-6xl sm:text-7xl lg:text-[5.5rem] font-bold tracking-[-0.04em] leading-none tabular-nums"
+      style={color ? { color } : undefined}
+      className={className}
     >
-      {prefix}
-      {current.toFixed(decimals)}
-      {suffix}
+      <span className="sr-only">{formattedFinal}</span>
+      <span aria-hidden="true">
+        {prefix}
+        {current.toFixed(decimals)}
+        {suffixColor ? (
+          <span style={{ color: suffixColor }}>{suffix}</span>
+        ) : (
+          suffix
+        )}
+      </span>
     </span>
   );
 }

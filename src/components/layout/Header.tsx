@@ -11,7 +11,6 @@ const NAV_ITEMS = [
   { label: "ABOUT", href: "/#about", homeHash: "#about" },
   { label: "SERVICES", href: "/#services", homeHash: "#services" },
   { label: "BRANDS", href: "/#brands", homeHash: "#brands" },
-  { label: "WORK", href: "/work", homeHash: "/work" },
 ];
 
 export function Header() {
@@ -122,7 +121,10 @@ export function Header() {
       const target = document.querySelector(href);
       if (target) {
         e.preventDefault();
-        target.scrollIntoView({ behavior: "smooth" });
+        const reduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+        target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
       }
     }
   };
@@ -179,10 +181,10 @@ export function Header() {
           >
             <ul className="flex items-center gap-7 lg:gap-8 text-[12px] font-bold tracking-[0.16em] text-[#11100f]">
               {NAV_ITEMS.map((item) => {
-                const isActive =
-                  item.href === "/work" && pathname.startsWith("/work");
                 const targetHref = isHome ? item.homeHash : item.href;
                 const isHash = targetHref.startsWith("#");
+                const navLinkClasses =
+                  "group relative py-1 transition-colors hover:text-[#c40b63] focus-visible:text-[#c40b63]";
 
                 return (
                   <li key={item.label}>
@@ -191,21 +193,25 @@ export function Header() {
                         href={targetHref}
                         tabIndex={headerVisible ? 0 : -1}
                         onClick={(e) => handleHashClick(e, targetHref)}
-                        className="py-1 transition-colors hover:text-[#c40b63]"
+                        className={navLinkClasses}
                       >
-                        {item.label}
+                        <span>{item.label}</span>
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-left scale-x-0 bg-[#ec1078] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                        />
                       </a>
                     ) : (
                       <Link
                         href={targetHref}
                         tabIndex={headerVisible ? 0 : -1}
-                        className={`py-1 transition-colors hover:text-[#c40b63] ${
-                          isActive
-                            ? "text-[#c40b63] underline underline-offset-4"
-                            : ""
-                        }`}
+                        className={navLinkClasses}
                       >
-                        {item.label}
+                        <span>{item.label}</span>
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-left scale-x-0 bg-[#ec1078] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                        />
                       </Link>
                     )}
                   </li>
@@ -231,6 +237,7 @@ export function Header() {
             <AnimatedButton
               label="LET'S TALK"
               href="#contact"
+              tabIndex={headerVisible ? 0 : -1}
               className="border border-[#11100f] text-[#11100f] px-6 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em]"
               hoverClassName="bg-[#11100f] text-[#f8f7f4]"
             />
@@ -244,7 +251,7 @@ export function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation-drawer"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex min-h-[40px] items-center gap-3 border border-[#11100f] bg-[#f8f7f4] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#11100f] cursor-pointer"
+            className="md:hidden inline-flex min-h-[40px] items-center gap-3 border border-[#11100f] bg-[#f8f7f4] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#11100f] transition-colors active:scale-[0.98] cursor-pointer"
           >
             <span>{menuOpen ? "CLOSE" : "MENU"}</span>
             <span
@@ -287,7 +294,6 @@ export function Header() {
                 href: isHome ? "#brands" : "/#brands",
                 color: "#5a7a14",
               },
-              { label: "WORK", href: "/work", color: "#11100f" },
               { label: "LET'S TALK", href: "#contact", color: "#c40b63" },
             ].map((item, idx) => (
               <Link
@@ -299,9 +305,15 @@ export function Header() {
                     const target = document.querySelector(item.href);
                     if (target) {
                       e.preventDefault();
+                      const reduced = window.matchMedia(
+                        "(prefers-reduced-motion: reduce)"
+                      ).matches;
                       setTimeout(
-                        () => target.scrollIntoView({ behavior: "smooth" }),
-                        260
+                        () =>
+                          target.scrollIntoView({
+                            behavior: reduced ? "auto" : "smooth",
+                          }),
+                        reduced ? 0 : 260
                       );
                     }
                   }

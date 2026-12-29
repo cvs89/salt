@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import { WorkArchiveClient } from "@/components/work/WorkArchiveClient";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "Work Archive",
-  description:
-    "Explore selected brand transformations, out-of-home takeovers, and culture-led campaigns crafted by SALT Worldwide.",
+  title: "Brands & Partners",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function WorkPage() {
-  return <WorkArchiveClient />;
+  redirect("/#brands");
 }

@@ -1,17 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Check, Minus, Plus } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Check, Minus, Plus } from "lucide-react";
 import { SERVICES, ServiceItem } from "@/data/saltData";
 import { AnimatedButton } from "@/components/motion/AnimatedButton";
+import { Reveal } from "@/components/motion/EditorialReveal";
 import { useBriefMix } from "@/components/context/BriefMixContext";
 
 interface ServiceRowProps {
   service: ServiceItem;
   isOpen: boolean;
   isInMix: boolean;
+  prefersReducedMotion: boolean;
   onToggle: () => void;
   onToggleMix: () => void;
   onDiscuss: () => void;
@@ -21,6 +22,7 @@ function ServiceRow({
   service,
   isOpen,
   isInMix,
+  prefersReducedMotion,
   onToggle,
   onToggleMix,
   onDiscuss,
@@ -31,7 +33,9 @@ function ServiceRow({
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 bg-[#11100f] transition-opacity duration-300 ${
-          isOpen ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+          isOpen
+            ? "opacity-100"
+            : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
         }`}
       />
 
@@ -48,16 +52,20 @@ function ServiceRow({
               color: isOpen ? service.accentColor : undefined,
             }}
             className={`text-xs sm:text-sm font-bold tracking-[0.2em] transition-colors duration-300 ${
-              isOpen ? "" : "text-[#5a554e] group-hover:text-[#c0b498]"
+              isOpen
+                ? ""
+                : "text-[#5a554e] group-hover:text-[#c0b498] group-focus-within:text-[#c0b498]"
             }`}
           >
             {service.index}
           </span>
 
           <h3
-            className={`font-display text-3xl sm:text-5xl lg:text-[4.25rem] font-bold uppercase leading-none tracking-[-0.01em] transition-colors duration-300 group-hover:text-[#f8f7f4] ${
-              isOpen ? "text-[#f8f7f4]" : "text-[#11100f]"
-            }`}
+            className={`font-display text-3xl sm:text-5xl lg:text-[4.25rem] font-bold uppercase leading-none tracking-[-0.01em] transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#f8f7f4] group-focus-within:text-[#f8f7f4] ${
+              prefersReducedMotion
+                ? ""
+                : "group-hover:translate-x-1.5 group-focus-within:translate-x-1.5"
+            } ${isOpen ? "text-[#f8f7f4]" : "text-[#11100f]"}`}
           >
             {service.title}
           </h3>
@@ -68,7 +76,7 @@ function ServiceRow({
             className={`hidden md:inline-block max-w-xs text-right text-[11px] font-bold uppercase tracking-[0.14em] transition-colors duration-300 ${
               isOpen
                 ? "text-[#f8f7f4]/75"
-                : "text-[#5a554e] group-hover:text-[#f8f7f4]/80"
+                : "text-[#5a554e] group-hover:text-[#f8f7f4]/80 group-focus-within:text-[#f8f7f4]/80"
             }`}
           >
             {service.tagline}
@@ -85,31 +93,42 @@ function ServiceRow({
                   }
                 : undefined
             }
-            className={`flex h-10 w-10 items-center justify-center border transition-colors duration-300 ${
+            className={`flex h-10 w-10 items-center justify-center border transition-[color,background-color,border-color,transform] duration-300 ${
               isOpen
                 ? ""
-                : "border-[#11100f]/28 text-[#11100f] group-hover:border-[#f8f7f4]/50 group-hover:text-[#f8f7f4]"
+                : "border-[#11100f]/28 text-[#11100f] group-hover:border-[#f8f7f4]/50 group-hover:text-[#f8f7f4] group-focus-within:border-[#f8f7f4]/50 group-focus-within:text-[#f8f7f4]"
             }`}
           >
             {isOpen ? (
               <Minus className="h-4 w-4" />
             ) : (
-              <Plus className="h-4 w-4" />
+              <Plus className="h-4 w-4 transition-transform duration-300 group-hover:rotate-90" />
             )}
           </span>
         </div>
       </button>
 
-      {/* Clean Unobstructed Expanded Panel (No Floating Image Overlap) */}
+      {/* Clean Unobstructed Expanded Panel */}
       <AnimatePresence initial={false}>
         {isOpen && (
           <motion.div
             id={`service-panel-${service.id}`}
             key="content"
-            initial={{ height: 0, opacity: 0 }}
+            initial={
+              prefersReducedMotion
+                ? { opacity: 1, height: "auto" }
+                : { height: 0, opacity: 0 }
+            }
             animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            exit={
+              prefersReducedMotion
+                ? { opacity: 0, height: 0 }
+                : { height: 0, opacity: 0 }
+            }
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.35,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="relative z-10 overflow-hidden"
           >
             <div className="grid grid-cols-1 gap-10 px-5 pb-12 pt-3 text-[#f8f7f4] sm:px-8 lg:grid-cols-12 lg:px-14 lg:pb-14">
@@ -141,7 +160,7 @@ function ServiceRow({
                           }
                         : undefined
                     }
-                    className={`inline-flex min-h-[42px] items-center gap-2 border px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer ${
+                    className={`inline-flex min-h-[42px] items-center gap-2 border px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] transition-[color,border-color,transform] duration-200 active:scale-[0.98] cursor-pointer ${
                       isInMix
                         ? ""
                         : "border-[#f8f7f4]/25 text-[#f8f7f4]/80 hover:border-[#f8f7f4]"
@@ -186,21 +205,6 @@ function ServiceRow({
                     ))}
                   </ul>
                 </div>
-
-                {service.featuredCaseSlug && (
-                  <div className="border-t border-[#f8f7f4]/15 pt-5">
-                    <Link
-                      href={`/work/${service.featuredCaseSlug}`}
-                      className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#c0b498] hover:text-[#f8f7f4] transition-colors"
-                    >
-                      <span>SEE REAL PROOF CASE STUDY</span>
-                      <ArrowUpRight
-                        className="h-3.5 w-3.5"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </div>
-                )}
               </div>
             </div>
           </motion.div>
@@ -212,6 +216,7 @@ function ServiceRow({
 
 export function ServicesSection() {
   const [openId, setOpenId] = useState<string | null>("brand-strategy");
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const { selectedDisciplines, toggleDiscipline, addDisciplineAndScroll } =
     useBriefMix();
 
@@ -221,7 +226,7 @@ export function ServicesSection() {
       className="relative scroll-mt-[74px] border-t border-[#11100f]/12 bg-[#f8f7f4] py-24 sm:py-32 lg:py-36 text-[#11100f]"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-        <div className="mb-14 grid grid-cols-1 gap-6 pb-4 lg:grid-cols-12 lg:items-end">
+        <Reveal className="mb-14 grid grid-cols-1 gap-6 pb-4 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-4 text-[11px] font-bold uppercase tracking-[0.22em] text-[#5a554e]">
             02 / 8 OFFICIAL VERTICALS
           </div>
@@ -231,17 +236,21 @@ export function ServicesSection() {
               <span className="text-[#c40b63]">one seamless engine.</span>
             </h2>
           </div>
-        </div>
+        </Reveal>
       </div>
 
       {/* Clean Full-Width Expandable Verticals List */}
-      <div className="mx-auto max-w-[1440px] border-t border-[#11100f]/14">
+      <Reveal
+        delay={0.08}
+        className="mx-auto max-w-[1440px] border-t border-[#11100f]/14"
+      >
         {SERVICES.map((service) => (
           <ServiceRow
             key={service.id}
             service={service}
             isOpen={openId === service.id}
             isInMix={selectedDisciplines.includes(service.title)}
+            prefersReducedMotion={prefersReducedMotion}
             onToggle={() =>
               setOpenId((prev) => (prev === service.id ? null : service.id))
             }
@@ -254,7 +263,7 @@ export function ServicesSection() {
             }
           />
         ))}
-      </div>
+      </Reveal>
     </section>
   );
 }

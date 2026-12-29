@@ -1,32 +1,78 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, Copy } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Check, ChevronDown, Copy, X } from "lucide-react";
 import { OFFICES, SERVICES } from "@/data/saltData";
 import { AnimatedButton } from "@/components/motion/AnimatedButton";
+import { Reveal } from "@/components/motion/EditorialReveal";
 import { useBriefMix } from "@/components/context/BriefMixContext";
+
+const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Footer() {
   const {
     selectedDisciplines,
     briefNote,
     toggleDiscipline,
-    setBriefNote,
+    clearMix,
   } = useBriefMix();
+  const prefersReducedMotion = useReducedMotion();
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<"idle" | "submitted">("idle");
+  const [status, setStatus] = useState<"idle" | "preview">("idle");
+  const [previewSummary, setPreviewSummary] = useState("");
   const [copied, setCopied] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (briefNote) {
       setMessage((prev) => (prev ? prev : briefNote));
+      setStatus("idle");
     }
   }, [briefNote]);
+
+  useEffect(() => {
+    if (selectedDisciplines.length > 0) {
+      setStatus("idle");
+    }
+  }, [selectedDisciplines]);
+
+  useEffect(() => {
+    if (!servicesOpen) return;
+
+    const handleOutsideClick = (event: MouseEvent | TouchEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setServicesOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setServicesOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("touchstart", handleOutsideClick);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("touchstart", handleOutsideClick);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [servicesOpen]);
 
   const handleCopyEmail = async () => {
     try {
@@ -41,13 +87,29 @@ export function Footer() {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!firstName.trim() || !email.trim()) return;
-    setStatus("submitted");
+
+    const serviceList =
+      selectedDisciplines.length > 0
+        ? ` (${selectedDisciplines.join(", ")})`
+        : "";
+    setPreviewSummary(` for ${firstName.trim()}${serviceList}`);
+    setStatus("preview");
+    setServicesOpen(false);
     setFirstName("");
     setLastName("");
     setEmail("");
     setMessage("");
-    setBriefNote("");
+    clearMix();
   };
+
+  const selectedSummaryText =
+    selectedDisciplines.length === 0
+      ? "Select services..."
+      : selectedDisciplines.length <= 2
+        ? selectedDisciplines.join(", ")
+        : `${selectedDisciplines.slice(0, 2).join(", ")} +${
+            selectedDisciplines.length - 2
+          } more`;
 
   return (
     <footer
@@ -58,7 +120,7 @@ export function Footer() {
         {/* Cleanly Aligned 2-Column Contact & Brief Layout */}
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-stretch lg:gap-14">
           {/* Left Column: Heading, Intro & Contact Details */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-10">
+          <Reveal className="lg:col-span-5 flex flex-col justify-between gap-10">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#ec1078]">
                 START A CONVERSATION
@@ -80,9 +142,12 @@ export function Footer() {
                   className="inline-flex min-h-[38px] items-center gap-2 border-b border-[#c0b498]/50 pb-1 text-xs font-bold tracking-[0.12em] text-[#c0b498] transition-colors hover:border-[#ec1078] hover:text-[#f8f7f4] cursor-pointer"
                 >
                   {copied ? (
-                    <Check className="h-3.5 w-3.5 text-[#a0cc38]" />
+                    <Check
+                      className="h-3.5 w-3.5 text-[#a0cc38]"
+                      aria-hidden="true"
+                    />
                   ) : (
-                    <Copy className="h-3.5 w-3.5" />
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                   )}
                   <span>
                     {copied
@@ -140,46 +205,14 @@ export function Footer() {
                 </div>
               </dl>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Brief Form Aligned at Exact Top Baseline */}
-          <div className="lg:col-span-7 lg:border-l lg:border-[#f8f7f4]/15 lg:pl-14">
+          <Reveal
+            delay={0.08}
+            className="lg:col-span-7 lg:border-l lg:border-[#f8f7f4]/15 lg:pl-14"
+          >
             <form onSubmit={handleSubmit} className="space-y-7">
-              <fieldset>
-                <legend className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#c0b498]">
-                  VERTICALS IN YOUR MIX
-                </legend>
-                <div className="mt-4 flex flex-wrap gap-2.5">
-                  {SERVICES.map((service) => {
-                    const active = selectedDisciplines.includes(service.title);
-                    return (
-                      <button
-                        key={service.id}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => toggleDiscipline(service.title)}
-                        style={
-                          active
-                            ? {
-                                backgroundColor: service.accentColor,
-                                borderColor: service.accentColor,
-                                color: service.accentInk,
-                              }
-                            : undefined
-                        }
-                        className={`min-h-[36px] border px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer ${
-                          active
-                            ? ""
-                            : "border-[#f8f7f4]/24 text-[#f8f7f4]/75 hover:border-[#f8f7f4]/70 hover:text-[#f8f7f4]"
-                        }`}
-                      >
-                        {service.shortTitle}
-                      </button>
-                    );
-                  })}
-                </div>
-              </fieldset>
-
               <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
                 <div>
                   <label
@@ -197,7 +230,7 @@ export function Footer() {
                     value={firstName}
                     onChange={(e) => {
                       setFirstName(e.target.value);
-                      if (status === "submitted") setStatus("idle");
+                      if (status === "preview") setStatus("idle");
                     }}
                     className="mt-2 w-full border-b border-[#f8f7f4]/30 bg-transparent py-2.5 text-base text-[#f8f7f4] transition-colors focus:border-[#ec1078] focus:outline-none"
                   />
@@ -237,10 +270,212 @@ export function Footer() {
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value);
-                    if (status === "submitted") setStatus("idle");
+                    if (status === "preview") setStatus("idle");
                   }}
                   className="mt-2 w-full border-b border-[#f8f7f4]/30 bg-transparent py-2.5 text-base text-[#f8f7f4] transition-colors focus:border-[#ec1078] focus:outline-none"
                 />
+              </div>
+
+              {/* Separate Labelled Accessible Multi-Select Dropdown / Checkbox Field */}
+              <div ref={dropdownRef} className="relative">
+                <label
+                  id="contact-services-label"
+                  htmlFor="contact-services-trigger"
+                  className="block text-[11px] font-bold uppercase tracking-[0.2em] text-[#c0b498]"
+                >
+                  Services Interested In
+                </label>
+
+                <button
+                  ref={triggerRef}
+                  id="contact-services-trigger"
+                  type="button"
+                  aria-expanded={servicesOpen}
+                  aria-controls="contact-services-panel"
+                  aria-labelledby="contact-services-label contact-services-trigger"
+                  title={
+                    selectedDisciplines.length > 0
+                      ? selectedDisciplines.join(", ")
+                      : "Select services"
+                  }
+                  onClick={() => {
+                    setServicesOpen((prev) => !prev);
+                    if (status === "preview") setStatus("idle");
+                  }}
+                  className={`mt-2 flex min-h-[46px] w-full items-center justify-between gap-4 border-b bg-transparent py-2.5 text-left text-base transition-colors cursor-pointer ${
+                    servicesOpen
+                      ? "border-[#ec1078]"
+                      : "border-[#f8f7f4]/30 hover:border-[#f8f7f4]/65"
+                  }`}
+                >
+                  <span
+                    className={`truncate ${
+                      selectedDisciplines.length === 0
+                        ? "text-[#f8f7f4]/45"
+                        : "text-[#f8f7f4]"
+                    }`}
+                  >
+                    {selectedSummaryText}
+                  </span>
+
+                  <span className="flex shrink-0 items-center gap-3">
+                    {selectedDisciplines.length > 0 && (
+                      <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#ec1078]">
+                        {selectedDisciplines.length} selected
+                      </span>
+                    )}
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={`h-4 w-4 text-[#c0b498] transition-transform duration-200 ${
+                        servicesOpen ? "rotate-180 text-[#ec1078]" : ""
+                      }`}
+                    />
+                  </span>
+                </button>
+
+                {/* Compact Selected Summary Readout When Closed */}
+                {!servicesOpen && selectedDisciplines.length > 0 && (
+                  <div className="mt-2.5 flex items-start justify-between gap-4 text-xs text-[#f8f7f4]/70">
+                    <p className="leading-relaxed">
+                      <span className="font-bold uppercase tracking-[0.14em] text-[#c0b498]">
+                        Selected:{" "}
+                      </span>
+                      {selectedDisciplines.join(" · ")}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        clearMix();
+                      }}
+                      className="inline-flex shrink-0 items-center gap-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#c0b498] transition-colors hover:text-[#ec1078] cursor-pointer"
+                    >
+                      <X className="h-3 w-3" aria-hidden="true" />
+                      <span>Clear</span>
+                    </button>
+                  </div>
+                )}
+
+                {/* Accessible Checkbox Dropdown Panel */}
+                <AnimatePresence>
+                  {servicesOpen && (
+                    <motion.div
+                      id="contact-services-panel"
+                      role="group"
+                      aria-labelledby="contact-services-label"
+                      data-lenis-prevent
+                      initial={
+                        prefersReducedMotion
+                          ? { opacity: 1 }
+                          : { opacity: 0, y: -6 }
+                      }
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={
+                        prefersReducedMotion
+                          ? { opacity: 0 }
+                          : { opacity: 0, y: -6 }
+                      }
+                      transition={{
+                        duration: prefersReducedMotion ? 0 : 0.2,
+                        ease: EDITORIAL_EASE,
+                      }}
+                      className="absolute left-0 right-0 top-full z-30 mt-2 border border-[#f8f7f4]/22 bg-[#191715] shadow-2xl"
+                    >
+                      <div className="max-h-72 overflow-y-auto divide-y divide-[#f8f7f4]/10 p-1.5">
+                        {SERVICES.map((service) => {
+                          const checked = selectedDisciplines.includes(
+                            service.title
+                          );
+                          const checkboxId = `contact-service-option-${service.id}`;
+
+                          return (
+                            <label
+                              key={service.id}
+                              htmlFor={checkboxId}
+                              className={`flex min-h-[44px] items-center justify-between gap-3 px-3 py-2.5 transition-colors cursor-pointer ${
+                                checked
+                                  ? "bg-[#f8f7f4]/[0.08] text-[#f8f7f4]"
+                                  : "text-[#f8f7f4]/80 hover:bg-[#f8f7f4]/[0.04] hover:text-[#f8f7f4]"
+                              }`}
+                            >
+                              <span className="flex items-center gap-3">
+                                <input
+                                  id={checkboxId}
+                                  name="servicesInterestedIn"
+                                  type="checkbox"
+                                  value={service.title}
+                                  checked={checked}
+                                  onChange={() => {
+                                    toggleDiscipline(service.title);
+                                    if (status === "preview") setStatus("idle");
+                                  }}
+                                  className="peer sr-only"
+                                />
+                                <span
+                                  aria-hidden="true"
+                                  style={
+                                    checked
+                                      ? {
+                                          backgroundColor: service.accentColor,
+                                          borderColor: service.accentColor,
+                                          color: service.accentInk,
+                                        }
+                                      : undefined
+                                  }
+                                  className={`flex h-4 w-4 shrink-0 items-center justify-center border transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#ec1078] ${
+                                    checked
+                                      ? ""
+                                      : "border-[#f8f7f4]/35 bg-transparent"
+                                  }`}
+                                >
+                                  {checked && (
+                                    <Check className="h-3 w-3 stroke-[3]" />
+                                  )}
+                                </span>
+                                <span className="text-[10px] font-bold tracking-[0.18em] text-[#c0b498]/80">
+                                  {service.index}
+                                </span>
+                                <span className="text-sm font-bold tracking-[0.02em]">
+                                  {service.title}
+                                </span>
+                              </span>
+
+                              <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-[0.14em] text-[#f8f7f4]/45">
+                                {service.shortTitle}
+                              </span>
+                            </label>
+                          );
+                        })}
+                      </div>
+
+                      <div className="flex items-center justify-between border-t border-[#f8f7f4]/14 bg-[#141210] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.18em]">
+                        <span className="text-[#c0b498]">
+                          {selectedDisciplines.length} of {SERVICES.length}{" "}
+                          selected
+                        </span>
+                        <div className="flex items-center gap-4">
+                          <button
+                            type="button"
+                            disabled={selectedDisciplines.length === 0}
+                            onClick={() => clearMix()}
+                            className="text-[#f8f7f4]/70 transition-colors hover:text-[#ec1078] disabled:opacity-35 cursor-pointer disabled:cursor-default"
+                          >
+                            Clear all
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setServicesOpen(false);
+                              triggerRef.current?.focus();
+                            }}
+                            className="border border-[#f8f7f4]/30 px-3 py-1 text-[#f8f7f4] transition-colors hover:border-[#ec1078] hover:text-[#ec1078] cursor-pointer"
+                          >
+                            Done
+                          </button>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
 
               <div>
@@ -255,33 +490,54 @@ export function Footer() {
                   name="message"
                   rows={3}
                   value={message}
-                  onChange={(e) => setMessage(e.target.value)}
+                  onChange={(e) => {
+                    setMessage(e.target.value);
+                    if (status === "preview") setStatus("idle");
+                  }}
                   className="mt-2 w-full resize-none border-b border-[#f8f7f4]/30 bg-transparent py-2.5 text-base text-[#f8f7f4] transition-colors focus:border-[#ec1078] focus:outline-none"
                 />
               </div>
 
-              <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                <AnimatedButton
-                  type="submit"
-                  label="SUBMIT BRIEF"
-                  className="w-full sm:w-auto border border-[#ec1078] bg-[#ec1078] text-[#f8f7f4] px-10 py-3.5 text-xs font-bold uppercase tracking-[0.2em]"
-                  hoverClassName="bg-[#f8f7f4] text-[#11100f]"
-                />
+              <div className="space-y-3 pt-2">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <AnimatedButton
+                    type="submit"
+                    label="SUBMIT BRIEF"
+                    className="w-full sm:w-auto border border-[#ec1078] bg-[#ec1078] text-[#f8f7f4] px-10 py-3.5 text-xs font-bold uppercase tracking-[0.2em]"
+                    hoverClassName="bg-[#f8f7f4] text-[#11100f]"
+                  />
+
+                  <p className="text-[11px] font-medium tracking-[0.04em] text-[#f8f7f4]/55">
+                    Design preview — backend &amp; email delivery pending.
+                  </p>
+                </div>
 
                 <div
                   role="status"
                   aria-live="polite"
-                  className="min-h-[1.25rem] text-xs font-bold text-[#a0cc38]"
+                  className="min-h-[1.25rem] text-xs leading-relaxed"
                 >
-                  {status === "submitted" && (
-                    <span>
-                      Brief received — our producers will reply within 24 hours.
-                    </span>
+                  {status === "preview" && (
+                    <p className="border-l-2 border-[#fcb040] bg-[#f8f7f4]/[0.05] px-4 py-3 font-medium text-[#f8f7f4]/90">
+                      <span className="font-bold uppercase tracking-[0.14em] text-[#fcb040]">
+                        Design Preview Only (No Email Sent):{" "}
+                      </span>
+                      Brief preview captured locally{previewSummary}. Backend
+                      and email delivery are deferred—please reach us directly
+                      at{" "}
+                      <a
+                        href="mailto:hello@saltworldwide.com"
+                        className="underline decoration-[#ec1078] underline-offset-4 hover:text-[#ec1078]"
+                      >
+                        hello@saltworldwide.com
+                      </a>
+                      .
+                    </p>
                   )}
                 </div>
               </div>
             </form>
-          </div>
+          </Reveal>
         </div>
 
         {/* Clean Bottom Colophon */}
@@ -319,10 +575,10 @@ export function Footer() {
                   Brands
                 </Link>
                 <Link
-                  href="/work"
+                  href="/#contact"
                   className="hover:text-[#a0cc38] transition-colors"
                 >
-                  Work
+                  Contact
                 </Link>
               </nav>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#c0b498]/80">
