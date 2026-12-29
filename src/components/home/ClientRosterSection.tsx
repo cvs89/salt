@@ -11,13 +11,8 @@ import { Pause, Play } from "lucide-react";
 import { CLIENT_SECTORS, TIER1_CLIENTS } from "@/data/saltData";
 import { Reveal } from "@/components/motion/EditorialReveal";
 
-const DARK_CLIENT_LOGOS = TIER1_CLIENTS.map((client) => ({
-  ...client,
-  darkLogo: client.logo.replace("/images/clients/", "/images/clients-dark/"),
-}));
-
 /**
- * Curated 12-tile arrangements reusing the 8 verified dark logo assets (repeating 4).
+ * Curated 12-tile arrangements reusing the 8 verified light-on-dark logo assets (repeating 4).
  * Guaranteed properties across every wave:
  * - All 12 cells populated (no empty cells)
  * - No horizontal or vertical duplicates in either 4x3 desktop or 2x6 mobile layouts
@@ -30,6 +25,7 @@ const LOGO_WAVES: readonly (readonly number[])[] = [
   [1, 2, 3, 4, 5, 6, 7, 0, 4, 1, 0, 3],
 ];
 
+const COLUMN_ACCENTS = ["#ec1078", "#34c4f4", "#fcb040", "#a0cc38"] as const;
 const ROTATION_INTERVAL_MS = 4200;
 const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -78,16 +74,24 @@ export function ClientRosterSection() {
       ref={sectionRef}
       id="brands"
       aria-label="Brands That Found Their SALT"
-      className="relative scroll-mt-[74px] border-y border-[#11100f]/12 bg-[#efede8] py-24 sm:py-32 lg:py-36 text-[#11100f]"
+      className="relative scroll-mt-[76px] overflow-x-clip border-t border-[#11100f]/12 bg-[#f4efe6] py-20 sm:py-28 lg:py-32 text-[#11100f]"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-        {/* Section Header */}
+        {/* Asymmetric Section Header */}
         <Reveal className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-4 text-[11px] font-bold uppercase tracking-[0.22em] text-[#5a554e]">
-            03 / 60+ BRANDS &amp; PARTNERS
+          <div className="lg:col-span-4 space-y-2.5">
+            <p className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#524d46]">
+              <span aria-hidden="true" className="h-2 w-2 bg-[#c40b63]" />
+              <span>03 / 60+ BRANDS &amp; PARTNERS</span>
+            </p>
+            <p className="text-sm leading-relaxed text-[#524d46] max-w-xs">
+              Category leaders &amp; high-growth challengers across India &amp;
+              MENA.
+            </p>
           </div>
+
           <div className="lg:col-span-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase leading-[0.98] tracking-[-0.015em] text-[#11100f]">
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase leading-[0.96] tracking-[-0.015em] text-[#11100f]">
               Brands that found their{" "}
               <span className="text-[#c40b63]">SALT.</span>
             </h2>
@@ -102,7 +106,7 @@ export function ClientRosterSection() {
                     : "Pause automatic brand logo rotation"
                 }
                 onClick={() => setUserPaused((prev) => !prev)}
-                className="inline-flex min-h-[38px] shrink-0 self-start sm:self-end items-center gap-2 border border-[#11100f]/25 bg-[#f8f7f4] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#11100f] transition-colors hover:border-[#11100f] hover:text-[#c40b63] active:scale-[0.98] cursor-pointer"
+                className="inline-flex min-h-[40px] shrink-0 self-start sm:self-end items-center gap-2 border border-[#11100f] bg-[#11100f] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#f4efe6] transition-colors hover:border-[#c40b63] hover:bg-[#c40b63] active:scale-[0.98] cursor-pointer"
               >
                 {userPaused ? (
                   <>
@@ -120,164 +124,191 @@ export function ClientRosterSection() {
           </div>
         </Reveal>
 
-        {/* 12 Fixed-Size Visible Logo Tiles: 4x3 Desktop, 2x6 Mobile */}
+        {/* Contrasting Dark Studio Logo Vault — Exact 12 Slots: 4x3 Desktop, 2x6 Mobile */}
         <Reveal delay={0.08}>
-          <div
-            role="region"
-            aria-label="Featured partner brands showcase"
-            aria-live="off"
-            tabIndex={0}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            onFocusCapture={() => setIsFocused(true)}
-            onBlurCapture={(e) => {
-              if (
-                !(e.relatedTarget instanceof Node) ||
-                !e.currentTarget.contains(e.relatedTarget)
-              ) {
-                setIsFocused(false);
-              }
-            }}
-            className="grid grid-cols-2 border-t border-l border-[#11100f]/14 bg-[#f8f7f4] md:grid-cols-4"
-          >
-            {currentWave.map((logoIdx, slotIdx) => {
-              const client =
-                DARK_CLIENT_LOGOS[logoIdx] ?? DARK_CLIENT_LOGOS[0];
-              const col = slotIdx % 4;
-              const row = Math.floor(slotIdx / 4);
-              const staggerDelay = col * 0.055 + row * 0.075;
-
-              return (
-                <div
-                  key={slotIdx}
-                  className="group relative h-32 sm:h-36 lg:h-40 overflow-hidden border-r border-b border-[#11100f]/14 bg-[#f8f7f4] transition-colors duration-300 hover:bg-white"
-                >
-                  {/* Subtle editorial corner hairline on hover */}
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-0 left-0 h-[2px] w-0 bg-[#ec1078] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-full"
-                  />
-
-                  {prefersReducedMotion ? (
-                    <div className="absolute inset-0 flex items-center justify-center px-6 sm:px-8">
-                      <img
-                        src={client.darkLogo}
-                        alt={client.name}
-                        loading="eager"
-                        className="max-h-10 sm:max-h-12 w-auto max-w-[148px] object-contain opacity-90"
-                      />
-                    </div>
-                  ) : (
-                    <AnimatePresence initial={false} mode="sync">
-                      <motion.div
-                        key={`${slotIdx}-${waveIndex}-${client.name}`}
-                        initial={{ opacity: 0, y: 5, scale: 0.97 }}
-                        animate={{
-                          opacity: 1,
-                          y: 0,
-                          scale: 1,
-                          transition: {
-                            duration: 0.56,
-                            delay: staggerDelay + 0.06,
-                            ease: EDITORIAL_EASE,
-                          },
-                        }}
-                        exit={{
-                          opacity: 0,
-                          y: -5,
-                          scale: 0.97,
-                          transition: {
-                            duration: 0.44,
-                            delay: staggerDelay,
-                            ease: EDITORIAL_EASE,
-                          },
-                        }}
-                        className="absolute inset-0 flex items-center justify-center px-6 sm:px-8"
-                      >
-                        <img
-                          src={client.darkLogo}
-                          alt={client.name}
-                          loading="eager"
-                          className="max-h-10 sm:max-h-12 w-auto max-w-[148px] object-contain opacity-90 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] group-hover:opacity-100"
-                        />
-                      </motion.div>
-                    </AnimatePresence>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </Reveal>
-
-        {/* Clean Sector Index Directory */}
-        <Reveal delay={0.14} className="mt-14 pt-6">
-          <div className="flex flex-col gap-5 md:flex-row md:items-baseline md:justify-between border-b border-[#11100f]/14 pb-5">
-            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#5a554e]">
-              BRAND DIRECTORY BY SECTOR
-            </span>
+          <div className="bg-[#11100f] p-2 sm:p-2.5 shadow-[0_24px_56px_rgba(17,16,15,0.18)]">
+            <div
+              aria-hidden="true"
+              className="salt-spectrum-bar mb-2 h-[3px] w-full"
+            />
 
             <div
-              role="group"
-              aria-label="Filter client roster by sector"
-              className="flex flex-wrap gap-x-7 gap-y-2.5"
+              role="region"
+              aria-label="Featured partner brands showcase"
+              aria-live="off"
+              tabIndex={0}
+              onMouseEnter={() => setIsHovered(true)}
+              onMouseLeave={() => setIsHovered(false)}
+              onFocusCapture={() => setIsFocused(true)}
+              onBlurCapture={(e) => {
+                if (
+                  !(e.relatedTarget instanceof Node) ||
+                  !e.currentTarget.contains(e.relatedTarget)
+                ) {
+                  setIsFocused(false);
+                }
+              }}
+              className="grid grid-cols-2 border-t border-l border-[#f4efe6]/12 bg-[#11100f] md:grid-cols-4"
             >
-              {CLIENT_SECTORS.map((item, idx) => {
-                const active = idx === activeSector;
+              {currentWave.map((logoIdx, slotIdx) => {
+                const client = TIER1_CLIENTS[logoIdx] ?? TIER1_CLIENTS[0];
+                const col = slotIdx % 4;
+                const row = Math.floor(slotIdx / 4);
+                const staggerDelay = col * 0.055 + row * 0.075;
+                const accent = COLUMN_ACCENTS[col] ?? "#ec1078";
+
                 return (
-                  <button
-                    key={item.sector}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setActiveSector(idx)}
-                    className={`relative min-h-[32px] pb-1.5 text-[11px] font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer ${
-                      active
-                        ? "text-[#11100f]"
-                        : "text-[#5a554e] hover:text-[#11100f]"
-                    }`}
+                  <div
+                    key={slotIdx}
+                    className="group relative h-32 sm:h-36 lg:h-40 overflow-hidden border-r border-b border-[#f4efe6]/12 bg-[#141210] transition-colors duration-300 hover:bg-[#1c1a17]"
                   >
-                    {item.sector}
-                    {active &&
-                      (prefersReducedMotion ? (
-                        <span
-                          aria-hidden="true"
-                          style={{ backgroundColor: item.accentColor }}
-                          className="absolute inset-x-0 bottom-0 h-[2px]"
+                    {/* Official S·A·L·T column accent hairline on hover */}
+                    <span
+                      aria-hidden="true"
+                      style={{ backgroundColor: accent }}
+                      className="pointer-events-none absolute top-0 left-0 h-[2.5px] w-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-full"
+                    />
+
+                    {/* Subtle Architectural Slot Index */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-2.5 left-3 text-[9px] font-bold tracking-[0.2em] text-[#f4efe6]/24"
+                    >
+                      {String(slotIdx + 1).padStart(2, "0")}
+                    </span>
+
+                    {prefersReducedMotion ? (
+                      <div className="absolute inset-0 flex items-center justify-center px-6 sm:px-8">
+                        <img
+                          src={client.logo}
+                          alt={client.name}
+                          loading="eager"
+                          className="max-h-10 sm:max-h-12 w-auto max-w-[144px] object-contain opacity-92"
                         />
-                      ) : (
-                        <motion.span
-                          layoutId="sector-active-underline"
-                          aria-hidden="true"
-                          style={{ backgroundColor: item.accentColor }}
-                          transition={{
-                            duration: 0.3,
-                            ease: EDITORIAL_EASE,
+                      </div>
+                    ) : (
+                      <AnimatePresence initial={false} mode="sync">
+                        <motion.div
+                          key={`${slotIdx}-${waveIndex}-${client.name}`}
+                          initial={{ opacity: 0, y: 5, scale: 0.97 }}
+                          animate={{
+                            opacity: 1,
+                            y: 0,
+                            scale: 1,
+                            transition: {
+                              duration: 0.56,
+                              delay: staggerDelay + 0.06,
+                              ease: EDITORIAL_EASE,
+                            },
                           }}
-                          className="absolute inset-x-0 bottom-0 h-[2px]"
-                        />
-                      ))}
-                  </button>
+                          exit={{
+                            opacity: 0,
+                            y: -5,
+                            scale: 0.97,
+                            transition: {
+                              duration: 0.44,
+                              delay: staggerDelay,
+                              ease: EDITORIAL_EASE,
+                            },
+                          }}
+                          className="absolute inset-0 flex items-center justify-center px-6 sm:px-8"
+                        >
+                          <img
+                            src={client.logo}
+                            alt={client.name}
+                            loading="eager"
+                            className="max-h-10 sm:max-h-12 w-auto max-w-[144px] object-contain opacity-90 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] group-hover:opacity-100"
+                          />
+                        </motion.div>
+                      </AnimatePresence>
+                    )}
+                  </div>
                 );
               })}
             </div>
           </div>
+        </Reveal>
 
-          <p className="mt-7 text-lg sm:text-xl lg:text-2xl font-bold leading-relaxed tracking-[-0.01em] text-[#11100f]/88">
-            {currentSector.brands.map((brand, idx) => (
-              <span key={brand}>
-                <span className="hover:text-[#c40b63] transition-colors">
-                  {brand}
-                </span>
-                {idx < currentSector.brands.length - 1 && (
-                  <span
-                    aria-hidden="true"
-                    className="mx-3.5 text-sm font-normal text-[#11100f]/28"
-                  >
-                    /
+        {/* Asymmetric Editorial Sector Brand Directory */}
+        <Reveal delay={0.14} className="mt-14 pt-6">
+          <div className="grid grid-cols-1 gap-8 border-t border-[#11100f]/16 pt-10 lg:grid-cols-12 lg:items-start">
+            {/* Left: Sector Filter Column */}
+            <div className="lg:col-span-4">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#524d46]">
+                BRAND DIRECTORY BY SECTOR
+              </p>
+
+              <div
+                role="group"
+                aria-label="Filter client roster by sector"
+                className="mt-5 flex flex-wrap gap-2 lg:flex-col lg:gap-2.5"
+              >
+                {CLIENT_SECTORS.map((item, idx) => {
+                  const active = idx === activeSector;
+                  return (
+                    <button
+                      key={item.sector}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setActiveSector(idx)}
+                      className={`group flex min-h-[42px] items-center justify-between gap-3 border px-4 py-2 text-left text-[11px] font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer ${
+                        active
+                          ? "border-[#11100f] bg-[#11100f] text-[#f4efe6]"
+                          : "border-[#11100f]/18 bg-[#f8f7f4] text-[#11100f] hover:border-[#11100f]"
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          style={{ backgroundColor: item.accentColor }}
+                          className="h-2.5 w-2.5 shrink-0"
+                        />
+                        <span>{item.sector}</span>
+                      </span>
+                      <span
+                        className={`text-[10px] tabular-nums ${
+                          active ? "text-[#c0b498]" : "text-[#524d46]"
+                        }`}
+                      >
+                        {String(item.brands.length).padStart(2, "0")}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Right: Active Sector Brand Ledger Panel */}
+            <div className="lg:col-span-8">
+              <div className="relative border border-[#11100f]/14 bg-[#f8f7f4] p-6 sm:p-8">
+                <span
+                  aria-hidden="true"
+                  style={{ backgroundColor: currentSector.accentColor }}
+                  className="absolute top-0 left-0 right-0 h-[3px]"
+                />
+
+                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#11100f]/12 pb-4">
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[-0.01em] text-[#11100f]">
+                    {currentSector.sector}
+                  </h3>
+                  <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#524d46]">
+                    {currentSector.brands.length} BRANDS
                   </span>
-                )}
-              </span>
-            ))}
-          </p>
+                </div>
+
+                <ul className="mt-6 flex flex-wrap gap-2.5">
+                  {currentSector.brands.map((brand) => (
+                    <li
+                      key={brand}
+                      className="border border-[#11100f]/14 bg-[#f4efe6] px-3.5 py-2 text-sm sm:text-base font-bold tracking-[-0.005em] text-[#11100f] transition-colors hover:border-[#c40b63] hover:text-[#c40b63]"
+                    >
+                      {brand}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
         </Reveal>
       </div>
     </section>

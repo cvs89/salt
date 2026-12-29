@@ -47,12 +47,12 @@ export default function RootLayout({
       lang="en"
       className={`${barlowCondensed.variable} ${inter.variable}`}
     >
-      <body className="bg-[#f8f7f4] text-[#11100f] antialiased">
+      <body className="bg-[#0c0b0a] text-[#f4efe6] antialiased">
         <SmoothScrollProvider>
           <BriefMixProvider>
             <ScrollProgressBar />
             <Header />
-            <main id="main-content" className="relative z-10 bg-[#f8f7f4]">
+            <main id="main-content" className="relative z-10 bg-[#0c0b0a]">
               {children}
             </main>
             <Footer />

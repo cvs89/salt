@@ -16,19 +16,23 @@
   --color-salt-lime: #a0cc38;
   --color-salt-stone: #c0b498;
 
-  /* Clean Archival Surfaces */
-  --color-paper: #f8f7f4;
-  --color-paper-stone: #efede8;
+  /* Dark Editorial Studio & Contrasting Warm Paper Surfaces */
+  --color-studio: #0c0b0a;
+  --color-studio-elevated: #151311;
+  --color-studio-panel: #1b1916;
+  --color-paper: #f4efe6;
+  --color-paper-bright: #f8f7f4;
+  --color-paper-stone: #e9e2d6;
   --color-ink: #11100f;
-  --color-ink-muted: #5a554e;
+  --color-ink-muted: #524d46;
 
   --ease-expo: cubic-bezier(0.76, 0, 0.24, 1);
   --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
-  --background: #f8f7f4;
-  --foreground: #11100f;
+  --background: #0c0b0a;
+  --foreground: #f4efe6;
 }
 
 html {
@@ -67,17 +71,40 @@ body {
   font-stretch: condensed;
 }
 
-/* Clean subtle divider rule */
+/* Subtle architectural grid texture for dark studio sections */
+.studio-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(244, 239, 230, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 239, 230, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Clean subtle divider rules */
 .stitch-rule {
   height: 1px;
   width: 100%;
-  background-color: rgba(17, 16, 15, 0.14);
+  background-color: rgba(17, 16, 15, 0.16);
 }
 
 .stitch-rule-light {
   height: 1px;
   width: 100%;
-  background-color: rgba(248, 247, 244, 0.16);
+  background-color: rgba(244, 239, 230, 0.16);
+}
+
+/* Four-ink official S·A·L·T spectrum bar */
+.salt-spectrum-bar {
+  background: linear-gradient(
+    90deg,
+    #ec1078 0%,
+    #ec1078 25%,
+    #34c4f4 25%,
+    #34c4f4 50%,
+    #fcb040 50%,
+    #fcb040 75%,
+    #a0cc38 75%,
+    #a0cc38 100%
+  );
 }
 
 /* Accessible visually hidden utility */
@@ -105,7 +132,7 @@ body {
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
+  height: 2.5px;
   z-index: 70;
   background: linear-gradient(
     90deg,
@@ -134,82 +161,6 @@ body {
       animation: salt-grow-progress auto linear;
       animation-timeline: scroll(root block);
     }
-  }
-}
-
-/* Kinetic Folio Ticker (accessible pauseable) */
-@keyframes salt-marquee-track {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.salt-marquee {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .salt-marquee[data-paused="false"] {
-    animation: salt-marquee-track 38s linear infinite;
-  }
-}
-
-.salt-marquee[data-paused="true"] {
-  animation-play-state: paused;
-}
-
-/* Sharp-corner archival <dialog> for case study lightbox */
-dialog.editorial-dialog {
-  margin: auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  max-width: min(94vw, 1040px);
-  max-height: 90dvh;
-  overflow: visible;
-  opacity: 0;
-  transform: translateY(10px);
-  transition:
-    opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    display 0.25s allow-discrete,
-    overlay 0.25s allow-discrete;
-}
-
-dialog.editorial-dialog[open] {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@starting-style {
-  dialog.editorial-dialog[open] {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-
-dialog.editorial-dialog::backdrop {
-  background: rgba(17, 16, 15, 0.86);
-  opacity: 0;
-  transition:
-    opacity 0.25s ease,
-    display 0.25s allow-discrete,
-    overlay 0.25s allow-discrete;
-}
-
-dialog.editorial-dialog[open]::backdrop {
-  opacity: 1;
-}
-
-@starting-style {
-  dialog.editorial-dialog[open]::backdrop {
-    opacity: 0;
   }
 }
 

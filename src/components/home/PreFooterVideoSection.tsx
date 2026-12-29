@@ -102,9 +102,15 @@ export function PreFooterVideoSection() {
     <section
       ref={containerRef}
       aria-label="SALT Worldwide Showreel Preview"
-      className="relative w-full overflow-hidden border-t border-[#11100f]/14 bg-[#0a0a0a]"
+      className="relative w-full overflow-hidden border-t border-[#f4efe6]/14 bg-[#070606]"
     >
-      <div className="relative h-[50svh] min-h-[300px] max-h-[780px] w-full sm:h-[62svh] lg:h-[74svh]">
+      {/* Top 4-Ink Spectrum Accent Line */}
+      <div
+        aria-hidden="true"
+        className="salt-spectrum-bar relative z-20 h-[3px] w-full"
+      />
+
+      <div className="relative h-[50svh] min-h-[300px] max-h-[760px] w-full sm:h-[60svh] lg:h-[72svh]">
         <video
           ref={videoRef}
           src="/videos/salt-showreel.mp4"
@@ -122,17 +128,20 @@ export function PreFooterVideoSection() {
         {/* Subtle bottom scrim for high-contrast control legibility */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/65 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/80 via-black/35 to-transparent"
         />
 
         {/* Minimal Editorial Caption & Accessible Play/Pause Control */}
-        <div className="absolute inset-x-0 bottom-5 sm:bottom-8 z-10 mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-14">
-          <div className="inline-flex items-center gap-2.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#f8f7f4]/90">
+        <div className="absolute inset-x-0 bottom-5 sm:bottom-8 z-10 mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-5 sm:px-8 lg:px-14">
+          <div className="inline-flex items-center gap-3 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#f4efe6]">
             <span
               aria-hidden="true"
-              className="inline-block h-2 w-2 bg-[#ec1078]"
+              className="inline-block h-2.5 w-2.5 bg-[#ec1078]"
             />
-            <span>SALT WORLDWIDE · SHOWREEL</span>
+            <span>SALT WORLDWIDE · FULL SHOWREEL</span>
+            <span className="hidden sm:inline text-[#c0b498]">
+              · #NOTWITHOUTUS
+            </span>
           </div>
 
           <button
@@ -144,7 +153,7 @@ export function PreFooterVideoSection() {
                 ? "Pause pre-footer showreel video"
                 : "Play pre-footer showreel video"
             }
-            className="inline-flex min-h-[40px] items-center gap-2 border border-white/25 bg-black/55 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#f8f7f4] backdrop-blur-sm transition-[color,background-color,border-color,transform] duration-200 hover:border-white hover:bg-black/80 active:scale-[0.97] cursor-pointer"
+            className="inline-flex min-h-[40px] items-center gap-2 border border-[#f4efe6]/30 bg-[#0c0b0a]/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#f4efe6] backdrop-blur-sm transition-[color,background-color,border-color,transform] duration-200 hover:border-[#ec1078] hover:bg-[#0c0b0a] active:scale-[0.97] cursor-pointer"
           >
             {isPlaying ? (
               <>
