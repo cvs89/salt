@@ -154,6 +154,16 @@ export function Footer() {
                     </a>
                   </dd>
                 </div>
+                <div className="sm:col-span-2">
+                  <dt className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#c0b498]/85">
+                    Address
+                  </dt>
+                  <dd className="mt-1.5 font-bold leading-relaxed text-[#f8f7f4]">
+                    <address className="not-italic">
+                      SALT Worldwide Pvt. Ltd., 702 - 9 Business Bay, Mindspace, Malad (W), Mumbai - 400064
+                    </address>
+                  </dd>
+                </div>
               </dl>
             </div>
           </Reveal>
@@ -499,13 +509,6 @@ export function Footer() {
                 className="flex flex-wrap gap-x-7 gap-y-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#f8f7f4]/75"
               >
                 <Link
-                  href="/#about"
-                  onClick={(e) => handleFooterAnchor(e, "#about")}
-                  className="hover:text-[#ec1078] transition-colors"
-                >
-                  About
-                </Link>
-                <Link
                   href="/#services"
                   onClick={(e) => handleFooterAnchor(e, "#services")}
                   className="hover:text-[#34c4f4] transition-colors"
@@ -518,6 +521,13 @@ export function Footer() {
                   className="hover:text-[#fcb040] transition-colors"
                 >
                   Brands
+                </Link>
+                <Link
+                  href="/#about"
+                  onClick={(e) => handleFooterAnchor(e, "#about")}
+                  className="hover:text-[#ec1078] transition-colors"
+                >
+                  About Us
                 </Link>
                 <Link
                   href="/#contact"

@@ -14,6 +14,8 @@ interface ShowreelPlayerProps {
   frameClassName?: string;
   controlsContainerClassName?: string;
   leftSlot?: ReactNode;
+  /** Tap/click the reel to play or pause, without a visible pause button. */
+  overlayPlayback?: boolean;
 }
 
 export function ShowreelPlayer({
@@ -25,6 +27,7 @@ export function ShowreelPlayer({
   frameClassName = "",
   controlsContainerClassName = "px-4 sm:px-6 lg:px-8",
   leftSlot,
+  overlayPlayback = false,
 }: ShowreelPlayerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -50,6 +53,22 @@ export function ShowreelPlayer({
         className={styles.video}
         {...videoEventHandlers}
       />
+
+      {overlayPlayback && (
+        <button
+          type="button"
+          aria-label={isPlaying ? "Pause showreel" : "Play showreel"}
+          title={isPlaying ? "Pause showreel" : "Play showreel"}
+          onClick={togglePlay}
+          className={styles.playbackOverlay}
+        >
+          {!isPlaying && (
+            <span className={styles.overlayPlayIndicator}>
+              <Play className="h-5 w-5" aria-hidden="true" />
+            </span>
+          )}
+        </button>
+      )}
 
       <div aria-hidden="true" className={styles.scrim} />
 
@@ -80,19 +99,21 @@ export function ShowreelPlayer({
             )}
           </button>
 
-          <button
-            type="button"
-            onClick={togglePlay}
-            aria-pressed={isPlaying}
-            aria-label={isPlaying ? "Pause showreel" : "Play showreel"}
-            className={`${styles.controlButton} ${styles.iconButton}`}
-          >
-            {isPlaying ? (
-              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-            ) : (
-              <Play className="h-3.5 w-3.5" aria-hidden="true" />
-            )}
-          </button>
+          {!overlayPlayback && (
+            <button
+              type="button"
+              onClick={togglePlay}
+              aria-pressed={isPlaying}
+              aria-label={isPlaying ? "Pause showreel" : "Play showreel"}
+              className={`${styles.controlButton} ${styles.iconButton}`}
+            >
+              {isPlaying ? (
+                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+            </button>
+          )}
         </div>
       </div>
     </div>

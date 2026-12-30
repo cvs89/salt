@@ -97,7 +97,7 @@ export const FOUNDER_QUOTE = {
 };
 
 export const OFFICES = [
-  { city: "Mumbai", region: "Bandra West, Maharashtra", tag: "HQ" },
+  { city: "Mumbai", region: "Malad West, Maharashtra", tag: "HQ" },
   { city: "Bangalore", region: "Karnataka, India", tag: "SOUTH" },
   { city: "Dubai", region: "United Arab Emirates", tag: "MENA" },
 ];

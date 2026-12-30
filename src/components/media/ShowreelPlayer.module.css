@@ -12,6 +12,35 @@
   object-fit: cover;
 }
 
+/* The lower reel has no floating pause button. The video surface remains
+   a keyboard-accessible play/pause target and shows a play cue when stopped. */
+.playbackOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.playbackOverlay:focus-visible {
+  outline: 3px solid #ec1078;
+  outline-offset: -4px;
+}
+
+.overlayPlayIndicator {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background-color: rgba(0, 0, 0, 0.58);
+  color: #fff;
+  border-radius: 50%;
+}
+
 .scrim {
   pointer-events: none;
   position: absolute;

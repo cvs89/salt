@@ -33,6 +33,7 @@ export function PreFooterVideoSection() {
         <Reveal delay={0.08} className="mx-auto max-w-[1200px]">
           <ShowreelPlayer
             preload="metadata"
+            overlayPlayback
             threshold={0.35}
             ariaLabel="SALT Worldwide About Us showreel"
             frameClassName="aspect-[16/9] min-h-[220px] max-h-[680px] border border-[#11100f]/12"

@@ -7,9 +7,9 @@ import gsap from "gsap";
 import { AnimatedButton } from "@/components/motion/AnimatedButton";
 
 const NAV_ITEMS = [
-  { label: "ABOUT", href: "/#about", homeHash: "#about" },
   { label: "SERVICES", href: "/#services", homeHash: "#services" },
   { label: "BRANDS", href: "/#brands", homeHash: "#brands" },
+  { label: "ABOUT US", href: "/#about", homeHash: "#about" },
 ];
 
 export function Header() {
@@ -263,11 +263,6 @@ export function Header() {
             {[
               { label: "HOME", href: "/", color: "#c40b63" },
               {
-                label: "ABOUT",
-                href: isHome ? "#about" : "/#about",
-                color: "#007fa8",
-              },
-              {
                 label: "SERVICES",
                 href: isHome ? "#services" : "/#services",
                 color: "#b36b00",
@@ -276,6 +271,11 @@ export function Header() {
                 label: "BRANDS",
                 href: isHome ? "#brands" : "/#brands",
                 color: "#5a7a14",
+              },
+              {
+                label: "ABOUT US",
+                href: isHome ? "#about" : "/#about",
+                color: "#007fa8",
               },
               { label: "LET'S TALK", href: "#contact", color: "#c40b63" },
             ].map((item, idx) => (
