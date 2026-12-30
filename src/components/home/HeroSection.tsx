@@ -1,36 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { ArrowDown, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { AGENCY_SIGNALS } from "@/data/saltData";
-import { AnimatedButton } from "@/components/motion/AnimatedButton";
+import { ShowreelPlayer } from "@/components/media/ShowreelPlayer";
+import { FolioTicker } from "@/components/home/FolioTicker";
 import { CountUpMetric } from "@/components/motion/CountUpMetric";
 import { Reveal } from "@/components/motion/EditorialReveal";
 
 export function HeroSection() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isMuted, setIsMuted] = useState(true);
-  const [isPlaying, setIsPlaying] = useState(true);
-
-  const toggleMute = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = !video.muted;
-    setIsMuted(video.muted);
-  };
-
-  const togglePlay = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      void video.play();
-      setIsPlaying(true);
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
-
   const scrollPastHero = () => {
     const el = document.getElementById("hero-intro");
     if (el) {
@@ -47,32 +24,16 @@ export function HeroSection() {
       className="relative bg-[#f8f7f4] text-[#11100f]"
     >
       {/* First Fold: Full-Bleed Showreel Video (Nav Hidden Over First Fold) */}
-      <div className="relative h-[100svh] min-h-[540px] w-full overflow-hidden bg-[#0a0a0a]">
-        <video
-          ref={videoRef}
-          src="/videos/salt-showreel.mp4"
-          poster="/videos/salt-showreel-poster.jpg"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          aria-label="SALT Worldwide agency showreel"
-          className="h-full w-full object-cover"
-        />
-
-        {/* Subtle bottom gradient solely to keep minimal video controls legible */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/55 to-transparent"
-        />
-
-        {/* Minimal Floating Video Controls */}
-        <div className="absolute inset-x-0 bottom-6 sm:bottom-8 z-10 mx-auto flex max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-14">
+      <ShowreelPlayer
+        preload="auto"
+        threshold={0.35}
+        frameClassName="h-[100svh] min-h-[540px]"
+        controlsContainerClassName="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14"
+        leftSlot={
           <button
             type="button"
             onClick={scrollPastHero}
-            className="group inline-flex min-h-[40px] items-center gap-2 border border-white/25 bg-black/45 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.2em] text-white backdrop-blur-sm transition-[color,background-color,border-color,transform] duration-200 hover:border-white hover:bg-black/75 active:scale-[0.97] cursor-pointer"
+            className="group inline-flex min-h-[40px] items-center gap-2 border border-white/25 bg-black/48 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.2em] text-white backdrop-blur-sm transition-[color,background-color,border-color,transform] duration-200 hover:border-white hover:bg-black/75 active:scale-[0.97] cursor-pointer"
           >
             <span>SCROLL</span>
             <ArrowDown
@@ -80,45 +41,8 @@ export function HeroSection() {
               aria-hidden="true"
             />
           </button>
-
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={toggleMute}
-              aria-label={isMuted ? "Unmute showreel" : "Mute showreel"}
-              className="inline-flex min-h-[40px] items-center gap-2 border border-white/25 bg-black/45 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm transition-[color,background-color,border-color,transform] duration-200 hover:border-white hover:bg-black/75 active:scale-[0.97] cursor-pointer"
-            >
-              {isMuted ? (
-                <>
-                  <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="hidden sm:inline">SOUND OFF</span>
-                </>
-              ) : (
-                <>
-                  <Volume2
-                    className="h-3.5 w-3.5 text-[#a0cc38]"
-                    aria-hidden="true"
-                  />
-                  <span className="hidden sm:inline">SOUND ON</span>
-                </>
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={togglePlay}
-              aria-label={isPlaying ? "Pause showreel" : "Play showreel"}
-              className="inline-flex h-[40px] w-[40px] items-center justify-center border border-white/25 bg-black/45 text-white backdrop-blur-sm transition-[color,background-color,border-color,transform] duration-200 hover:border-white hover:bg-black/75 active:scale-[0.97] cursor-pointer"
-            >
-              {isPlaying ? (
-                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-              ) : (
-                <Play className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
-            </button>
-          </div>
-        </div>
-      </div>
+        }
+      />
 
       {/* Below-the-Fold Clean Positioning Statement */}
       <div
@@ -129,7 +53,7 @@ export function HeroSection() {
           <Reveal className="flex flex-wrap items-center justify-between gap-3 pb-8 text-[11px] font-bold uppercase tracking-[0.22em] text-[#5a554e]">
             <span className="inline-flex items-center gap-2.5 text-[#11100f]">
               <span className="inline-block h-2 w-2 bg-[#ec1078]" />
-              INDIA&apos;S OUTCOME COMMERCE AGENCY
+              INDIA&apos;S OUTCOME-BASED MARKETING AGENCY
             </span>
             <span className="text-[#11100f]/75">#NOTWITHOUTUS · 2026</span>
           </Reveal>
@@ -137,8 +61,8 @@ export function HeroSection() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
             <Reveal delay={0.06} className="lg:col-span-8">
               <h1 className="font-display text-[clamp(3rem,7.2vw,6.5rem)] font-bold uppercase leading-[0.94] tracking-[-0.015em] text-[#11100f]">
-                Culture, strategy &amp; media{" "}
-                <span className="text-[#c40b63]">mixed to move markets.</span>
+                DON&apos;T JUST MAKE NOISE.{" "}
+                <span className="text-[#c40b63]">MAKE YOUR BRAND MATTER.</span>
               </h1>
             </Reveal>
 
@@ -147,17 +71,11 @@ export function HeroSection() {
               className="lg:col-span-4 lg:border-l lg:border-[#11100f]/14 lg:pl-10"
             >
               <p className="text-base sm:text-lg leading-relaxed text-[#5a554e]">
-                We unite brand strategy, PR, social, creators, content, OOH, AI
-                videos, and performance so brands matter, enter culture, and
-                earn real commercial outcomes.
+                We unite brand strategy, PR, social, creators, content, OOH, and
+                performance so brands matter, enter culture, and earn real
+                commercial outcomes.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-5">
-                <AnimatedButton
-                  label="START A BRIEF"
-                  href="#contact"
-                  className="border border-[#11100f] bg-[#11100f] text-[#f8f7f4] px-7 py-3.5 text-[11px] font-bold uppercase tracking-[0.18em]"
-                  hoverClassName="bg-[#ec1078] text-[#f8f7f4]"
-                />
                 <a
                   href="#about"
                   onClick={(e) => {
@@ -172,7 +90,7 @@ export function HeroSection() {
                       });
                     }
                   }}
-                  className="group inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#11100f] transition-colors hover:text-[#c40b63]"
+                  className="group inline-flex min-h-[36px] items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#11100f] transition-colors hover:text-[#c40b63]"
                 >
                   <span>WHO WE ARE</span>
                   <span
@@ -187,6 +105,9 @@ export function HeroSection() {
           </div>
         </div>
       </div>
+
+      {/* Slim Horizontally Flowing Disciplines Ticker */}
+      <FolioTicker />
 
       {/* Bigger & Bolder 4-Column Outcome Metrics Ledger with Count-Up */}
       <div className="border-b border-[#11100f]/12 bg-[#f8f7f4]">
@@ -214,9 +135,11 @@ export function HeroSection() {
               <p className="mt-5 text-xs sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#11100f]">
                 {signal.label}
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-[#5a554e]">
-                {signal.detail}
-              </p>
+              {signal.detail ? (
+                <p className="mt-2 text-sm leading-relaxed text-[#5a554e]">
+                  {signal.detail}
+                </p>
+              ) : null}
             </Reveal>
           ))}
         </div>

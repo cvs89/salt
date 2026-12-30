@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { AnimatedButton } from "@/components/motion/AnimatedButton";
-import { useBriefMix } from "@/components/context/BriefMixContext";
 
 const NAV_ITEMS = [
   { label: "ABOUT", href: "/#about", homeHash: "#about" },
@@ -16,7 +15,6 @@ const NAV_ITEMS = [
 export function Header() {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const { selectedDisciplines } = useBriefMix();
   const [menuOpen, setMenuOpen] = useState(false);
   const [pastHero, setPastHero] = useState(!isHome);
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -219,21 +217,6 @@ export function Header() {
               })}
             </ul>
 
-            {selectedDisciplines.length > 0 && (
-              <a
-                href="#contact"
-                tabIndex={headerVisible ? 0 : -1}
-                onClick={(e) => handleHashClick(e, "#contact")}
-                aria-label={`Brief mix has ${selectedDisciplines.length} verticals selected`}
-                className="hidden lg:inline-flex items-center gap-1.5 border-l border-[#11100f]/20 pl-5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#5a554e] hover:text-[#c40b63] transition-colors"
-              >
-                <span>BRIEF MIX</span>
-                <span className="text-[#c40b63]">
-                  ({selectedDisciplines.length})
-                </span>
-              </a>
-            )}
-
             <AnimatedButton
               label="LET'S TALK"
               href="#contact"
@@ -341,8 +324,13 @@ export function Header() {
               <p className="mt-1 text-[10px] font-medium text-[#5a554e]">
                 MUMBAI · BANGALORE · DUBAI
               </p>
-              <p className="mt-0.5 text-[10px] font-medium text-[#5a554e]">
-                hello@saltworldwide.com
+              <p className="mt-0.5 text-[10px] font-medium normal-case tracking-[0.04em] text-[#5a554e]">
+                <a
+                  href="mailto:getsalt@saltworldwide.in"
+                  className="hover:text-[#c40b63] transition-colors"
+                >
+                  getsalt@saltworldwide.in
+                </a>
               </p>
             </div>
             <span className="border border-[#11100f] px-3 py-1 text-[10px] text-[#11100f]">

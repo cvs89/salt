@@ -2,33 +2,25 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Check, Minus, Plus } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import { SERVICES, ServiceItem } from "@/data/saltData";
-import { AnimatedButton } from "@/components/motion/AnimatedButton";
 import { Reveal } from "@/components/motion/EditorialReveal";
-import { useBriefMix } from "@/components/context/BriefMixContext";
 
 interface ServiceRowProps {
   service: ServiceItem;
   isOpen: boolean;
-  isInMix: boolean;
   prefersReducedMotion: boolean;
   onToggle: () => void;
-  onToggleMix: () => void;
-  onDiscuss: () => void;
 }
 
 function ServiceRow({
   service,
   isOpen,
-  isInMix,
   prefersReducedMotion,
   onToggle,
-  onToggleMix,
-  onDiscuss,
 }: ServiceRowProps) {
   return (
-    <div className="group relative border-b border-[#11100f]/14">
+    <div className="group relative overflow-x-clip border-b border-[#11100f]/14">
       {/* Subtle Clean Background State */}
       <div
         aria-hidden="true"
@@ -44,14 +36,14 @@ function ServiceRow({
         aria-expanded={isOpen}
         aria-controls={`service-panel-${service.id}`}
         onClick={onToggle}
-        className="relative z-10 flex w-full items-center justify-between gap-4 px-5 py-7 sm:px-8 sm:py-8 lg:px-14 lg:py-9 text-left cursor-pointer"
+        className="relative z-10 flex w-full items-center justify-between gap-3 sm:gap-4 px-5 py-7 sm:px-8 sm:py-8 lg:px-14 lg:py-9 text-left cursor-pointer"
       >
-        <div className="flex items-baseline gap-5 sm:gap-8 lg:gap-12">
+        <div className="flex min-w-0 flex-1 items-baseline gap-3.5 sm:gap-8 lg:gap-12">
           <span
             style={{
               color: isOpen ? service.accentColor : undefined,
             }}
-            className={`text-xs sm:text-sm font-bold tracking-[0.2em] transition-colors duration-300 ${
+            className={`shrink-0 text-xs sm:text-sm font-bold tracking-[0.2em] transition-colors duration-300 ${
               isOpen
                 ? ""
                 : "text-[#5a554e] group-hover:text-[#c0b498] group-focus-within:text-[#c0b498]"
@@ -61,7 +53,7 @@ function ServiceRow({
           </span>
 
           <h3
-            className={`font-display text-3xl sm:text-5xl lg:text-[4.25rem] font-bold uppercase leading-none tracking-[-0.01em] transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#f8f7f4] group-focus-within:text-[#f8f7f4] ${
+            className={`min-w-0 break-words font-display text-[1.75rem] sm:text-5xl lg:text-[4.25rem] font-bold uppercase leading-none tracking-[-0.01em] transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#f8f7f4] group-focus-within:text-[#f8f7f4] ${
               prefersReducedMotion
                 ? ""
                 : "group-hover:translate-x-1.5 group-focus-within:translate-x-1.5"
@@ -132,56 +124,16 @@ function ServiceRow({
             className="relative z-10 overflow-hidden"
           >
             <div className="grid grid-cols-1 gap-10 px-5 pb-12 pt-3 text-[#f8f7f4] sm:px-8 lg:grid-cols-12 lg:px-14 lg:pb-14">
-              <div className="lg:col-span-5 lg:col-start-2">
+              <div className="min-w-0 lg:col-span-5 lg:col-start-2">
                 <p className="text-lg sm:text-xl font-bold text-[#c0b498]">
                   {service.tagline}
                 </p>
                 <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#f8f7f4]/82">
                   {service.description}
                 </p>
-
-                <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <AnimatedButton
-                    label="DISCUSS THIS VERTICAL"
-                    onClick={onDiscuss}
-                    className="border border-[#f8f7f4]/55 text-[#f8f7f4] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.18em]"
-                    hoverClassName="bg-[#ec1078] text-[#f8f7f4]"
-                  />
-
-                  <button
-                    type="button"
-                    aria-pressed={isInMix}
-                    onClick={onToggleMix}
-                    style={
-                      isInMix
-                        ? {
-                            borderColor: service.accentColor,
-                            color: service.accentColor,
-                          }
-                        : undefined
-                    }
-                    className={`inline-flex min-h-[42px] items-center gap-2 border px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] transition-[color,border-color,transform] duration-200 active:scale-[0.98] cursor-pointer ${
-                      isInMix
-                        ? ""
-                        : "border-[#f8f7f4]/25 text-[#f8f7f4]/80 hover:border-[#f8f7f4]"
-                    }`}
-                  >
-                    {isInMix ? (
-                      <>
-                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>IN BRIEF MIX</span>
-                      </>
-                    ) : (
-                      <>
-                        <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>ADD TO MIX</span>
-                      </>
-                    )}
-                  </button>
-                </div>
               </div>
 
-              <div className="lg:col-span-5 lg:col-start-8 flex flex-col justify-between gap-6">
+              <div className="min-w-0 lg:col-span-5 lg:col-start-8 flex flex-col justify-between gap-6">
                 <div>
                   <p
                     style={{ color: service.accentColor }}
@@ -217,8 +169,6 @@ function ServiceRow({
 export function ServicesSection() {
   const [openId, setOpenId] = useState<string | null>("brand-strategy");
   const prefersReducedMotion = Boolean(useReducedMotion());
-  const { selectedDisciplines, toggleDiscipline, addDisciplineAndScroll } =
-    useBriefMix();
 
   return (
     <section
@@ -228,11 +178,11 @@ export function ServicesSection() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
         <Reveal className="mb-14 grid grid-cols-1 gap-6 pb-4 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-4 text-[11px] font-bold uppercase tracking-[0.22em] text-[#5a554e]">
-            02 / 8 OFFICIAL VERTICALS
+            02 / SERVICES
           </div>
           <div className="lg:col-span-8">
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase leading-[0.98] tracking-[-0.015em] text-[#11100f]">
-              Eight specialized verticals sewn into{" "}
+              Seven specialized verticals sewn into{" "}
               <span className="text-[#c40b63]">one seamless engine.</span>
             </h2>
           </div>
@@ -249,17 +199,9 @@ export function ServicesSection() {
             key={service.id}
             service={service}
             isOpen={openId === service.id}
-            isInMix={selectedDisciplines.includes(service.title)}
             prefersReducedMotion={prefersReducedMotion}
             onToggle={() =>
               setOpenId((prev) => (prev === service.id ? null : service.id))
-            }
-            onToggleMix={() => toggleDiscipline(service.title)}
-            onDiscuss={() =>
-              addDisciplineAndScroll(
-                service.title,
-                `Interested in ${service.title}: ${service.tagline}`
-              )
             }
           />
         ))}

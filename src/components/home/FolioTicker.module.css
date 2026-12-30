@@ -1,0 +1,130 @@
+.ticker {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(17, 16, 15, 0.12);
+  background-color: #efede8;
+  color: #11100f;
+}
+
+.ticker:focus-visible {
+  outline: 2.5px solid #ec1078;
+  outline-offset: -2.5px;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  padding-block: 0.9rem;
+  will-change: transform;
+}
+
+.half {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+@media (min-width: 640px) {
+  .track {
+    padding-block: 1rem;
+  }
+
+  .item {
+    font-size: 0.8125rem;
+  }
+}
+
+.accentItem {
+  color: #c40b63;
+}
+
+.separator {
+  display: inline-block;
+  margin-inline: 1.25rem;
+  color: rgba(17, 16, 15, 0.32);
+  font-weight: 600;
+  user-select: none;
+}
+
+@media (min-width: 640px) {
+  .separator {
+    margin-inline: 1.75rem;
+  }
+}
+
+@keyframes tickerScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    animation: tickerScroll 42s linear infinite;
+  }
+
+  .ticker:hover .track,
+  .ticker:focus-within .track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    width: 100%;
+    animation: none;
+    justify-content: center;
+    padding-inline: 1.25rem;
+    padding-block: 1rem;
+  }
+
+  .half {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .duplicate {
+    display: none;
+  }
+
+  .list {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.5rem;
+    max-width: 100%;
+  }
+
+  .item {
+    white-space: normal;
+  }
+
+  .item:last-child .separator {
+    display: none;
+  }
+}

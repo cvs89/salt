@@ -23,11 +23,11 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "SALT Worldwide — India's Outcome Commerce Agency",
+    default: "SALT Worldwide — India's Outcome-Based Marketing Agency",
     template: "%s | SALT Worldwide",
   },
   description:
-    "The right mix can change everything. SALT Worldwide unites Brand Strategy, PR, Social Media, Content, Influencer, Performance, OOH, and AI Videos across Mumbai, Bangalore & Dubai. #NOTWITHOUTUS",
+    "Don't just make noise. Make your brand matter. SALT Worldwide unites Brand Strategy, Public Relations, Social Media, Content Production, Influencer Marketing, Performance Marketing, and Out-of-Home Advertising across Mumbai, Bangalore & Dubai. #NOTWITHOUTUS",
   icons: {
     icon: [
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },

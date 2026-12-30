@@ -1,8 +1,8 @@
 import { HeroSection } from "@/components/home/HeroSection";
 import { ManifestoSection } from "@/components/home/ManifestoSection";
+import { IntegrationsSection } from "@/components/home/IntegrationsSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { ClientRosterSection } from "@/components/home/ClientRosterSection";
-import { ImpactCtaSection } from "@/components/home/ImpactCtaSection";
 import { PreFooterVideoSection } from "@/components/home/PreFooterVideoSection";
 
 export default function HomePage() {
@@ -10,9 +10,9 @@ export default function HomePage() {
     <>
       <HeroSection />
       <ManifestoSection />
+      <IntegrationsSection />
       <ServicesSection />
       <ClientRosterSection />
-      <ImpactCtaSection />
       <PreFooterVideoSection />
     </>
   );

@@ -137,32 +137,6 @@ body {
   }
 }
 
-/* Kinetic Folio Ticker (accessible pauseable) */
-@keyframes salt-marquee-track {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.salt-marquee {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .salt-marquee[data-paused="false"] {
-    animation: salt-marquee-track 38s linear infinite;
-  }
-}
-
-.salt-marquee[data-paused="true"] {
-  animation-play-state: paused;
-}
-
 /* Sharp-corner archival <dialog> for case study lightbox */
 dialog.editorial-dialog {
   margin: auto;

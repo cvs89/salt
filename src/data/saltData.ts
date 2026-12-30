@@ -73,7 +73,7 @@ export interface AgencySignal {
   suffix: string;
   decimals?: number;
   label: string;
-  detail: string;
+  detail?: string;
   accentColor: string;
 }
 
@@ -89,9 +89,9 @@ export interface ClientSector {
 }
 
 export const FOUNDER_QUOTE = {
-  text: "An effective agency is like 'Salt' in a meal—never considered a key ingredient, yet appreciated, and its presence can make all the difference.",
+  text: "An Effective Agency Is Like SALT In a Meal. Never considered a key ingredient, hardly appreciated, but its presence can make all the difference.",
   author: "Parag Pandya",
-  role: "SALT Worldwide Philosophy",
+  role: "Founder, SALT Worldwide",
 };
 
 export const OFFICES = [
@@ -130,7 +130,6 @@ export const AGENCY_SIGNALS: AgencySignal[] = [
     suffix: "+",
     decimals: 0,
     label: "Years of Experience & Expertise",
-    detail: "Mumbai · Bangalore · Dubai",
     accentColor: "#a0cc38",
   },
 ];
@@ -381,26 +380,6 @@ export const SERVICES: ServiceItem[] = [
     image: "/images/creds/ooh-airport.jpg",
     imageAlt: "Large-format illuminated Airport OOH digital corridor experience",
     featuredCaseSlug: "surabhi",
-  },
-  {
-    id: "ai-videos",
-    index: "08",
-    title: "AI Videos",
-    shortTitle: "AI Videos",
-    tagline: "Turning ideas into visual reality—beyond reality.",
-    description:
-      "We harness generative AI to transform ambitious concepts, impossible worlds, and festive or topical narratives into striking visual stories—enabling brands to create faster, experiment bolder, and push creative boundaries.",
-    capabilities: [
-      "Concept-to-Final-Frame AI Brand Films",
-      "Impossible Worlds & Surreal Storytelling",
-      "Festive & Topical High-Velocity Reels",
-      "AI Creative Prototyping & Visual Systems",
-    ],
-    accentColor: "#fcb040",
-    accentInk: "#0b0a0a",
-    image: "/images/creds/ai-videos.jpg",
-    imageAlt: "SALT Worldwide Beyond Reality AI-generated brand storytelling reels",
-    featuredCaseSlug: "punjab-sind",
   },
 ];
 

@@ -3,7 +3,7 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Check, ChevronDown, Copy, X } from "lucide-react";
+import { Check, ChevronDown, X } from "lucide-react";
 import { OFFICES, SERVICES } from "@/data/saltData";
 import { AnimatedButton } from "@/components/motion/AnimatedButton";
 import { Reveal } from "@/components/motion/EditorialReveal";
@@ -12,38 +12,18 @@ import { useBriefMix } from "@/components/context/BriefMixContext";
 const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Footer() {
-  const {
-    selectedDisciplines,
-    briefNote,
-    toggleDiscipline,
-    clearMix,
-  } = useBriefMix();
+  const { selectedDisciplines, toggleDiscipline, clearMix } = useBriefMix();
   const prefersReducedMotion = useReducedMotion();
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<"idle" | "preview">("idle");
-  const [previewSummary, setPreviewSummary] = useState("");
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<"idle" | "not-connected">("idle");
   const [servicesOpen, setServicesOpen] = useState(false);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (briefNote) {
-      setMessage((prev) => (prev ? prev : briefNote));
-      setStatus("idle");
-    }
-  }, [briefNote]);
-
-  useEffect(() => {
-    if (selectedDisciplines.length > 0) {
-      setStatus("idle");
-    }
-  }, [selectedDisciplines]);
 
   useEffect(() => {
     if (!servicesOpen) return;
@@ -74,32 +54,26 @@ export function Footer() {
     };
   }, [servicesOpen]);
 
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText("hello@saltworldwide.com");
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2400);
-    } catch {
-      setCopied(false);
-    }
-  };
-
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!firstName.trim() || !email.trim()) return;
 
-    const serviceList =
-      selectedDisciplines.length > 0
-        ? ` (${selectedDisciplines.join(", ")})`
-        : "";
-    setPreviewSummary(` for ${firstName.trim()}${serviceList}`);
-    setStatus("preview");
+    setStatus("not-connected");
     setServicesOpen(false);
-    setFirstName("");
-    setLastName("");
-    setEmail("");
-    setMessage("");
-    clearMix();
+  };
+
+  const handleFooterAnchor = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    hash: string
+  ) => {
+    const target = document.querySelector(hash);
+    if (target) {
+      e.preventDefault();
+      const reduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    }
   };
 
   const selectedSummaryText =
@@ -131,34 +105,12 @@ export function Footer() {
               <p className="mt-6 max-w-md text-base leading-relaxed text-[#f8f7f4]/75">
                 Let&apos;s create your next outcome. Whether you are launching a
                 category-defining brand, scaling an omnichannel campaign, or
-                hunting for the right creative mix—our team is ready to build it
-                with you.
+                hunting for the right creative mix, our team is ready to build
+                it with you.
               </p>
-
-              <div className="mt-6">
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex min-h-[38px] items-center gap-2 border-b border-[#c0b498]/50 pb-1 text-xs font-bold tracking-[0.12em] text-[#c0b498] transition-colors hover:border-[#ec1078] hover:text-[#f8f7f4] cursor-pointer"
-                >
-                  {copied ? (
-                    <Check
-                      className="h-3.5 w-3.5 text-[#a0cc38]"
-                      aria-hidden="true"
-                    />
-                  ) : (
-                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                  )}
-                  <span>
-                    {copied
-                      ? "COPIED: hello@saltworldwide.com"
-                      : "COPY hello@saltworldwide.com"}
-                  </span>
-                </button>
-              </div>
             </div>
 
-            {/* Clean 2x2 Contact Ledger */}
+            {/* Clean Contact Ledger */}
             <div className="border-t border-[#f8f7f4]/15 pt-7">
               <dl className="grid grid-cols-1 gap-x-8 gap-y-5 text-sm sm:grid-cols-2">
                 <div>
@@ -167,40 +119,39 @@ export function Footer() {
                   </dt>
                   <dd className="mt-1.5 font-bold text-[#f8f7f4]">
                     <a
-                      href="mailto:hello@saltworldwide.com"
-                      className="hover:text-[#ec1078] transition-colors"
+                      href="mailto:getsalt@saltworldwide.in"
+                      className="break-all hover:text-[#ec1078] transition-colors"
                     >
-                      hello@saltworldwide.com
+                      getsalt@saltworldwide.in
                     </a>
                   </dd>
                 </div>
                 <div>
                   <dt className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#c0b498]/85">
-                    Phone
-                  </dt>
-                  <dd className="mt-1.5 font-bold text-[#f8f7f4]">
-                    <a
-                      href="tel:+912248907210"
-                      className="hover:text-[#34c4f4] transition-colors"
-                    >
-                      +91 22 4890 7210
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#c0b498]/85">
-                    Website
-                  </dt>
-                  <dd className="mt-1.5 font-bold text-[#f8f7f4]">
-                    saltworldwide.com
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#c0b498]/85">
-                    Studios
+                    Location
                   </dt>
                   <dd className="mt-1.5 font-bold text-[#f8f7f4]">
                     {OFFICES.map((o) => o.city).join(" · ")}
+                  </dd>
+                </div>
+                <div className="sm:col-span-2">
+                  <dt className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#c0b498]/85">
+                    Phone
+                  </dt>
+                  <dd className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 font-bold text-[#f8f7f4]">
+                    <a
+                      href="tel:+912247455444"
+                      className="whitespace-nowrap hover:text-[#34c4f4] transition-colors"
+                    >
+                      +91 2247455444
+                    </a>
+                    <span className="text-[#f8f7f4]/50">/</span>
+                    <a
+                      href="tel:+919930008005"
+                      className="whitespace-nowrap hover:text-[#34c4f4] transition-colors"
+                    >
+                      +91 99300 08005
+                    </a>
                   </dd>
                 </div>
               </dl>
@@ -230,7 +181,7 @@ export function Footer() {
                     value={firstName}
                     onChange={(e) => {
                       setFirstName(e.target.value);
-                      if (status === "preview") setStatus("idle");
+                      if (status !== "idle") setStatus("idle");
                     }}
                     className="mt-2 w-full border-b border-[#f8f7f4]/30 bg-transparent py-2.5 text-base text-[#f8f7f4] transition-colors focus:border-[#ec1078] focus:outline-none"
                   />
@@ -270,7 +221,7 @@ export function Footer() {
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value);
-                    if (status === "preview") setStatus("idle");
+                    if (status !== "idle") setStatus("idle");
                   }}
                   className="mt-2 w-full border-b border-[#f8f7f4]/30 bg-transparent py-2.5 text-base text-[#f8f7f4] transition-colors focus:border-[#ec1078] focus:outline-none"
                 />
@@ -300,7 +251,7 @@ export function Footer() {
                   }
                   onClick={() => {
                     setServicesOpen((prev) => !prev);
-                    if (status === "preview") setStatus("idle");
+                    if (status !== "idle") setStatus("idle");
                   }}
                   className={`mt-2 flex min-h-[46px] w-full items-center justify-between gap-4 border-b bg-transparent py-2.5 text-left text-base transition-colors cursor-pointer ${
                     servicesOpen
@@ -406,7 +357,7 @@ export function Footer() {
                                   checked={checked}
                                   onChange={() => {
                                     toggleDiscipline(service.title);
-                                    if (status === "preview") setStatus("idle");
+                                    if (status !== "idle") setStatus("idle");
                                   }}
                                   className="peer sr-only"
                                 />
@@ -492,7 +443,7 @@ export function Footer() {
                   value={message}
                   onChange={(e) => {
                     setMessage(e.target.value);
-                    if (status === "preview") setStatus("idle");
+                    if (status !== "idle") setStatus("idle");
                   }}
                   className="mt-2 w-full resize-none border-b border-[#f8f7f4]/30 bg-transparent py-2.5 text-base text-[#f8f7f4] transition-colors focus:border-[#ec1078] focus:outline-none"
                 />
@@ -506,10 +457,6 @@ export function Footer() {
                     className="w-full sm:w-auto border border-[#ec1078] bg-[#ec1078] text-[#f8f7f4] px-10 py-3.5 text-xs font-bold uppercase tracking-[0.2em]"
                     hoverClassName="bg-[#f8f7f4] text-[#11100f]"
                   />
-
-                  <p className="text-[11px] font-medium tracking-[0.04em] text-[#f8f7f4]/55">
-                    Design preview — backend &amp; email delivery pending.
-                  </p>
                 </div>
 
                 <div
@@ -517,19 +464,14 @@ export function Footer() {
                   aria-live="polite"
                   className="min-h-[1.25rem] text-xs leading-relaxed"
                 >
-                  {status === "preview" && (
+                  {status === "not-connected" && (
                     <p className="border-l-2 border-[#fcb040] bg-[#f8f7f4]/[0.05] px-4 py-3 font-medium text-[#f8f7f4]/90">
-                      <span className="font-bold uppercase tracking-[0.14em] text-[#fcb040]">
-                        Design Preview Only (No Email Sent):{" "}
-                      </span>
-                      Brief preview captured locally{previewSummary}. Backend
-                      and email delivery are deferred—please reach us directly
-                      at{" "}
+                      This form is not connected yet. Please email{" "}
                       <a
-                        href="mailto:hello@saltworldwide.com"
+                        href="mailto:getsalt@saltworldwide.in"
                         className="underline decoration-[#ec1078] underline-offset-4 hover:text-[#ec1078]"
                       >
-                        hello@saltworldwide.com
+                        getsalt@saltworldwide.in
                       </a>
                       .
                     </p>
@@ -558,24 +500,28 @@ export function Footer() {
               >
                 <Link
                   href="/#about"
+                  onClick={(e) => handleFooterAnchor(e, "#about")}
                   className="hover:text-[#ec1078] transition-colors"
                 >
                   About
                 </Link>
                 <Link
                   href="/#services"
+                  onClick={(e) => handleFooterAnchor(e, "#services")}
                   className="hover:text-[#34c4f4] transition-colors"
                 >
                   Services
                 </Link>
                 <Link
                   href="/#brands"
+                  onClick={(e) => handleFooterAnchor(e, "#brands")}
                   className="hover:text-[#fcb040] transition-colors"
                 >
                   Brands
                 </Link>
                 <Link
                   href="/#contact"
+                  onClick={(e) => handleFooterAnchor(e, "#contact")}
                   className="hover:text-[#a0cc38] transition-colors"
                 >
                   Contact
