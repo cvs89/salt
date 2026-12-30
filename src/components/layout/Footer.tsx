@@ -19,7 +19,9 @@ export function Footer() {
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<"idle" | "not-connected">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [statusMessage, setStatusMessage] = useState("");
+  const submittingRef = useRef(false);
   const [servicesOpen, setServicesOpen] = useState(false);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -54,12 +56,43 @@ export function Footer() {
     };
   }, [servicesOpen]);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!firstName.trim() || !email.trim()) return;
+    if (submittingRef.current || !firstName.trim() || !email.trim()) return;
 
-    setStatus("not-connected");
+    const companyWebsite = new FormData(e.currentTarget).get("companyWebsite") ?? "";
+    submittingRef.current = true;
+    setStatus("sending");
+    setStatusMessage("");
     setServicesOpen(false);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          firstName, lastName, email, message, companyWebsite,
+          services: selectedDisciplines,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) {
+        setStatus("error");
+        setStatusMessage(typeof result.message === "string" ? result.message : "We couldn't send your enquiry. Please try again.");
+        return;
+      }
+      setFirstName("");
+      setLastName("");
+      setEmail("");
+      setMessage("");
+      clearMix();
+      setStatus("success");
+      setStatusMessage(result.message);
+    } catch {
+      setStatus("error");
+      setStatusMessage("We couldn't confirm your enquiry. Please try again.");
+    } finally {
+      submittingRef.current = false;
+    }
   };
 
   const handleFooterAnchor = (
@@ -173,7 +206,12 @@ export function Footer() {
             delay={0.08}
             className="lg:col-span-7 lg:border-l lg:border-[#f8f7f4]/15 lg:pl-14"
           >
-            <form onSubmit={handleSubmit} className="space-y-7">
+            <form onSubmit={handleSubmit} aria-busy={status === "sending"} className="space-y-7">
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="contact-company-website">Leave this field empty</label>
+                <input id="contact-company-website" name="companyWebsite" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
+              <fieldset disabled={status === "sending"} className="min-w-0 space-y-7 border-0 p-0">
               <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
                 <div>
                   <label
@@ -185,6 +223,7 @@ export function Footer() {
                   <input
                     id="contact-first-name"
                     name="firstName"
+                    maxLength={100}
                     type="text"
                     required
                     autoComplete="given-name"
@@ -206,10 +245,11 @@ export function Footer() {
                   <input
                     id="contact-last-name"
                     name="lastName"
+                    maxLength={100}
                     type="text"
                     autoComplete="family-name"
                     value={lastName}
-                    onChange={(e) => setLastName(e.target.value)}
+                    onChange={(e) => { setLastName(e.target.value); if (status !== "idle") setStatus("idle"); }}
                     className="mt-2 w-full border-b border-[#f8f7f4]/30 bg-transparent py-2.5 text-base text-[#f8f7f4] transition-colors focus:border-[#ec1078] focus:outline-none"
                   />
                 </div>
@@ -225,6 +265,7 @@ export function Footer() {
                 <input
                   id="contact-email"
                   name="email"
+                  maxLength={254}
                   type="email"
                   required
                   autoComplete="email"
@@ -449,6 +490,7 @@ export function Footer() {
                 <textarea
                   id="contact-message"
                   name="message"
+                  maxLength={4000}
                   rows={3}
                   value={message}
                   onChange={(e) => {
@@ -463,7 +505,8 @@ export function Footer() {
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <AnimatedButton
                     type="submit"
-                    label="SUBMIT BRIEF"
+                    label={status === "sending" ? "SENDING..." : "SUBMIT BRIEF"}
+                    disabled={status === "sending"}
                     className="w-full sm:w-auto border border-[#ec1078] bg-[#ec1078] text-[#f8f7f4] px-10 py-3.5 text-xs font-bold uppercase tracking-[0.2em]"
                     hoverClassName="bg-[#f8f7f4] text-[#11100f]"
                   />
@@ -474,20 +517,23 @@ export function Footer() {
                   aria-live="polite"
                   className="min-h-[1.25rem] text-xs leading-relaxed"
                 >
-                  {status === "not-connected" && (
+                  {status === "sending" && <p>Sending your brief…</p>}
+                  {status === "success" && (
+                    <p className="border-l-2 border-[#a0cc38] bg-[#f8f7f4]/[0.05] px-4 py-3 font-medium text-[#f8f7f4]/90">
+                      {statusMessage}
+                    </p>
+                  )}
+                  {status === "error" && (
                     <p className="border-l-2 border-[#fcb040] bg-[#f8f7f4]/[0.05] px-4 py-3 font-medium text-[#f8f7f4]/90">
-                      This form is not connected yet. Please email{" "}
-                      <a
-                        href="mailto:getsalt@saltworldwide.in"
-                        className="underline decoration-[#ec1078] underline-offset-4 hover:text-[#ec1078]"
-                      >
+                      {statusMessage}{" "}
+                      <a href="mailto:getsalt@saltworldwide.in" className="underline decoration-[#ec1078] underline-offset-4 hover:text-[#ec1078]">
                         getsalt@saltworldwide.in
                       </a>
-                      .
                     </p>
                   )}
                 </div>
               </div>
+              </fieldset>
             </form>
           </Reveal>
         </div>
