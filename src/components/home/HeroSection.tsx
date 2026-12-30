@@ -27,7 +27,7 @@ export function HeroSection() {
       <ShowreelPlayer
         preload="auto"
         threshold={0.35}
-        frameClassName="h-[100svh] min-h-[540px]"
+        frameClassName="aspect-video lg:aspect-auto lg:h-[100svh] lg:min-h-[540px]"
         controlsContainerClassName="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14"
         leftSlot={
           <button

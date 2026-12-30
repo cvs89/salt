@@ -63,7 +63,25 @@
   min-width: 0;
 }
 
-@media (min-width: 640px) {
+/* On phones and tablets keep the original 1920×1080 image in view, rather
+   than forcing a landscape reel into a tall cropped viewport. */
+@media (max-width: 1023px) {
+  .video {
+    position: absolute;
+    inset: 0;
+    object-fit: contain;
+  }
+
+  .scrim {
+    height: 4rem;
+  }
+
+  .controlsBar {
+    bottom: 0.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
   .controlsBar {
     bottom: 2rem;
   }

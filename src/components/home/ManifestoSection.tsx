@@ -13,11 +13,11 @@ export function ManifestoSection() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
         <Reveal className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-center lg:gap-14">
           <div className="md:col-span-5 lg:col-span-4">
-            <div className="mx-auto max-w-sm overflow-hidden border border-[#11100f]/12 bg-[#efede8] md:mx-0 md:max-w-none">
+            <div className="mx-auto max-w-sm md:mx-0 md:max-w-none">
               <img
                 src="/images/parag-pandya-owner.webp"
                 alt="Parag Pandya, founder"
-                className="aspect-[5/4] w-full object-contain object-bottom"
+                className="block h-auto w-full object-contain"
               />
             </div>
           </div>

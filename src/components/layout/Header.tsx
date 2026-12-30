@@ -28,8 +28,17 @@ export function Header() {
     }
 
     const onScroll = () => {
-      const threshold = Math.max(240, window.innerHeight * 0.72);
-      setPastHero(window.scrollY > threshold);
+      let threshold = Math.max(240, window.innerHeight * 0.72);
+      // The mobile hero uses the source video aspect ratio, not a full
+      // viewport. Reveal the navigation when the actual first fold ends.
+      if (window.matchMedia("(max-width: 1023px)").matches) {
+        const intro = document.getElementById("hero-intro");
+        if (intro) {
+          const heroBottom = intro.getBoundingClientRect().top + window.scrollY;
+          threshold = Math.max(0, heroBottom - 74);
+        }
+      }
+      setPastHero(window.scrollY >= threshold - 1);
     };
 
     onScroll();
