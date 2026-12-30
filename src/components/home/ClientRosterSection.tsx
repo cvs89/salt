@@ -13,23 +13,26 @@ import styles from "./ClientRosterSection.module.css";
 
 const CLIENT_LOGOS = TIER1_CLIENTS.map((client) => ({
   ...client,
-  darkLogo: client.logo.replace("/images/clients/", "/images/clients-dark/"),
-  colorLogo: client.logo.replace("/images/clients/", "/images/clients-color/"),
+  darkLogo: client.suppliedLogo
+    ? client.logo
+    : client.logo.replace("/images/clients/", "/images/clients-dark/"),
+  colorLogo: client.suppliedLogo
+    ? client.logo
+    : client.logo.replace("/images/clients/", "/images/clients-color/"),
 }));
 
 /**
- * Curated 12-tile arrangements reusing the 8 verified logo assets (repeating 4).
- * Guaranteed properties across every wave:
- * - All 12 cells populated (no empty cells)
- * - No horizontal or vertical duplicates in either 4x3 desktop or 2x6 mobile layouts
- * - Every tile transitions to a new logo on every wave step
+ * Each 12-tile wave advances three slots through the 15-logo roster.
+ * Every wave is unique within the grid, every slot changes, and every
+ * supplied and existing brand appears during the five-wave cycle.
  */
-const LOGO_WAVES: readonly (readonly number[])[] = [
-  [0, 1, 2, 3, 4, 5, 6, 7, 2, 0, 5, 1],
-  [3, 4, 5, 6, 7, 0, 1, 2, 6, 3, 7, 4],
-  [5, 6, 7, 0, 1, 2, 3, 4, 7, 5, 2, 6],
-  [1, 2, 3, 4, 5, 6, 7, 0, 4, 1, 0, 3],
-];
+const LOGO_WAVES = Array.from(
+  { length: Math.ceil(CLIENT_LOGOS.length / 3) },
+  (_, wave) =>
+    Array.from({ length: 12 }, (_, slot) =>
+      (wave * 3 + slot) % CLIENT_LOGOS.length
+    )
+);
 
 const ROTATION_INTERVAL_MS = 4200;
 const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
@@ -135,7 +138,7 @@ export function ClientRosterSection() {
                   >
                     {prefersReducedMotion ? (
                       <div className="absolute inset-0 flex items-center justify-center px-5 sm:px-8">
-                        <div className={styles.logoStack}>
+                        <div className={`${styles.logoStack} ${client.suppliedLogo ? styles.supplied : ""}`}>
                           <img
                             src={client.darkLogo}
                             alt={client.name}
@@ -178,7 +181,7 @@ export function ClientRosterSection() {
                           }}
                           className="absolute inset-0 flex items-center justify-center px-5 sm:px-8"
                         >
-                          <div className={styles.logoStack}>
+                          <div className={`${styles.logoStack} ${client.suppliedLogo ? styles.supplied : ""}`}>
                             <img
                               src={client.darkLogo}
                               alt={client.name}

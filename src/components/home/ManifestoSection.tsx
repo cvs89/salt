@@ -15,9 +15,9 @@ export function ManifestoSection() {
           <div className="md:col-span-5 lg:col-span-4">
             <div className="mx-auto max-w-sm overflow-hidden border border-[#11100f]/12 bg-[#efede8] md:mx-0 md:max-w-none">
               <img
-                src="/images/parag-pandya.jpg"
+                src="/images/parag-pandya-owner.webp"
                 alt="Parag Pandya, founder"
-                className="aspect-[5/4] w-full object-cover object-top"
+                className="aspect-[5/4] w-full object-contain object-bottom"
               />
             </div>
           </div>

@@ -80,3 +80,22 @@
     transition: none;
   }
 }
+
+/* Preserve the supplied brand artwork and its original background where present.
+   A CSS-only grayscale treatment keeps the existing color-on-hover interaction. */
+.supplied .darkLogo {
+  filter: grayscale(1);
+}
+
+.supplied .darkLogo,
+.supplied .colorLogo {
+  max-height: 3.75rem;
+  max-width: min(148px, 100%);
+}
+
+@media (min-width: 640px) {
+  .supplied .darkLogo,
+  .supplied .colorLogo {
+    max-height: 4.25rem;
+  }
+}

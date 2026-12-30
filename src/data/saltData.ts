@@ -80,6 +80,8 @@ export interface AgencySignal {
 export interface TierOneClient {
   name: string;
   logo: string;
+  /** Supplied full-color artwork; the grid uses a CSS monochrome treatment. */
+  suppliedLogo?: boolean;
 }
 
 export interface ClientSector {
@@ -143,6 +145,13 @@ export const TIER1_CLIENTS: TierOneClient[] = [
   { name: "Adani", logo: "/images/clients/adani.png" },
   { name: "CaratLane", logo: "/images/clients/caratlane.png" },
   { name: "Herbalife", logo: "/images/clients/herbalife.png" },
+  { name: "Imagicaa", logo: "/images/clients-color/imagicaa.webp", suppliedLogo: true },
+  { name: "Poonjiaji’s", logo: "/images/clients-color/poonjiajis.webp", suppliedLogo: true },
+  { name: "Surabhi", logo: "/images/clients-color/surabhi.webp", suppliedLogo: true },
+  { name: "Creating Global Citizens", logo: "/images/clients-color/creating-global-citizens.webp", suppliedLogo: true },
+  { name: "Star Suvarna", logo: "/images/clients-color/star-suvarna.webp", suppliedLogo: true },
+  { name: "Eleczo", logo: "/images/clients-color/eleczo.webp", suppliedLogo: true },
+  { name: "Capri Loans", logo: "/images/clients-color/capri-loans.webp", suppliedLogo: true },
 ];
 
 export const CLIENT_SECTORS: ClientSector[] = [
