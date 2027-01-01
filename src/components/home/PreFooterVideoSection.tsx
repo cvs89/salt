@@ -32,11 +32,13 @@ export function PreFooterVideoSection() {
         {/* Inset Video Frame with Generous Desktop & Mobile Gutters */}
         <Reveal delay={0.08} className="mx-auto max-w-[1200px]">
           <ShowreelPlayer
+            src="/videos/salt-brandfilm-3.mp4"
+            poster="/videos/salt-brandfilm-3-poster.jpg"
             preload="metadata"
             overlayPlayback
             threshold={0.35}
             ariaLabel="SALT Worldwide About Us showreel"
-            frameClassName="aspect-video lg:min-h-[220px] lg:max-h-[680px] border border-[#11100f]/12"
+            frameClassName="aspect-[320/169] lg:min-h-[220px] lg:max-h-[680px] border border-[#11100f]/12"
             controlsContainerClassName="px-4 sm:px-6 lg:px-8"
             leftSlot={
               <div className="inline-flex min-w-0 items-center gap-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[#f8f7f4]/90">
